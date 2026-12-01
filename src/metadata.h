@@ -35,6 +35,10 @@ OrientationTag orientation_tag_in(const QByteArray &file);   // the same for a f
 // CR3's from its CMT1 box. 0 when it has none Kestrel finds (CRW, MRW, X3F…).
 int raw_orientation(const QString &path);
 QList<MetaRow> full_metadata(const QString &path);
+// Where a photo was taken, other than its EXIF GPS position (gps_position): from full_metadata's rows, its place as
+// written by a photo app ("Location": sub-location, city, state, country; IPTC or XMP), its altitude, and a position
+// given only in XMP (exiftool's Composite rows). Labels translated; empty when it has none.
+Rows location_info(const QList<MetaRow> &rows);
 // whether full_metadata has something to show for a file (by its name): images, and with exiftool also videos, audio,
 // PDFs, e-books and office documents (the right-click menu's Open Metadata)
 bool viewable(const QString &path);

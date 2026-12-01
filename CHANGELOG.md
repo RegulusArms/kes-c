@@ -4,7 +4,14 @@
 
 What changed in each version of Kestrel Explorer, newest first.
 
-## 0.3.4-alpha.4
+## 0.3.5-beta.0
+
+- **The image viewer's info panel shows where a photo was taken first.** Its location now comes at the top, above the
+  file's size, date and folder: the place a photo app wrote into it (sub-location, city, state and country, read with
+  exiftool), its GPS position with the map link, and its altitude. The GPS position is no longer listed again among
+  the camera's details.
+
+## 0.3.4-alpha.4 (2026-11-18)
 
 - **Thumbnails are made once for every zoom level.** Each thumbnail size (small, large and extra large) was its own
   cache, filled only at the size being looked at, so a folder seen before at one zoom level had its thumbnails made
