@@ -6,6 +6,93 @@ What changed in the test suite (`tests/`) and in CI's test jobs (`.github/workfl
 newest first, and why. The versions and their grouping follow the main [CHANGELOG](../CHANGELOG.md): a test is listed
 under the version whose change it covers. What each test checks today is in [README.md](README.md).
 
+## 0.3.4-alpha.4
+
+### Added
+
+- `theme`: a thumbnail asked for at one size is kept at all three (normal, large, x-large); one missing at a size is
+  cut down from a larger one in the cache (a planted blue x-large must come back as the blue normal), not made from
+  the file again; a picture smaller than a size isn't kept at that size. These cover making thumbnails at every size
+  at once, which stops a folder's thumbnails being made again when the view's zoom changes.
+- `archives`: the archive browser, Open as Archive's new default window: browsing the archive's folders (into, back,
+  forward, up, sorting with folders first), the list and the panes' grid each zoomed on its own, thumbnails made from
+  copies in the RAM cache with nothing written to disk (no thumbnail, folder preview or file named as a member), Copy
+  and Paste into a Kestrel window, a drag handing over cached copies (copy-only, pinned until the drag ends) dropped
+  on a Kestrel folder, Quick Look from a cached copy, and closing the window deleting its copies. The RAM cache itself:
+  first-in-first-out eviction passing over pinned copies and ones a program has open, "full" when everything is in
+  use, a member bigger than the cache refused, a cancelled extraction (held whole in its part folder by the new
+  `KESTREL_TEST_CACHE_HOLD` hook) leaving nothing under the member's name, the copy renamed into place otherwise, and
+  the start-up sweep of a crashed Kestrel's folder. Also that Preferences' "the simple list" opens the plain member
+  list. These cover the new window and the promise that what it extracts stays in memory.
+
+### Changed
+
+- `theme`: Generate Previews' checks count the large thumbnails their builds add, not all those in the cache: the
+  every-size check before them now leaves one there, which failed them.
+- `prefs`: the archive browser's kept view, icon size and row height (`archive/view_mode`, `archive/grid_size`,
+  `archive/list_size`) are listed as kept state, not settings, in the check that every setting read is in Preferences.
+
+## 0.3.4-alpha.3
+
+### Removed
+
+- `i18n`: the check that, with the pseudo-translation installed, the main window, its menus, the Overview,
+  Preferences, the Jobs window and Properties show no text in plain English. It failed now and then in CI's
+  26.04 sanitizer job only (0.3.3-alpha.10 and 0.3.4-alpha.2), each time on Properties' "Created:" label, a text
+  that is in every translation and in the pseudo-translation; eight runs of that job here passed, and the cause
+  wasn't found. Untranslated texts are left to `ui`'s check for literals given to widgets without `tx()` and to
+  users' reports of wrong translations. The pseudo-translation is still made and checked, and the Properties →
+  Metadata check that followed it stays.
+
+## 0.3.4-alpha.2
+
+### Changed
+
+- `viewer`: the check that a RAW file's orientation is read from each format now makes its sample files correctly.
+  Its helper for writing a 16-bit number wrote `QByteArray{low, high}`, which is QByteArray's (count, byte)
+  constructor, not two bytes, so every DNG, NEF, ORF, RW2, RAF and CR3 it made was malformed and read as having no
+  orientation; the check failed on every system (the dev build of 0.3.4-alpha.1 among them) although Kestrel's reader
+  was right. It now appends the two bytes one by one.
+
+## 0.3.4-alpha.1
+
+### Added
+
+- `fileops`: merges keep both. A file whose name is taken is put beside it as `name-(1).ext` (`-(2)` when that's taken,
+  before `.tar.gz`, an earlier `-(n)` taken off), a folder of the same name is merged into, a file meeting a folder goes
+  beside it, and merge_name's names; with the box ticked the merge replaces. A resumed merge (the admin session
+  finishing a copy) leaves the copy made before. Covers the change that merges no longer replace files by default.
+- `fileops`: a merge that fails part-way (RLIMIT_FSIZE) keeps every file that was there and adds only whole files, as
+  the failure-atomic rules ask of a new write path.
+- `fileops`: the conflict window's box to replace starts unticked, Enter keeps everything, a file's Replace can't be
+  clicked until the box is ticked, and planning through the window (with "for all") follows the box. Guards against
+  an answer given without reading destroying files.
+- `admin_helper`: a merge replaces nothing unless asked (`"clash"`), and `"resume"` adds no second copy of what was
+  copied before.
+- `chooser`: a chooser reads folder previews from the main windows' setting (an old `chooser/` copy ignored) and
+  writes it there; an open chooser follows a setting changed meanwhile, one of its own view settings only by its
+  `chooser/` key (applied at once) and one it has no own value of by the main windows'. Guards the fix that made
+  choosers follow every preference: they weren't in the list of windows settings were applied to.
+- `installer`: `kes-setup --native-gtk`: `--default` alone doesn't set it and says how to and what can't be
+  changed; it writes GTK_USE_PORTAL and GDK_DEBUG to environment.d (read back by systemd's generator where it's
+  installed), records it, says when it takes effect and what else goes through the portal, says when Kestrel isn't
+  the file chooser yet; `--undo` takes it out keeping the user's own files; install.sh passes it through and
+  `--uninstall` removes it. Covers the opt-in for native GTK apps.
+- `viewer`: RAW photos the right way up: the orientation read from each RAW format (small files built in the test),
+  the preview's turning and when it's left alone, and RAW thumbnails made by an earlier Kestrel made again. Covers
+  the fix for portrait RAW photos shown sideways (in the viewer, squeezed) and with landscape thumbnails.
+- `ui`: dropping files onto sidebar entries: a bookmark, a drive and the Trash highlight and take the drop (a job);
+  Recent, the Overview, a read-only drive and a gone bookmark refuse with their reason and start no job (checked
+  after the drop's 0 ms timers, not after a wait); an entry is looked at once per drag; a disconnected server offers
+  to connect first; Starred stars; resting on an entry opens it. Covers the sidebar drop feature.
+- `atc_tabs`: the file chooser's process (`kes --file-chooser`) checks in with the tower, so it hears settings changed
+  in other Kestrels, and a hand-off still goes to the Kestrel with a window, not to it.
+
+### Changed
+
+- `fileops`: the merge check expected a file in both folders to be replaced; it now expects both kept. The conflict
+  window's check looks for its new text ("Nothing there is replaced").
+
 ## 0.3.4-alpha.0
 
 No test changes.

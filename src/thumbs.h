@@ -6,6 +6,8 @@
 // cached in ~/.cache/kestrel-explorer/folders.
 #pragma once
 
+#include <functional>
+
 #include <QHash>
 #include <QIcon>
 #include <QImage>
@@ -42,18 +44,31 @@ struct FolderOpts {
 };
 
 QImage load_scaled(const QString &path, int size);
+// A camera RAW file's embedded preview (the plugin's quality 0: fast, no demosaicing), the right way up and at most
+// max_side (0: as it is). full: the photo's own size, the right way up. The plugin returns the preview as the camera
+// stored it, which for a portrait shot is nearly always landscape, marked only by the Orientation tag (which neither
+// the plugin nor autoTransform applies to it): it's turned here by the file's tag (metadata::raw_orientation) when its
+// shape doesn't match the photo's. With no tag it's left as it is, but never squeezed into the photo's shape; a
+// preview whose shape already matches is never turned (some cameras store it turned).
+QImage raw_preview(const QString &path, int max_side, QSize *full = nullptr);
+// raw_preview's turning: preview turned by orientation (EXIF 1–8, 0 none) when its shape doesn't match photo's (the
+// photo's size the right way up); orientation is asked for only then
+QImage turned_preview(const QImage &preview, const QSize &photo, const std::function<int()> &orientation);
 // system thumbnailers (PDF, fonts, audio, …): {mime type: [Exec line, …]} from the freedesktop .thumbnailer files
 const QHash<QString, QStringList> &thumbnailers();
 QStringList thumbnailers_for(const QString &path);
 // whether a file can get a thumbnail: images and videos (Kestrel's own), anything else a system thumbnailer handles
 bool can_thumbnail(const QString &path);
-// whether path is Kestrel's own cache folder (~/.cache/kestrel-explorer) or inside it: no thumbnails or previews there
+// whether path is Kestrel's own cache folder (~/.cache/kestrel-explorer) or inside it, or in the archive browser's RAM
+// cache (archivecache.h): no thumbnails or previews there
 bool in_app_cache(const QString &path);
 QImage system_thumb(const QString &path, int size);
 QImage video_frame(const QString &path, int size);
 // a QImage thumbnail (max size x size) using the freedesktop cache; null if there is none. fresh: made again even if
 // the cache has one (Regenerate Previews), and the cache's copy replaced
-QImage file_thumb(const QString &path, qint64 mtime, int size, bool fresh = false);
+// path's thumbnail at size's bucket, from the cache or made (and kept): made at the biggest size and kept at every
+// size, unless all_sizes is off (a folder preview's tiles); one kept at a bigger size is cut down rather than made again
+QImage file_thumb(const QString &path, qint64 mtime, int size, bool fresh = false, bool all_sizes = true);
 QStringList pick_folder_images(const QString &folder, int count, const QString &order, const QString &cover = QString());
 QImage compose_folder(const QList<QImage> &images, int size, const QString &color, const QList<bool> &videos);
 // The symbol of a special folder (icon theme name, e.g. "folder-download": its -symbolic version) drawn on a plain
