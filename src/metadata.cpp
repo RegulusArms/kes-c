@@ -967,6 +967,37 @@ QList<MetaRow> full_metadata(const QString &path)
     return rows;
 }
 
+Rows location_info(const QList<MetaRow> &rows)
+{
+    // the first non-empty value among (group, tag) pairs; an empty group: any group
+    auto first = [&](const QList<QPair<QString, QString>> &keys) {
+        for (const auto &[group, tag] : keys)
+            for (const MetaRow &r : rows)
+                if (r.tag == tag && (group.isEmpty() || r.group == group) && !r.value.trimmed().isEmpty() &&
+                    !r.value.startsWith('[') && !r.value.startsWith('{'))
+                    return r.value.trimmed();
+        return QString();
+    };
+    QStringList place;
+    for (const QString &part : {first({{"XMP-iptcCore", "Location"}, {"IPTC", "Sub-location"}}),
+                                first({{"", "City"}}),
+                                first({{"XMP-photoshop", "State"}, {"IPTC", "Province-State"}}),
+                                first({{"XMP-photoshop", "Country"}, {"IPTC", "Country-PrimaryLocationName"}}),
+                                first({{"XMP-iptcExt", "LocationShownLocationName"}, {"XMP-iptcExt", "LocationCreatedLocationName"}})})
+        if (!part.isEmpty() && !place.contains(part, Qt::CaseInsensitive))
+            place << part;
+    Rows out;
+    if (!place.isEmpty())
+        out << qMakePair(tx("Location"), place.join(", "));
+    QString pos = first({{"Composite", "GPSPosition"}});
+    if (!pos.isEmpty())
+        out << qMakePair(tx("Position"), pos);
+    QString alt = first({{"Composite", "GPSAltitude"}});
+    if (!alt.isEmpty())
+        out << qMakePair(tx("Altitude"), alt);
+    return out;
+}
+
 // ---------------------------------------------------------------- editing (exiftool)
 
 // exiftool groups that describe the file itself or are computed; writing File:FileName etc. would rename/move it

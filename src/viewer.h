@@ -147,7 +147,7 @@ public:
     explicit ViewerInfo(QWidget *parent = nullptr);
     void show_path(const QString &path);
     void set_histogram(const QPixmap &pm) { histogram->set_image(pm); }
-    QString text() const;   // everything shown, as plain text (for tests)
+    QString text() const;   // everything shown, in order (for tests)
     QString path;
     QString map_url;   // the GPS position's map link, or empty
     bool loaded = false;
@@ -160,7 +160,7 @@ protected:
     void wheelEvent(QWheelEvent *ev) override;   // kept: scrolls the panel, never goes on to change the image
 
 private:
-    void row(const QString &k, const QString &v, bool rich = false);
+    void row(const QString &k, const QString &v, bool rich = false, int at = -1);   // at: its place among the rows (-1: last)
     void clear_rows();
     QLabel *title;
     QWidget *rows_box;

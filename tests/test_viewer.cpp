@@ -415,6 +415,17 @@ int main(int argc, char **argv)
     check(metadata::gps_position(geo, &lat, &lon) && std::fabs(lat - 51.5) < 1e-6 && std::fabs(lon + 0.125) < 1e-6 &&
               gps_row == "51.500000, -0.125000" && !metadata::gps_position(cam, &lat, &lon),
           "a photo's GPS position is read from its EXIF (south and west negative) and shown as coordinates (" + gps_row + ")");
+    // the place a photo app wrote (IPTC or XMP, as exiftool names them), each part once, and the altitude
+    metadata::Rows where = metadata::location_info({{"XMP-iptcCore", "Location", "Eiffel Tower"},
+                                                    {"XMP-photoshop", "City", "Paris"},
+                                                    {"IPTC", "City", "paris"},
+                                                    {"IPTC", "Province-State", "Île-de-France"},
+                                                    {"IPTC", "Country-PrimaryLocationName", "France"},
+                                                    {"QuickTime", "Location", "not a place name"},
+                                                    {"Composite", "GPSAltitude", "35 m Above Sea Level"}});
+    check(where == metadata::Rows({{"Location", "Eiffel Tower, Paris, Île-de-France, France"}, {"Altitude", "35 m Above Sea Level"}}) &&
+              metadata::location_info({{"EXIF", "Make", "TestCam"}}).isEmpty(),
+          "a photo's place is put together from its sub-location, city, state and country (each once), with its altitude");
 
     // ---- the viewer
     QString vdir = home_path("view");
@@ -506,9 +517,14 @@ int main(int argc, char **argv)
     // info panel
     v->go_to(0);
     v->toggle_info();
-    check(wait_for([&]() { return v->info->loaded; }) && v->info->text().contains("TestCam X1") &&
-              v->info->map_url.contains("mlat=51.500000&mlon=-0.125000") && settings().value("viewer_info_panel").toBool(),
+    bool info_loaded = wait_for([&]() { return v->info->loaded; });
+    QString info = v->info->text();
+    int gps_at = info.indexOf("Show on a map"), size_at = info.indexOf("\">Size</span>"), camera_at = info.indexOf("TestCam X1");
+    check(info_loaded && camera_at > 0 && v->info->map_url.contains("mlat=51.500000&mlon=-0.125000") &&
+              settings().value("viewer_info_panel").toBool(),
           "the info panel (I) shows the photo's details and a map link for its GPS position, and is remembered");
+    check(gps_at > 0 && size_at > 0 && gps_at < size_at && info.count("51.500000, -0.125000") == 1,
+          "...its GPS position first, above the file's size, date and folder (and not again with the camera's details)");
     int counted = 0, reds = 0;
     for (int i = 0; i < 256; ++i)
         counted += v->info->histogram->bins[0][i];

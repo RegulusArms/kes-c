@@ -6,6 +6,15 @@ What changed in the test suite (`tests/`) and in CI's test jobs (`.github/workfl
 newest first, and why. The versions and their grouping follow the main [CHANGELOG](../CHANGELOG.md): a test is listed
 under the version whose change it covers. What each test checks today is in [README.md](README.md).
 
+## 0.3.5-beta.0
+
+### Added
+
+- `viewer`: the info panel shows the GPS position above the file's size, date and folder, and only once (not again
+  with the camera's details); a photo's place is put together from its sub-location, city, state and country (each
+  part once, a QuickTime "Location" not taken for one) with its altitude (`metadata::location_info`). These cover the
+  info panel's new location section.
+
 ## 0.3.4-alpha.4
 
 ### Added

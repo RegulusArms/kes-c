@@ -595,13 +595,13 @@ void ViewerInfo::wheelEvent(QWheelEvent *ev)
     ev->accept();
 }
 
-void ViewerInfo::row(const QString &k, const QString &v, bool rich)
+void ViewerInfo::row(const QString &k, const QString &v, bool rich, int at)
 {
     auto *l = new QLabel(tx("<span style=\"color:#8a8a8a\">%1</span><br>%2").arg(k.toHtmlEscaped(), rich ? v : v.toHtmlEscaped()));
     l->setWordWrap(true);
     l->setTextInteractionFlags(rich ? Qt::TextBrowserInteraction : Qt::TextSelectableByMouse);
     l->setOpenExternalLinks(rich);
-    rows->addWidget(l);
+    rows->insertWidget(at, l);
 }
 
 void ViewerInfo::clear_rows()
@@ -615,10 +615,16 @@ void ViewerInfo::clear_rows()
 QString ViewerInfo::text() const
 {
     QStringList out{title->text()};
-    for (QLabel *l : rows_box->findChildren<QLabel *>())
-        out << l->text();
-    for (QPlainTextEdit *e : rows_box->findChildren<QPlainTextEdit *>())
-        out << e->toPlainText();
+    for (int i = 0; i < rows->count(); ++i) {   // in the order shown
+        QWidget *w = rows->itemAt(i)->widget();
+        if (auto *l = qobject_cast<QLabel *>(w))
+            out << l->text();
+        else if (auto *e = qobject_cast<QPlainTextEdit *>(w))
+            out << e->toPlainText();
+        else if (w)
+            for (QLabel *l : w->findChildren<QLabel *>())
+                out << l->text();
+    }
     return out.join('\n');
 }
 
@@ -650,11 +656,23 @@ void ViewerInfo::show_path(const QString &p)
                 basic << QVariant(QStringList{k, v});
             for (const auto &[k, v] : metadata::ai_info(p))
                 ai << QVariant(QStringList{k, v});
-            for (const metadata::MetaRow &m : metadata::full_metadata(p))
+            QList<metadata::MetaRow> full = metadata::full_metadata(p);
+            for (const metadata::MetaRow &m : full)
                 all << QVariant(QStringList{m.group, m.tag, m.value});
             double lat, lon;
-            if (metadata::gps_position(p, &lat, &lon))
+            bool has_gps = metadata::gps_position(p, &lat, &lon);
+            if (has_gps)
                 r["gps"] = QVariantList{lat, lon};
+            // its place, position and altitude, in the order shown; with an EXIF position, the "Position" row is shown
+            // as that (with its map link), put after the place when only EXIF has one
+            metadata::Rows loc = metadata::location_info(full);
+            bool position = std::any_of(loc.begin(), loc.end(), [](const auto &kv) { return kv.first == tx("Position"); });
+            if (has_gps && !position)
+                loc.insert(!loc.isEmpty() && loc.first().first == tx("Location") ? 1 : 0, qMakePair(tx("Position"), QString()));
+            QVariantList location;
+            for (const auto &[k, v] : loc)
+                location << QVariant(QStringList{k, v});
+            r["location"] = location;
             r["basic"] = basic;
             r["ai"] = ai;
             r["all"] = all;
@@ -666,15 +684,28 @@ void ViewerInfo::show_path(const QString &p)
             delete reading;
             QVariantMap r = res.toMap();
             QVariantList gps = r.value("gps").toList();
-            for (const QVariant &x : r.value("basic").toList()) {
+            // where it was taken first, above the file's own details (size, date, folder): its place, its GPS position
+            // (the EXIF one with a map link, else one given only in XMP), its altitude
+            QString gps_text;
+            for (const QVariant &x : r.value("basic").toList())
+                if (x.toStringList().value(0) == tx("GPS"))
+                    gps_text = x.toStringList().value(1);
+            int at = 0;
+            for (const QVariant &x : r.value("location").toList()) {
                 QStringList kv = x.toStringList();
-                if (kv.value(0) == "GPS" && gps.size() == 2) {
+                bool position = kv.value(0) == tx("Position");
+                if (position && gps.size() == 2) {
                     QString lat = QString::number(gps[0].toDouble(), 'f', 6), lon = QString::number(gps[1].toDouble(), 'f', 6);
                     self->map_url = QString("https://www.openstreetmap.org/?mlat=%1&mlon=%2#map=16/%1/%2").arg(lat, lon);
-                    self->row(tx("GPS"), tx("%1 · <a href=\"%2\">Show on a map</a>").arg(kv.value(1).toHtmlEscaped(), self->map_url), true);
+                    self->row(tx("GPS"), tx("%1 · <a href=\"%2\">Show on a map</a>").arg(gps_text.toHtmlEscaped(), self->map_url), true, at++);
                 } else {
-                    self->row(kv.value(0), kv.value(1));
+                    self->row(kv.value(0), kv.value(1), false, at++);
                 }
+            }
+            for (const QVariant &x : r.value("basic").toList()) {
+                QStringList kv = x.toStringList();
+                if (kv.value(0) != tx("GPS") || gps.size() != 2)
+                    self->row(kv.value(0), kv.value(1));
             }
             for (const QVariant &x : r.value("ai").toList()) {
                 QString k = x.toStringList().value(0), v = x.toStringList().value(1);
