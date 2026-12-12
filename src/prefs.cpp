@@ -171,6 +171,12 @@ static QList<Pref> build()
         "with the original's, read while it was copied. A copy that doesn't match is named in the job's log and its "
         "list of failures (a move then keeps its original). Onto a tape, the files are read back after the whole job, "
         "in the order they lie on it. Slower: every copy is read once more."));
+    add(TX_NOOP("Files"), TX_NOOP("Copying"), "merge_by", TX_NOOP("When merging, a file whose name is taken"), CHOICE, "name",
+        TX_NOOP("the File conflict window, for one copy or move"),
+        TX_NOOP("By name: the file is put beside the one there as “name-(1).ext”. By contents: the two are compared by "
+        "their SHA-256 hashes. The same contents: the file isn't copied again, and a move puts the original in the "
+        "trash. Different contents: the file is put beside as “name-(1a2b).ext”, the last four digits of its hash."))
+        .choices = {{TX_NOOP("Keep both, by name"), "name"}, {TX_NOOP("Compare contents (SHA-256); leave out identical files"), "hash"}};
     add(TX_NOOP("Files"), TX_NOOP("Jobs"), "jobs_save_logs", TX_NOOP("Save each finished job's log"), BOOL, false, QString(),
         TX_NOOP("Each job's log, with its steps, when it ran and how it ended, is saved as a file in "
         "~/.cache/kestrel-explorer/job-logs (a folder for each day), so it's kept after Clear Finished and after Kestrel "

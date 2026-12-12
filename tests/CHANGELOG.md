@@ -6,6 +6,20 @@ What changed in the test suite (`tests/`) and in CI's test jobs (`.github/workfl
 newest first, and why. The versions and their grouping follow the main [CHANGELOG](../CHANGELOG.md): a test is listed
 under the version whose change it covers. What each test checks today is in [README.md](README.md).
 
+## 0.3.5-beta.1
+
+### Added
+
+- `fileops`: a merge by contents (`Job::hash`) leaves out files and links identical to the ones there (also in a
+  folder merged into), puts a different file beside as `name-(hash).ext` (before `.tar.gz`), finds that copy
+  identical when merged again, and goes to `-(1)` after a hashed name taken by other contents; a move by contents puts
+  the identical originals in the trash and leaves no source folder; Keep Both by contents for a single moved file
+  that's identical trashes it and adds nothing. The File conflict window's box to compare contents starts as
+  Preferences says, excludes the box to replace, and plans merge-by-contents jobs (also "for all", met by a file).
+  These cover the new merge mode.
+- `admin_helper`: `"clash": "hash"` copies the same way, and a move leaves the identical originals in place and names
+  them in `"identical"` for Kestrel to put in the user's trash, so a merge retried as administrator behaves the same.
+
 ## 0.3.5-beta.0
 
 ### Added

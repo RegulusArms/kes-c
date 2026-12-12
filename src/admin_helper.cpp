@@ -36,6 +36,7 @@
 // - readdev (Back Up Drive to Image) only reads: a block device and nothing else, opened read-only, its bytes written
 //   into a FIFO the user made (theirs, and a FIFO: never a file), from which Kestrel, as the user, makes the image.
 
+#include <QCryptographicHash>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -118,13 +119,11 @@ struct Taken : Failure {
     std::string name;
 };
 
-// The name a merge gives an item whose name is taken there, as Kestrel's util merge_name(): "1.jpeg" → "1-(1).jpeg"
-// for n = 1, without an earlier "-(n)" ("1-(1).jpeg" → "1-(2).jpeg"); a folder's whole name is the stem. The
-// extension as Kestrel's split_ext: the last dot's (not a leading dot's), or .tar.gz and its kind.
-static std::string merge_name(const std::string &name, int n, bool is_dir)
+// name's extension, as Kestrel's split_ext: the last dot's (not a leading dot's), or .tar.gz and its kind
+static std::string ext_of(const std::string &name)
 {
-    std::string stem = name, ext;
-    if (!is_dir) {
+    std::string ext;
+    {
         std::string low;
         for (char c : name)
             low += char(std::tolower(static_cast<unsigned char>(c)));
@@ -141,8 +140,16 @@ static std::string merge_name(const std::string &name, int n, bool is_dir)
             if (dot != std::string::npos && first != std::string::npos && dot > first)
                 ext = name.substr(dot);
         }
-        stem = name.substr(0, name.size() - ext.size());
     }
+    return ext;
+}
+
+// The name a merge gives an item whose name is taken there, as Kestrel's util merge_name(): "1.jpeg" → "1-(1).jpeg"
+// for n = 1, without an earlier "-(n)" ("1-(1).jpeg" → "1-(2).jpeg"); a folder's whole name is the stem.
+static std::string merge_name(const std::string &name, int n, bool is_dir)
+{
+    std::string ext = is_dir ? std::string() : ext_of(name);
+    std::string stem = name.substr(0, name.size() - ext.size());
     // an earlier "-(digits)" at the end taken off, unless that's the whole name
     std::string bare = stem;
     size_t open = stem.rfind("-(");
@@ -551,8 +558,12 @@ public:
     // What a merge does with an item whose name is taken in the folder it goes into (Kestrel's Job::overwrite and
     // Job::resume): Rename puts it beside under the next free "name-(n).ext" and replaces nothing; Replace replaces a
     // file of that name (the user ticked the box for it); Resume is Rename, but leaves alone the copy Kestrel made there
-    // before (finishing its copy as administrator)
-    enum class Clash { Rename, Replace, Resume } clash = Clash::Rename;
+    // before (finishing its copy as administrator); Hash compares by contents (Kestrel's Job::hash: merge_by_hash)
+    enum class Clash { Rename, Replace, Resume, Hash } clash = Clash::Rename;
+    // Hash: the originals found already there with the same contents (not copied): a move leaves them where they are
+    // (and the folders holding them), and tells Kestrel their paths, to put in the user's trash as the user
+    std::set<std::pair<dev_t, ino_t>> identical;
+    std::vector<std::string> identical_left;
     std::set<std::string> left_out;   // attribute names a destination couldn't hold, told back with the answer
     int left_items = 0;
 
@@ -645,6 +656,8 @@ public:
             for (const std::string &e : list_dir(in.get())) {
                 if (clash == Clash::Replace)
                     copy(in.get(), e, out.get(), e, merge, owner);
+                else if (clash == Clash::Hash)
+                    merge_by_hash(in.get(), e, out.get(), e, owner);
                 else
                     merge_in(in.get(), e, out.get(), owner);
             }
@@ -770,6 +783,135 @@ public:
                     throw;
             }
         }
+    }
+
+    // One item (src in src_dir) of a merge by contents into the existing folder out, as dst, as Kestrel's
+    // merge_by_hash: under its own name when free, merged into a folder of that name; a file or link whose name is
+    // taken is compared with what's there (a file's SHA-256, a link's target): the same, it's left out (`identical`);
+    // different, it goes beside as "name-(1a2b).ext" (the last four hex digits of its hash), compared the same way if
+    // that's taken too, then "name-(1a2b)-(n).ext". A folder whose name a file has goes beside as "name-(n)". Each
+    // name is claimed: nothing there is replaced.
+    void merge_by_hash(int src_dir, const std::string &src, int out, const std::string &dst, const Owner &owner)
+    {
+        struct stat st;
+        if (!stat_at(src_dir, src, &st))
+            fail_errno();
+        bool is_dir = S_ISDIR(st.st_mode);
+        if (!is_dir && !S_ISREG(st.st_mode) && !S_ISLNK(st.st_mode))
+            throw Failure(src + " isn't a regular file, folder or link");
+        QByteArray own;
+        auto own_hash = [&]() {
+            if (own.isEmpty())
+                own = S_ISREG(st.st_mode) ? hash_file(src_dir, src) : link_hash(src_dir, src);
+            return own;
+        };
+        std::string hashed;
+        for (int n = 0;; ++n) {
+            check_cancel();
+            std::string name;
+            if (n == 0)
+                name = dst;
+            else if (is_dir)
+                name = merge_name(dst, n, true);
+            else {
+                if (hashed.empty()) {
+                    std::string ext = ext_of(dst);
+                    hashed = dst.substr(0, dst.size() - ext.size()) + "-(" + own_hash().toHex().right(4).toStdString() +
+                             ")" + ext;
+                }
+                name = n == 1 ? hashed : merge_name(hashed, n - 1, false);
+            }
+            struct stat there;
+            if (stat_at(out, name, &there)) {
+                if (is_dir && S_ISDIR(there.st_mode) && n == 0) {
+                    copy(src_dir, src, out, name, true, owner);   // a folder of that name: merged into
+                    return;
+                }
+                bool same = false;
+                if (S_ISREG(st.st_mode) && S_ISREG(there.st_mode))
+                    same = st.st_size == there.st_size && own_hash() == hash_file(out, name);
+                else if (S_ISLNK(st.st_mode) && S_ISLNK(there.st_mode))
+                    same = own_hash() == link_hash(out, name);
+                if (same) {
+                    identical.insert({st.st_dev, st.st_ino});
+                    done += 1 + (S_ISREG(st.st_mode) ? double(st.st_size) : 0);
+                    report(src);
+                    return;
+                }
+                continue;
+            }
+            try {
+                copy(src_dir, src, out, name, true, owner, false, true);
+                return;
+            } catch (const Taken &t) {
+                if (t.name != name)
+                    throw;
+            }
+        }
+    }
+
+    QByteArray hash_file(int dir, const std::string &name)
+    {
+        Fd fd(openat(dir, name.c_str(), O_RDONLY | O_NOFOLLOW | O_CLOEXEC));
+        if (fd.get() < 0)
+            fail_errno();
+        QCryptographicHash h(QCryptographicHash::Sha256);
+        std::vector<char> buf(1 << 20);
+        for (;;) {
+            check_cancel();
+            ssize_t n = read(fd.get(), buf.data(), buf.size());
+            if (n < 0 && errno == EINTR)
+                continue;
+            if (n < 0)
+                fail_errno();
+            if (n == 0)
+                return h.result();
+            h.addData(QByteArrayView(buf.data(), n));
+        }
+    }
+
+    static QByteArray link_hash(int dir, const std::string &name)
+    {
+        char target[PATH_MAX];
+        ssize_t n = readlinkat(dir, name.c_str(), target, sizeof target);
+        if (n < 0)
+            fail_errno();
+        return QCryptographicHash::hash(QByteArrayView(target, n), QCryptographicHash::Sha256);
+    }
+
+    // A move's last step in a merge by contents: src (name in dirfd, at path) deleted, except the originals that were
+    // already there (`identical`), which are listed in identical_left, and the folders holding them. Returns whether
+    // anything was left.
+    bool remove_but_identical(int dirfd, const std::string &name, const std::string &path, dev_t dev)
+    {
+        struct stat st;
+        if (!stat_at(dirfd, name, &st))
+            fail_errno();
+        if (!S_ISDIR(st.st_mode)) {
+            if (identical.count({st.st_dev, st.st_ino})) {
+                identical_left.push_back(path);
+                return true;
+            }
+            remove_tree(dirfd, name, st, dev);
+            done += 1;
+            return false;
+        }
+        if (st.st_dev != dev)
+            throw Failure(name + " is on another drive (a mount point); not deleting it");
+        bool kept = false;
+        {
+            Fd d = open_dir_at(dirfd, name, st);
+            for (const std::string &e : list_dir(d.get())) {
+                check_cancel();
+                kept |= remove_but_identical(d.get(), e, path + "/" + e, dev);
+            }
+        }
+        if (!kept) {
+            if (unlinkat(dirfd, name.c_str(), AT_REMOVEDIR) != 0)
+                fail_errno();
+            done += 1;
+        }
+        return kept;
     }
 
     // name (in dir, `there`) is the copy of src made before: a file with the same contents (compared byte for byte,
@@ -1001,6 +1143,13 @@ public:
             }
             if (errno == EEXIST)
                 throw conflict(dst.name);
+        }
+        if (merge && clash == Clash::Hash) {
+            merge_by_hash(src.dir.get(), src.name, dst.dir.get(), dst.name, keep_owner());
+            struct stat st;
+            if (stat_at(src.dir.get(), src.name, &st))
+                remove_but_identical(src.dir.get(), src.name, src.path, st.st_dev);
+            return;
         }
         copy(src.dir.get(), src.name, dst.dir.get(), dst.name, merge, keep_owner(), false, claim);
         remove(src.dir.get(), src.name);
@@ -1290,8 +1439,13 @@ static void handle(const QJsonObject &req, QJsonObject &reply)
         job.xattrs = req.value("xattrs").toBool();
         // a merge's "clash": absent (an older Kestrel) or unknown, nothing is replaced
         QString clash = req.value("clash").toString();
-        job.clash = clash == "replace" ? Job::Clash::Replace : clash == "resume" ? Job::Clash::Resume : Job::Clash::Rename;
-        if (op == "copy")
+        job.clash = clash == "replace" ? Job::Clash::Replace
+                    : clash == "resume"  ? Job::Clash::Resume
+                    : clash == "hash"    ? Job::Clash::Hash
+                                         : Job::Clash::Rename;
+        if (op == "copy" && merge && job.clash == Job::Clash::Hash)   // (also a single file kept beside one: Keep Both)
+            job.merge_by_hash(src.dir.get(), src.name, dst.dir.get(), dst.name, owner_of(dst.dir.get()));
+        else if (op == "copy")
             job.copy(src.dir.get(), src.name, dst.dir.get(), dst.name, merge, owner_of(dst.dir.get()), false, claim);
         else
             job.move(src, dst, merge, claim);
@@ -1301,6 +1455,12 @@ static void handle(const QJsonObject &req, QJsonObject &reply)
                 names << QString::fromStdString(n);
             reply["xattrs_left_out"] = names;
             reply["xattrs_items"] = job.left_items;
+        }
+        if (!job.identical_left.empty()) {   // a move by contents: these are for Kestrel to put in the trash
+            QJsonArray paths;
+            for (const std::string &p : job.identical_left)
+                paths << QString::fromStdString(p);
+            reply["identical"] = paths;
         }
     } else if (op == "rename") {
         const Walk &src = w.at("src"), &dst = w.at("dst");

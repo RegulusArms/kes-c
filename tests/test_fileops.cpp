@@ -9,6 +9,7 @@
 #include "prefs.h"
 #include "stats.h"
 
+#include <QCryptographicHash>
 #include <QComboBox>
 #include <QDir>
 #include <QDirIterator>
@@ -189,6 +190,71 @@ int main(int argc, char **argv)
                   text_of(P("R/dst/other-(1).txt")) == "the source's",
               "resume: the copy made before is left alone (no done-(1).txt), the rest copied, another file of the same "
               "name kept beside (" + got.join(", ") + ")");
+    }
+    // merge by contents (Job::hash): a name taken by the same contents isn't copied (a move puts the original in the
+    // trash); by other contents, the copy goes beside as name-(last 4 hex digits of its SHA-256).ext
+    {
+        auto tail = [](const QByteArray &data) {
+            return QString::fromLatin1(QCryptographicHash::hash(data, QCryptographicHash::Sha256).toHex().right(4));
+        };
+        make(P("H/src/same.txt"), "identical");
+        make(P("H/src/diff.tar.gz"), "the source's");
+        make(P("H/src/sub/inner.txt"), "inner, the same");
+        make(P("H/src/new.txt"), "new");
+        util::symlink("same.txt", P("H/src/link"));
+        make(P("H/dst/same.txt"), "identical");
+        make(P("H/dst/diff.tar.gz"), "someone else's");
+        make(P("H/dst/sub/inner.txt"), "inner, the same");
+        util::symlink("same.txt", P("H/dst/link"));
+        QString hashed = "diff-(" + tail("the source's") + ").tar.gz";
+        fileops::Job hj{"merge_copy", P("H/src"), P("H/dst"), true};
+        hj.hash = true;
+        bool ran = run_ops(w, {hj});
+        QStringList got = listdir(P("H/dst"));
+        got.sort();
+        QStringList want = {"diff.tar.gz", hashed, "link", "new.txt", "same.txt", "sub"};
+        want.sort();
+        check(ran && got == want && listdir(P("H/dst/sub")) == QStringList{"inner.txt"} &&
+                  text_of(P("H/dst/diff.tar.gz")) == "someone else's" && text_of(join(P("H/dst"), hashed)) == "the source's",
+              "merge by contents: identical files and links (also in a folder merged into) aren't copied again; a "
+              "different file goes beside as " + hashed + ", before .tar.gz (" + got.join(", ") + ")");
+        check(run_ops(w, {hj}) && listdir(P("H/dst")).size() == want.size(),
+              "merge by contents, again: the copy made under the hashed name is found identical, nothing added");
+        make(P("H/src/diff.tar.gz"), "changed again");   // a different file whose hashed name is taken by another
+        QString taken = "diff-(" + tail("changed again") + ").tar.gz";
+        make(join(P("H/dst"), taken), "a stranger under that name");
+        check(run_ops(w, {hj}) && text_of(join(P("H/dst"), taken)) == "a stranger under that name" &&
+                  text_of(P("H/dst/diff-(" + tail("changed again") + ")-(1).tar.gz")) == "changed again",
+              "merge by contents: a hashed name taken by other contents is kept, the copy goes beside it as -(1)");
+
+        QDir(join(TRASH_DIR(), "files")).removeRecursively();
+        makedirs(join(TRASH_DIR(), "files"), true);
+        fileops::Job mj{"merge_move", P("H/src"), P("H/dst"), true};
+        mj.hash = true;
+        make(P("H/src/diff.tar.gz"), "moved, different");
+        QString moved = "diff-(" + tail("moved, different") + ").tar.gz";
+        ran = run_ops(w, {mj});
+        QStringList trashed = listdir(join(TRASH_DIR(), "files"));
+        trashed.sort();
+        check(ran && !lexists(P("H/src")) && text_of(join(P("H/dst"), moved)) == "moved, different" &&
+                  text_of(P("H/dst/same.txt")) == "identical" &&
+                  trashed.contains("same.txt") && trashed.contains("inner.txt") && trashed.contains("link") &&
+                  trashed.contains("new.txt") && !trashed.contains(moved) && !trashed.contains("diff.tar.gz"),
+              "move merged by contents: the originals already there went to the trash, the different one moved in "
+              "beside, the source folder is gone (trash: " + trashed.join(", ") + ")");
+
+        // a single file kept beside one of the same name (Keep Both by contents): identical, a move trashes it
+        make(P("H/one/same.txt"), "identical");
+        fileops::Job one{"merge_move", P("H/one/same.txt"), P("H/dst/same.txt"), true};
+        one.hash = true;
+        check(run_ops(w, {one}) && !lexists(P("H/one/same.txt")) && text_of(P("H/dst/same.txt")) == "identical" &&
+                  !lexists(P("H/dst/same-(" + tail("identical") + ").txt")),
+              "Keep Both by contents, a moved file identical to the one there: the original goes to the trash, "
+              "nothing is added");
+        QDir(join(TRASH_DIR(), "files")).removeRecursively();
+        makedirs(join(TRASH_DIR(), "files"), true);
+        QDir(join(TRASH_DIR(), "info")).removeRecursively();
+        makedirs(join(TRASH_DIR(), "info"), true);
     }
     make(P("C/only-c.txt"), "c");
     check(run_ops(w, {{"copy", P("A"), P("C"), true}}), "a replace finishes");
@@ -1164,6 +1230,17 @@ int main(int argc, char **argv)
               "a file's Replace can't be clicked until the box is ticked");
         file_dlg.overwrite_box->setChecked(true);
         check(replace && replace->isEnabled(), "ticking the box lets a file's Replace be clicked");
+        check(!folder_dlg.hash_box->isChecked(), "the box to compare by contents starts as Preferences says (by name)");
+        folder_dlg.overwrite_box->setChecked(true);
+        folder_dlg.hash_box->setChecked(true);
+        bool unticked = !folder_dlg.overwrite_box->isChecked();
+        folder_dlg.overwrite_box->setChecked(true);
+        check(unticked && !folder_dlg.hash_box->isChecked(),
+              "comparing by contents and replacing exclude each other: ticking one unticks the other");
+        prefs::set("merge_by", "hash");
+        ConflictDialog by_hash(w, P("dst"), true);
+        check(by_hash.hash_box->isChecked(), "with Preferences set to compare contents, the box starts ticked");
+        prefs::set("merge_by", "name");
     }
     // ---- planning through the dialog: Merge without the box keeps both (also "for all", met by a file), with it
     // replaces
@@ -1172,7 +1249,7 @@ int main(int argc, char **argv)
         make(P("pl/src/g.txt"), "new g");
         make(P("pl/dst/f/x.txt"), "old");
         make(P("pl/dst/g.txt"), "old g");
-        auto plan = [&](bool tick, QList<fileops::Job> &out) {
+        auto plan = [&](bool tick, QList<fileops::Job> &out, bool by_hash = false) {
             bool done = false;
             fileops::plan_transfer(w, {P("pl/src/f"), P("pl/src/g.txt")}, P("pl/dst"), "copy",
                                    [&](const QList<fileops::Job> &jobs) { out = jobs, done = true; });
@@ -1180,6 +1257,7 @@ int main(int argc, char **argv)
             wait_for([&]() { return (dlg = shown_window<ConflictDialog>()) != nullptr; }, 5000);
             if (dlg) {
                 dlg->overwrite_box->setChecked(tick);
+                dlg->hash_box->setChecked(by_hash);
                 dlg->all_box->setChecked(true);
                 for (QPushButton *b : dlg->findChildren<QPushButton *>())
                     if (b->text() == "Merge")
@@ -1197,6 +1275,12 @@ int main(int argc, char **argv)
         check(planned && over.size() == 2 && over[0].op == "merge_copy" && over[0].overwrite && over[1].op == "copy" &&
                   over[1].dst == P("pl/dst/g.txt") && over[1].replace,
               "Merge with the box ticked plans a merge that replaces, and \"for all\" replaces a file");
+        QList<fileops::Job> hashed;
+        planned = plan(false, hashed, true);
+        check(planned && hashed.size() == 2 && hashed[0].op == "merge_copy" && hashed[0].hash && !hashed[0].overwrite &&
+                  hashed[1].op == "merge_copy" && hashed[1].hash && hashed[1].dst == P("pl/dst/g.txt"),
+              "Merge comparing by contents plans a merge by contents, and \"for all\" compares a file with the one "
+              "of its name the same way");
         QDir(P("pl")).removeRecursively();
     }
 

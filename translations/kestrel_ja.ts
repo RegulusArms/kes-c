@@ -12,6 +12,7 @@
     </message>
     <message numerus="yes">
         <location line="+0"/>
+        <location filename="../src/archivebrowser.cpp" line="+1268"/>
         <source>%Ln item(s) copied</source>
         <translation>
             <numerusform>%Ln 項目をコピーしました</numerusform>
@@ -31,7 +32,7 @@
         <location line="+2"/>
         <location line="+3"/>
         <location line="+9"/>
-        <location filename="../src/app.cpp" line="+701"/>
+        <location filename="../src/app.cpp" line="+702"/>
         <location line="+609"/>
         <location filename="../src/menus.cpp" line="+136"/>
         <source>Paste</source>
@@ -71,7 +72,7 @@
     </message>
     <message>
         <location line="+18"/>
-        <location filename="../src/widgets.cpp" line="+2219"/>
+        <location filename="../src/widgets.cpp" line="+2268"/>
         <source>Drop</source>
         <translation>ドロップ</translation>
     </message>
@@ -238,7 +239,7 @@
         <location line="+97"/>
         <location line="+75"/>
         <location filename="../src/convert.cpp" line="+90"/>
-        <location filename="../src/fileops.cpp" line="+1131"/>
+        <location filename="../src/fileops.cpp" line="+1137"/>
         <location line="+1"/>
         <source>%1 of %2 — %3</source>
         <translation>%1 / %2 — %3</translation>
@@ -703,35 +704,41 @@ sudo apt install pkexec</translation>
     </message>
     <message>
         <location filename="../src/app.cpp" line="-1264"/>
-        <location filename="../src/archivewin.cpp" line="+335"/>
+        <location filename="../src/archivebrowser.cpp" line="-1069"/>
+        <location line="+422"/>
+        <location filename="../src/archivewin.cpp" line="+337"/>
         <location filename="../src/diskusage.cpp" line="-260"/>
         <location filename="../src/dupes.cpp" line="+370"/>
         <location filename="../src/fsmodel.cpp" line="+776"/>
         <location filename="../src/linkwin.cpp" line="-586"/>
         <location filename="../src/pgp.cpp" line="+460"/>
         <location filename="../src/prefs.cpp" line="+56"/>
-        <location filename="../src/widgets.cpp" line="-1481"/>
+        <location filename="../src/widgets.cpp" line="-1525"/>
         <source>Name</source>
         <translation>名前</translation>
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../src/archivebrowser.cpp" line="-422"/>
+        <location line="+422"/>
         <location filename="../src/archivewin.cpp" line="+0"/>
         <location filename="../src/compare.cpp" line="+887"/>
         <location filename="../src/diskusage.cpp" line="+0"/>
         <location filename="../src/dupes.cpp" line="+0"/>
         <location filename="../src/fsmodel.cpp" line="+2"/>
-        <location filename="../src/pane.cpp" line="+888"/>
+        <location filename="../src/pane.cpp" line="+870"/>
         <location filename="../src/prefs.cpp" line="+0"/>
         <location filename="../src/ramdiskwin.cpp" line="+50"/>
-        <location filename="../src/viewer.cpp" line="+637"/>
+        <location filename="../src/viewer.cpp" line="+643"/>
         <location filename="../src/widgets.cpp" line="+0"/>
-        <location line="+2159"/>
+        <location line="+2203"/>
         <source>Size</source>
         <translation>サイズ</translation>
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../src/archivebrowser.cpp" line="-422"/>
+        <location line="+422"/>
         <location filename="../src/fsmodel.cpp" line="+2"/>
         <location filename="../src/pane.cpp" line="-3"/>
         <location filename="../src/prefs.cpp" line="+0"/>
@@ -742,13 +749,15 @@ sudo apt install pkexec</translation>
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../src/archivebrowser.cpp" line="-422"/>
+        <location line="+422"/>
         <location filename="../src/archivewin.cpp" line="+0"/>
         <location filename="../src/dupes.cpp" line="+0"/>
         <location filename="../src/prefs.cpp" line="+0"/>
         <location line="+9"/>
         <location filename="../src/viewer.cpp" line="+1"/>
-        <location filename="../src/widgets.cpp" line="-2160"/>
-        <location line="+2162"/>
+        <location filename="../src/widgets.cpp" line="-2204"/>
+        <location line="+2206"/>
         <source>Modified</source>
         <translation>更新日時</translation>
     </message>
@@ -844,6 +853,7 @@ Turn off in large or slow folders to speed things up.</source>
     <message>
         <location line="+9"/>
         <location line="+1"/>
+        <location filename="../src/archivebrowser.cpp" line="-74"/>
         <source>Sort</source>
         <translation>並べ替え</translation>
     </message>
@@ -855,12 +865,14 @@ Turn off in large or slow folders to speed things up.</source>
     </message>
     <message>
         <location line="+21"/>
+        <location filename="../src/archivebrowser.cpp" line="+78"/>
         <location filename="../src/prefs.cpp" line="-19"/>
         <source>Ascending</source>
         <translation>昇順</translation>
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../src/archivebrowser.cpp" line="+1"/>
         <location filename="../src/prefs.cpp" line="+0"/>
         <source>Descending</source>
         <translation>降順</translation>
@@ -1023,7 +1035,7 @@ Turn off in large or slow folders to speed things up.</source>
     </message>
     <message>
         <location line="+10"/>
-        <location filename="../src/viewer.cpp" line="+897"/>
+        <location filename="../src/viewer.cpp" line="+928"/>
         <source>Edit</source>
         <translation>編集</translation>
     </message>
@@ -1051,7 +1063,7 @@ Turn off in large or slow folders to speed things up.</source>
         <location filename="../src/jobswin.cpp" line="-304"/>
         <location filename="../src/menus.cpp" line="+0"/>
         <location filename="../src/towerwin.cpp" line="+19"/>
-        <location filename="../src/viewer.cpp" line="-846"/>
+        <location filename="../src/viewer.cpp" line="-852"/>
         <location filename="../src/widgets.cpp" line="+667"/>
         <source>Copy</source>
         <translation>コピー</translation>
@@ -1086,7 +1098,7 @@ Turn off in large or slow folders to speed things up.</source>
     <message>
         <location line="-754"/>
         <location filename="../src/menus.cpp" line="-36"/>
-        <location filename="../src/viewer.cpp" line="+1413"/>
+        <location filename="../src/viewer.cpp" line="+1419"/>
         <source>Copy Path</source>
         <translation>パスをコピー</translation>
     </message>
@@ -1113,7 +1125,7 @@ Turn off in large or slow folders to speed things up.</source>
         <location line="+2"/>
         <location line="+1"/>
         <location line="+1"/>
-        <location line="+179"/>
+        <location line="+193"/>
         <location filename="../src/viewer.cpp" line="-52"/>
         <source>View</source>
         <translation>表示</translation>
@@ -1157,7 +1169,7 @@ Turn off in large or slow folders to speed things up.</source>
     </message>
     <message>
         <location line="-585"/>
-        <location filename="../src/prefs.cpp" line="-148"/>
+        <location filename="../src/prefs.cpp" line="-162"/>
         <location line="+2"/>
         <location filename="../src/widgets.cpp" line="-1284"/>
         <source>Sidebar</source>
@@ -1215,7 +1227,7 @@ Turn off in large or slow folders to speed things up.</source>
     <message>
         <location line="+1"/>
         <location filename="../src/dupes.cpp" line="-27"/>
-        <location filename="../src/pane.cpp" line="-500"/>
+        <location filename="../src/pane.cpp" line="-482"/>
         <location filename="../src/prefs.cpp" line="+49"/>
         <location line="+1"/>
         <source>Search</source>
@@ -1561,7 +1573,8 @@ Turn off in large or slow folders to speed things up.</source>
     </message>
     <message numerus="yes">
         <location line="+34"/>
-        <location filename="../src/archivewin.cpp" line="+105"/>
+        <location filename="../src/archivebrowser.cpp" line="+228"/>
+        <location filename="../src/archivewin.cpp" line="+122"/>
         <location filename="../src/dialogs.cpp" line="+548"/>
         <location filename="../src/diskusage.cpp" line="-139"/>
         <source>%Ln folder(s)</source>
@@ -1587,6 +1600,8 @@ Turn off in large or slow folders to speed things up.</source>
         <translation>%2 中 %1 を選択</translation>
     </message>
     <message numerus="yes">
+        <location line="+2"/>
+        <location filename="../src/archivebrowser.cpp" line="+3"/>
         <location line="+2"/>
         <location filename="../src/widgets.cpp" line="+631"/>
         <source>%Ln item(s)</source>
@@ -1647,6 +1662,8 @@ Turn off in large or slow folders to speed things up.</source>
     <message>
         <location line="-302"/>
         <location line="+570"/>
+        <location filename="../src/archivebrowser.cpp" line="+110"/>
+        <location line="+236"/>
         <location filename="../src/archivewin.cpp" line="+51"/>
         <location line="+114"/>
         <location line="+12"/>
@@ -1856,18 +1873,22 @@ Turn off in large or slow folders to speed things up.</source>
     </message>
     <message>
         <location line="+4"/>
-        <location filename="../src/archivewin.cpp" line="-301"/>
-        <location line="+178"/>
+        <location filename="../src/archivebrowser.cpp" line="-653"/>
+        <location line="+424"/>
+        <location filename="../src/archivewin.cpp" line="-318"/>
+        <location line="+195"/>
         <location filename="../src/menus.cpp" line="+4"/>
         <source>Extract Here</source>
         <translation>ここに展開</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location filename="../src/archivewin.cpp" line="-176"/>
-        <location line="+177"/>
+        <location filename="../src/archivebrowser.cpp" line="-422"/>
+        <location line="+423"/>
+        <location filename="../src/archivewin.cpp" line="-193"/>
+        <location line="+194"/>
         <location filename="../src/menus.cpp" line="+0"/>
-        <location filename="../src/prefs.cpp" line="+134"/>
+        <location filename="../src/prefs.cpp" line="+140"/>
         <location line="+1"/>
         <location line="+1"/>
         <location line="+2"/>
@@ -1878,8 +1899,10 @@ Turn off in large or slow folders to speed things up.</source>
     </message>
     <message>
         <location line="+4"/>
-        <location filename="../src/archivewin.cpp" line="+181"/>
+        <location filename="../src/archivebrowser.cpp" line="+486"/>
         <location filename="../src/menus.cpp" line="+1"/>
+        <location filename="../src/prefs.cpp" line="+1"/>
+        <location line="+4"/>
         <source>Open as Archive</source>
         <translation>アーカイブとして開く</translation>
     </message>
@@ -1925,7 +1948,7 @@ Turn off in large or slow folders to speed things up.</source>
     <message>
         <location line="+8"/>
         <location filename="../src/menus.cpp" line="+2"/>
-        <location filename="../src/prefs.cpp" line="-8"/>
+        <location filename="../src/prefs.cpp" line="-13"/>
         <source>Compress…</source>
         <translation>圧縮…</translation>
     </message>
@@ -2302,8 +2325,8 @@ They will be regenerated as you browse.</source>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/prefs.cpp" line="-162"/>
-        <location line="+184"/>
+        <location filename="../src/prefs.cpp" line="-168"/>
+        <location line="+198"/>
         <source>Show hidden files</source>
         <translation>隠しファイルを表示</translation>
     </message>
@@ -2384,7 +2407,7 @@ They will be regenerated as you browse.</source>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/prefs.cpp" line="-128"/>
+        <location filename="../src/prefs.cpp" line="-142"/>
         <location line="+1"/>
         <location line="+1"/>
         <location line="+2"/>
@@ -2539,7 +2562,7 @@ They will be regenerated as you browse.</source>
     </message>
     <message numerus="yes">
         <location line="+27"/>
-        <location filename="../src/fileops.cpp" line="+998"/>
+        <location filename="../src/fileops.cpp" line="+1111"/>
         <location filename="../src/hashcheck.cpp" line="+487"/>
         <source>…and %Ln more</source>
         <translation>
@@ -2793,7 +2816,7 @@ Kestrel のウィンドウがなくても続行できます。ジョブウィン
     </message>
     <message>
         <location line="+59"/>
-        <location filename="../src/archivewin.cpp" line="-258"/>
+        <location filename="../src/archivewin.cpp" line="-76"/>
         <location filename="../src/hashcheck.cpp" line="-339"/>
         <location filename="../src/opening.cpp" line="-143"/>
         <location filename="../src/pgp.cpp" line="-26"/>
@@ -2878,6 +2901,7 @@ Kestrel のウィンドウがなくても続行できます。ジョブウィン
         <location line="+36"/>
         <location line="+45"/>
         <location line="+297"/>
+        <location filename="../src/archivebrowser.cpp" line="-355"/>
         <location filename="../src/convert.cpp" line="+640"/>
         <source>Extract</source>
         <translation>展開</translation>
@@ -3039,7 +3063,7 @@ Kestrel のウィンドウがなくても続行できます。ジョブウィン
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/pane.cpp" line="+512"/>
+        <location filename="../src/pane.cpp" line="+494"/>
         <source>KB</source>
         <translation>KB</translation>
     </message>
@@ -3254,7 +3278,7 @@ Kestrel のウィンドウがなくても続行できます。ジョブウィン
     </message>
     <message>
         <location line="+3"/>
-        <location filename="../src/prefs.cpp" line="+121"/>
+        <location filename="../src/prefs.cpp" line="+127"/>
         <source>Keep both (rename)</source>
         <translation>両方残す (名前を変更)</translation>
     </message>
@@ -3262,7 +3286,7 @@ Kestrel のウィンドウがなくても続行できます。ジョブウィン
         <location line="+1"/>
         <location filename="../src/chooser.cpp" line="+259"/>
         <location filename="../src/compare.cpp" line="+1"/>
-        <location filename="../src/fileops.cpp" line="+905"/>
+        <location filename="../src/fileops.cpp" line="+944"/>
         <location filename="../src/prefs.cpp" line="+0"/>
         <source>Replace</source>
         <translation>置き換え</translation>
@@ -3333,7 +3357,7 @@ Kestrel のウィンドウがなくても続行できます。ジョブウィン
     </message>
     <message>
         <location line="+14"/>
-        <location filename="../src/archivewin.cpp" line="+85"/>
+        <location filename="../src/archivewin.cpp" line="+84"/>
         <source>Extract To</source>
         <translation>展開先</translation>
     </message>
@@ -3595,67 +3619,154 @@ Install it with:  sudo apt install %2</source>
         <translation>「%1」に圧縮</translation>
     </message>
     <message>
-        <location filename="../src/archivewin.cpp" line="-353"/>
+        <location filename="../src/archivebrowser.cpp" line="-865"/>
+        <location filename="../src/archivewin.cpp" line="-373"/>
         <source>Encrypted: extracting it needs the archive&apos;s password</source>
         <translation>暗号化済み: 展開にはアーカイブのパスワードが必要です</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location filename="../src/archivewin.cpp" line="+47"/>
         <source>Couldn&apos;t make a temporary folder in %1</source>
         <translation>%1 に一時フォルダーを作成できませんでした</translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location filename="../src/archivebrowser.cpp" line="+921"/>
+        <location filename="../src/archivewin.cpp" line="+54"/>
         <source>Extracting for a drop</source>
         <translation>ドロップ用に展開中</translation>
     </message>
     <message>
-        <location line="+62"/>
+        <location line="-644"/>
+        <location filename="../src/archivewin.cpp" line="+65"/>
         <source>%1 — Archive</source>
         <translation>%1 — アーカイブ</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-122"/>
+        <source>Drag</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+137"/>
+        <source>Back (Alt+Left)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Forward (Alt+Right)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Up (Alt+Up)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Icons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <location filename="../src/archivewin.cpp" line="+4"/>
         <source>Extract the selected items next to the archive</source>
         <translation>選択した項目をアーカイブの横に展開</translation>
     </message>
     <message>
         <location line="+2"/>
+        <location filename="../src/archivewin.cpp" line="+2"/>
         <source>Extract the selected items into a folder you choose</source>
         <translation>選択した項目を指定したフォルダーに展開</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/archivewin.cpp" line="+1"/>
         <source>Extract All…</source>
         <translation>すべて展開…</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/archivewin.cpp" line="+1"/>
         <source>Test</source>
         <translation>テスト</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/archivewin.cpp" line="+1"/>
         <source>Check every file in the archive against its checksum, without extracting</source>
         <translation>展開せずに、アーカイブ内の各ファイルをチェックサムで検査</translation>
     </message>
     <message>
+        <location line="+57"/>
+        <source>Zoom (Ctrl+wheel, Ctrl++ / Ctrl+−)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+238"/>
+        <source>%1 in %2, %3%4.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>%1 selected (%2). %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location line="+2"/>
+        <source>This folder: %1. Whole archive: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+114"/>
+        <source>View	Space</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Copy	Ctrl+C</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+134"/>
+        <location line="+76"/>
+        <source>Some of the items couldn&apos;t be extracted from the archive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-36"/>
+        <source>Encrypted items can be dragged out only once the archive&apos;s password has been given.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+49"/>
+        <source>Opening %1 from %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/archivewin.cpp" line="+2"/>
         <source>Filter by name</source>
         <translation>名前で絞り込み</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location filename="../src/archivebrowser.cpp" line="-998"/>
+        <location line="+422"/>
+        <location filename="../src/archivewin.cpp" line="+11"/>
         <source>Packed</source>
         <translation>圧縮後</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="-61"/>
+        <source>Filter this folder by name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+50"/>
+        <location filename="../src/archivewin.cpp" line="+13"/>
         <source>Reading the archive…</source>
         <translation>アーカイブを読み込み中…</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location filename="../src/archivewin.cpp" line="+53"/>
         <source>Kestrel needs another program to open it. Install it with:  sudo apt install %1</source>
         <translation>開くには別のプログラムが必要です。次のコマンドでインストールしてください:  sudo apt install %1</translation>
     </message>
@@ -3684,17 +3795,18 @@ Install it with:  sudo apt install %2</source>
         <translation>アーカイブの読み込みをキャンセルしました。</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+13"/>
         <source>Couldn&apos;t read the archive: %1</source>
         <translation>アーカイブを読み込めませんでした: %1</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+16"/>
         <source>%1 in %2, %3%4. Select items to extract them; a folder brings what&apos;s inside.</source>
         <translation>%2 に %1、%3%4。項目を選択すると展開できます。フォルダーは中身ごと展開されます。</translation>
     </message>
     <message numerus="yes">
-        <location line="+1"/>
+        <location filename="../src/archivebrowser.cpp" line="+244"/>
+        <location filename="../src/archivewin.cpp" line="+1"/>
         <location filename="../src/dialogs.cpp" line="-949"/>
         <location line="+27"/>
         <location filename="../src/diskusage.cpp" line="-426"/>
@@ -3708,21 +3820,23 @@ Install it with:  sudo apt install %2</source>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/archivewin.cpp" line="+1"/>
         <source> · encrypted</source>
         <translation> · 暗号化済み</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location filename="../src/archivewin.cpp" line="+85"/>
         <source>Extracting from %1</source>
         <translation>%1 から展開中</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location filename="../src/archivebrowser.cpp" line="+229"/>
+        <location filename="../src/archivewin.cpp" line="+46"/>
         <source>Extracting from %1 cancelled</source>
         <translation>%1 からの展開をキャンセルしました</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location filename="../src/archivewin.cpp" line="+5"/>
         <source>Extracting from %1 cancelled: no password</source>
         <translation>%1 からの展開をキャンセルしました: パスワードなし</translation>
     </message>
@@ -3734,12 +3848,33 @@ Install it with:  sudo apt install %2</source>
         </translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location filename="../src/archivebrowser.cpp" line="+121"/>
+        <location filename="../src/archivewin.cpp" line="+34"/>
         <source>No application is set to open “%1”.</source>
         <translation>「%1」を開くアプリケーションが設定されていません。</translation>
     </message>
     <message>
-        <location line="+60"/>
+        <location line="+11"/>
+        <source>Quick Look (Space) shows pictures: select one or more.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Viewing pictures from %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <source>Copying from %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+167"/>
+        <source>Thumbnails from %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+45"/>
         <source>Kestrel needs another program to open “%1”.
 
 Install it with:  sudo apt install </source>
@@ -3902,7 +4037,7 @@ Install it with:  sudo apt install </source>
         <location filename="../src/dupes.cpp" line="-202"/>
         <location filename="../src/fsmodel.cpp" line="-11"/>
         <location filename="../src/linkwin.cpp" line="-521"/>
-        <location filename="../src/viewer.cpp" line="-453"/>
+        <location filename="../src/viewer.cpp" line="-484"/>
         <source>Folder</source>
         <translation>フォルダー</translation>
     </message>
@@ -4149,7 +4284,7 @@ Install it with:  sudo apt install </source>
     </message>
     <message>
         <location line="+49"/>
-        <location filename="../src/viewer.cpp" line="+711"/>
+        <location filename="../src/viewer.cpp" line="+742"/>
         <source>Copying to %1</source>
         <translation>%1 にコピー中</translation>
     </message>
@@ -4718,7 +4853,7 @@ Delete them and sync?</source>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/thumbs.cpp" line="+51"/>
+        <location filename="../src/thumbs.cpp" line="+53"/>
         <source>Grey</source>
         <translation>グレー</translation>
     </message>
@@ -4746,9 +4881,9 @@ Delete them and sync?</source>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/prefs.cpp" line="-173"/>
+        <location filename="../src/prefs.cpp" line="-179"/>
         <location line="+2"/>
-        <location line="+183"/>
+        <location line="+197"/>
         <location line="+1"/>
         <source> px</source>
         <translation> px</translation>
@@ -4851,7 +4986,7 @@ Delete them and sync?</source>
     </message>
     <message>
         <location line="+3"/>
-        <location filename="../src/prefs.cpp" line="-106"/>
+        <location filename="../src/prefs.cpp" line="-120"/>
         <source> MB</source>
         <translation> MB</translation>
     </message>
@@ -6003,7 +6138,7 @@ Actual: %2</source>
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/pane.cpp" line="-491"/>
+        <location filename="../src/pane.cpp" line="-473"/>
         <source>Regular expression</source>
         <translation>正規表現</translation>
     </message>
@@ -6191,7 +6326,7 @@ Actual: %2</source>
     </message>
     <message>
         <location line="+3"/>
-        <location filename="../src/prefs.cpp" line="+121"/>
+        <location filename="../src/prefs.cpp" line="+127"/>
         <source> KB</source>
         <translation> KB</translation>
     </message>
@@ -6470,7 +6605,7 @@ Actual: %2</source>
     </message>
     <message>
         <location line="+3"/>
-        <location filename="../src/thumbs.cpp" line="+1556"/>
+        <location filename="../src/thumbs.cpp" line="+1647"/>
         <source>Looking through %1</source>
         <translation>%1 を調べています</translation>
     </message>
@@ -6623,7 +6758,7 @@ This can&apos;t be undone.</source>
 %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/fileops.cpp" line="-2864"/>
+        <location filename="../src/fileops.cpp" line="-3022"/>
         <source>… %Ln line(s) not kept …</source>
         <translation>
             <numerusform>… %Ln 行を省略 …</numerusform>
@@ -6733,7 +6868,7 @@ This can&apos;t be undone.</source>
         <translation>削除 %1</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+53"/>
         <source>Counting…</source>
         <translation>数えています…</translation>
     </message>
@@ -6743,13 +6878,13 @@ This can&apos;t be undone.</source>
         <translation>  完了 (既存のものを置き換え)</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>  done</source>
         <translation>  完了</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+19"/>
+        <location line="+20"/>
         <source>  failed: %1</source>
         <translation>  失敗: %1</translation>
     </message>
@@ -6759,14 +6894,14 @@ This can&apos;t be undone.</source>
         <translation>  キャンセル</translation>
     </message>
     <message>
-        <location line="-856"/>
-        <location line="+925"/>
+        <location line="-862"/>
+        <location line="+931"/>
         <location line="+5"/>
         <source>%1/s</source>
         <translation>%1/秒</translation>
     </message>
     <message>
-        <location line="-917"/>
+        <location line="-923"/>
         <source>%1  %2% · %3</source>
         <translation>%1  %2% · %3</translation>
     </message>
@@ -6796,7 +6931,12 @@ This can&apos;t be undone.</source>
         <translation>%1 で完了しました</translation>
     </message>
     <message>
-        <location line="+778"/>
+        <location line="+782"/>
+        <source>  done (merged by contents; nothing there replaced)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>  done (merged into the folder there, replacing files with the same names)</source>
         <translation>  完了 (既存のフォルダーに統合し、同じ名前のファイルを置き換えました)</translation>
     </message>
@@ -6806,7 +6946,7 @@ This can&apos;t be undone.</source>
         <translation>  完了 (既存のフォルダーに統合しました。中のものは何も置き換えていません)</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <source>%1: the copy doesn&apos;t match the original (read back after copying). It&apos;s kept; copy it again.</source>
         <translation>%1: コピーが元のファイルと一致しません (コピー後に読み直しました)。コピーは残してあります。もう一度コピーしてください。</translation>
     </message>
@@ -6833,14 +6973,14 @@ This can&apos;t be undone.</source>
     </message>
     <message numerus="yes">
         <location line="+6"/>
-        <location line="+1100"/>
+        <location line="+1229"/>
         <source>Extended attributes left out on %Ln item(s), as the destination can&apos;t hold them: %1</source>
         <translation>
             <numerusform>保存先が保持できないため、%Ln 個の項目の拡張属性を除外しました: %1</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location line="-1091"/>
+        <location line="-1220"/>
         <source>%Ln file(s) cloned (the copy shares the original&apos;s space until one of them changes)</source>
         <translation>
             <numerusform>%Ln 個のファイルをクローンしました (どちらかが変更されるまで、コピーは元のファイルと容量を共有します)</numerusform>
@@ -6902,39 +7042,67 @@ This can&apos;t be undone.</source>
     </message>
     <message>
         <location line="+51"/>
-        <location line="+108"/>
+        <location line="+128"/>
         <source>%1 is a folder</source>
         <translation>%1 はフォルダーです</translation>
     </message>
     <message numerus="yes">
-        <location line="-91"/>
+        <location line="-110"/>
         <source>%Ln copied file(s) don&apos;t match their originals (read back after copying), so nothing was deleted from where it came from: %1</source>
         <translation>
             <numerusform>コピーした %Ln 個のファイルが元のファイルと一致しないため (コピー後に読み直しました)、元の場所からは何も削除していません: %1</numerusform>
         </translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+13"/>
+        <source>“%1” is already there with the same contents, but couldn&apos;t be put in the trash (%2), so nothing more was deleted from where it came from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <location line="+912"/>
+        <source>  “%1” was already there with the same contents: put in the trash</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-872"/>
         <source>%1 is on another drive (a mount point); not deleting it</source>
         <translation>%1 は別のドライブ (マウントポイント) にあるため削除しません</translation>
     </message>
     <message>
-        <location line="+102"/>
+        <location line="+107"/>
         <source>%1 exists and isn&apos;t a folder</source>
         <translation>%1 は存在しますがフォルダーではありません</translation>
     </message>
     <message>
         <location line="+53"/>
+        <location line="+56"/>
         <source>%1 isn&apos;t a regular file, folder or link</source>
         <translation>%1 は通常のファイル、フォルダー、リンクのいずれでもありません</translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="-17"/>
         <source>  “%1” was there already: kept, and the copy put beside it as “%2”</source>
         <translation>  「%1」はすでにありました: 残して、コピーを「%2」として隣に置きました</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="+21"/>
+        <location line="+67"/>
+        <source>Comparing — %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-37"/>
+        <source>  “%1” is there already as “%2”, with the same contents: not copied</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>  “%1” was there already, with other contents: kept, and the copy put beside it as “%2”</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+72"/>
         <source>%1 changed while it was being copied</source>
         <translation>%1 はコピー中に変更されました</translation>
     </message>
@@ -7085,8 +7253,13 @@ This can&apos;t be undone.</source>
         </translation>
     </message>
     <message>
-        <location line="+74"/>
-        <location filename="../src/metadata.cpp" line="+532"/>
+        <location line="+46"/>
+        <source>“%1” is already there with the same contents, but couldn&apos;t be put in the trash (%2): it&apos;s left where it was</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+44"/>
+        <location filename="../src/metadata.cpp" line="+533"/>
         <source>%1 s</source>
         <translation>%1 秒</translation>
     </message>
@@ -7155,7 +7328,7 @@ This can&apos;t be undone.</source>
         <translation>結合は元に戻せません: 置き換えられたものは失われます。</translation>
     </message>
     <message>
-        <location line="+763"/>
+        <location line="+770"/>
         <source>Merge puts the contents into the existing folder. Nothing there is replaced: a file
 with the same name as one there is put beside it as “name-(1).ext”. A merge can&apos;t be undone.</source>
         <translation>統合すると、中身が既存のフォルダーに入ります。そこにあるものは置き換えられません:
@@ -7172,7 +7345,19 @@ with the same name as one there is put beside it as “name-(1).ext”. A merge 
         <translation>そこにあるファイルの置き換えを許可する (完全に失われます)</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+3"/>
+        <source>Compare files with the same names by their contents (SHA-256): identical ones aren&apos;t copied again
+(a move puts their originals in the trash), different ones go beside as “name-(1a2b).ext”</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Keep Both compares the two by their contents (SHA-256): identical, it isn&apos;t copied again
+(a move puts the original in the trash); different, it goes beside as “name-(1a2b).ext”</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+18"/>
         <source>Merge</source>
         <translation>統合</translation>
     </message>
@@ -7182,7 +7367,7 @@ with the same name as one there is put beside it as “name-(1).ext”. A merge 
         <translation>両方残す</translation>
     </message>
     <message>
-        <location line="-776"/>
+        <location line="-799"/>
         <source>Replace can&apos;t be undone: what was replaced is gone.</source>
         <translation>置き換えは元に戻せません: 置き換えられたものは失われます。</translation>
     </message>
@@ -7228,7 +7413,7 @@ with the same name as one there is put beside it as “name-(1).ext”. A merge 
         </translation>
     </message>
     <message>
-        <location line="+64"/>
+        <location line="+70"/>
         <source>Cannot transfer</source>
         <translation>転送できません</translation>
     </message>
@@ -7243,7 +7428,7 @@ with the same name as one there is put beside it as “name-(1).ext”. A merge 
         <translation>「%1」をそれ自体の中にコピーすることはできません。</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+58"/>
         <source>Counting files</source>
         <translation>ファイルを数えています</translation>
     </message>
@@ -7412,7 +7597,7 @@ Copy them anyway?</source>
 に「%2」という名前の%1がすでに存在します</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+26"/>
         <source>Apply this action to all conflicts</source>
         <translation>すべての競合にこの操作を適用</translation>
     </message>
@@ -7423,7 +7608,7 @@ Copy them anyway?</source>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/pane.cpp" line="+485"/>
+        <location filename="../src/pane.cpp" line="+467"/>
         <source>Today</source>
         <translation>今日</translation>
     </message>
@@ -7745,7 +7930,7 @@ Copy them anyway?</source>
     </message>
     <message>
         <location line="+4"/>
-        <location filename="../src/prefs.cpp" line="-38"/>
+        <location filename="../src/prefs.cpp" line="-44"/>
         <source>Algorithms</source>
         <translation>アルゴリズム</translation>
     </message>
@@ -8625,13 +8810,13 @@ sudo apt install udisks2</translation>
         <translation>順番待ち (ドライブが使用中)…</translation>
     </message>
     <message>
-        <location filename="../src/fileops.cpp" line="-845"/>
+        <location filename="../src/fileops.cpp" line="-868"/>
         <source>Waiting</source>
         <translation>待機中</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/thumbs.cpp" line="-237"/>
+        <location filename="../src/thumbs.cpp" line="-235"/>
         <source>Running</source>
         <translation>実行中</translation>
     </message>
@@ -8666,7 +8851,7 @@ sudo apt install udisks2</translation>
         <location line="+32"/>
         <location filename="../src/prefs.cpp" line="+3"/>
         <location line="+3"/>
-        <location line="+21"/>
+        <location line="+27"/>
         <location filename="../src/towerwin.cpp" line="-33"/>
         <source>Jobs</source>
         <translation>ジョブ</translation>
@@ -8698,7 +8883,7 @@ sudo apt install udisks2</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location filename="../src/prefs.cpp" line="-21"/>
+        <location filename="../src/prefs.cpp" line="-27"/>
         <source>Start new jobs paused</source>
         <translation>新しいジョブを一時停止状態で開始</translation>
     </message>
@@ -9598,7 +9783,7 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
     </message>
     <message>
         <location line="+3"/>
-        <location filename="../src/prefs.cpp" line="+43"/>
+        <location filename="../src/prefs.cpp" line="+49"/>
         <source>Format</source>
         <translation>形式</translation>
     </message>
@@ -9655,7 +9840,9 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
     <message>
         <location line="+2"/>
         <location line="+2"/>
-        <location filename="../src/viewer.cpp" line="-1424"/>
+        <location filename="../src/viewer.cpp" line="-1444"/>
+        <location line="+9"/>
+        <location line="+7"/>
         <source>GPS</source>
         <translation>GPS</translation>
     </message>
@@ -9665,7 +9852,7 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
         <translation>はい</translation>
     </message>
     <message>
-        <location line="+105"/>
+        <location line="+210"/>
         <location line="+45"/>
         <source>Prompt</source>
         <translation>プロンプト</translation>
@@ -9717,7 +9904,20 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
         <translation>エラー</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location line="+46"/>
+        <location filename="../src/viewer.cpp" line="-38"/>
+        <location line="+2"/>
+        <location line="+25"/>
+        <source>Position</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Altitude</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+58"/>
         <location line="+2"/>
         <location line="+54"/>
         <source>exiftool failed</source>
@@ -10271,8 +10471,10 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
         <translation>カメラの設定</translation>
     </message>
     <message>
-        <location line="+0"/>
-        <location filename="../src/widgets.cpp" line="-1478"/>
+        <location line="-400"/>
+        <location line="+400"/>
+        <location filename="../src/viewer.cpp" line="-25"/>
+        <location filename="../src/widgets.cpp" line="-1522"/>
         <source>Location</source>
         <translation>場所</translation>
     </message>
@@ -10347,13 +10549,13 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
     </message>
     <message>
         <location filename="../src/overview.cpp" line="-824"/>
-        <location filename="../src/prefs.cpp" line="-121"/>
+        <location filename="../src/prefs.cpp" line="-127"/>
         <location line="+2"/>
         <location line="+2"/>
         <location line="+4"/>
         <location line="+1"/>
         <location line="+2"/>
-        <location filename="../src/widgets.cpp" line="+974"/>
+        <location filename="../src/widgets.cpp" line="+1018"/>
         <source>Overview</source>
         <translation>概要</translation>
     </message>
@@ -10473,7 +10675,7 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/pane.cpp" line="-295"/>
+        <location filename="../src/pane.cpp" line="-277"/>
         <location filename="../src/prefs.cpp" line="+44"/>
         <location line="+2"/>
         <location line="+3"/>
@@ -10481,6 +10683,7 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
         <location line="+1"/>
         <location line="+9"/>
         <location line="+5"/>
+        <location line="+6"/>
         <location line="+6"/>
         <location line="+7"/>
         <location line="+1"/>
@@ -10812,12 +11015,12 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
     <message>
         <location line="+8"/>
         <location line="+4"/>
-        <location line="+576"/>
+        <location line="+558"/>
         <source>Filters</source>
         <translation>フィルター</translation>
     </message>
     <message>
-        <location line="-577"/>
+        <location line="-559"/>
         <source>Find by type, size and date too (also with an empty name)</source>
         <translation>種類、サイズ、日付でも検索 (名前が空でも可)</translation>
     </message>
@@ -10828,17 +11031,17 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
     </message>
     <message>
         <location line="+40"/>
-        <location line="+1093"/>
+        <location line="+1067"/>
         <source>Folder is empty</source>
         <translation>フォルダーは空です</translation>
     </message>
     <message>
-        <location line="-916"/>
+        <location filename="../src/widgets.cpp" line="-761"/>
         <source>Columns</source>
         <translation>列</translation>
     </message>
     <message>
-        <location line="+228"/>
+        <location filename="../src/pane.cpp" line="-680"/>
         <source>Any type</source>
         <translation>すべての種類</translation>
     </message>
@@ -10849,7 +11052,7 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/widgets.cpp" line="-175"/>
+        <location filename="../src/widgets.cpp" line="+586"/>
         <location line="+183"/>
         <source>Videos</source>
         <translation>動画</translation>
@@ -10875,6 +11078,8 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
         <location line="+2"/>
         <location line="+2"/>
         <location line="+1"/>
+        <location line="+4"/>
+        <location line="+4"/>
         <source>Archives</source>
         <translation>アーカイブ</translation>
     </message>
@@ -10976,7 +11181,7 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
         <translation>フィルター •</translation>
     </message>
     <message>
-        <location line="-436"/>
+        <location line="-418"/>
         <source>Not found</source>
         <translation>見つかりません</translation>
     </message>
@@ -10996,7 +11201,7 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
         <translation>「%1」を開く権限がありません。</translation>
     </message>
     <message>
-        <location line="+630"/>
+        <location line="+604"/>
         <source>(unknown)</source>
         <translation>(不明)</translation>
     </message>
@@ -11056,17 +11261,18 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
         <translation>最近使ったファイルはありません</translation>
     </message>
     <message>
-        <location filename="../src/prefs.cpp" line="-234"/>
+        <location filename="../src/prefs.cpp" line="-248"/>
         <source>Grid</source>
         <translation>グリッド</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location filename="../src/archivebrowser.cpp" line="-920"/>
+        <location filename="../src/prefs.cpp" line="+0"/>
         <source>List</source>
         <translation>リスト</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location filename="../src/prefs.cpp" line="+3"/>
         <source>the Home button (Alt+Home)</source>
         <translation>ホームページボタン (Alt+Home)</translation>
     </message>
@@ -11156,47 +11362,47 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+186"/>
+        <location line="+200"/>
         <source>Icon size in the grid</source>
         <translation>グリッドのアイコンサイズ</translation>
     </message>
     <message>
-        <location line="-186"/>
+        <location line="-200"/>
         <location line="+2"/>
         <source>the zoom slider, Ctrl++ / Ctrl+-</source>
         <translation>ズームスライダー、Ctrl++ / Ctrl+-</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+185"/>
+        <location line="+199"/>
         <source>Icon size in the list</source>
         <translation>リストのアイコンサイズ</translation>
     </message>
     <message>
-        <location line="-183"/>
+        <location line="-197"/>
         <source>☰ → View → Show Hidden Files (Ctrl+H)</source>
         <translation>☰ → 表示 → 隠しファイルを表示 (Ctrl+H)</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+184"/>
+        <location line="+198"/>
         <source>Show the sidebar</source>
         <translation>サイドバーを表示</translation>
     </message>
     <message>
-        <location line="-184"/>
+        <location line="-198"/>
         <source>☰ → View → Sidebar (F9)</source>
         <translation>☰ → 表示 → サイドバー (F9)</translation>
     </message>
     <message>
         <location line="+1"/>
         <location line="+55"/>
-        <location line="+129"/>
+        <location line="+143"/>
         <source>Show the info panel</source>
         <translation>情報パネルを表示</translation>
     </message>
     <message>
-        <location line="-184"/>
+        <location line="-198"/>
         <source>☰ → View → Info Panel (F3)</source>
         <translation>☰ → 表示 → 情報パネル (F3)</translation>
     </message>
@@ -11676,11 +11882,12 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
         <location line="+2"/>
         <location line="+9"/>
         <location line="+5"/>
+        <location line="+6"/>
         <source>Copying</source>
         <translation>コピー</translation>
     </message>
     <message>
-        <location line="-13"/>
+        <location line="-19"/>
         <source>Let the system copy files (instant copies on Btrfs, XFS and ZFS; server-side copies on network shares)</source>
         <translation>ファイルのコピーをシステムに任せる (Btrfs、XFS、ZFS では瞬時のコピー、ネットワーク共有ではサーバー側コピー)</translation>
     </message>
@@ -11711,6 +11918,31 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
     </message>
     <message>
         <location line="+4"/>
+        <source>When merging, a file whose name is taken</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>the File conflict window, for one copy or move</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>By name: the file is put beside the one there as “name-(1).ext”. By contents: the two are compared by their SHA-256 hashes. The same contents: the file isn&apos;t copied again, and a move puts the original in the trash. Different contents: the file is put beside as “name-(1a2b).ext”, the last four digits of its hash.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Keep both, by name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Compare contents (SHA-256); leave out identical files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Save each finished job&apos;s log</source>
         <translation>完了した各ジョブのログを保存</translation>
     </message>
@@ -11872,6 +12104,41 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
     </message>
     <message>
         <location line="+5"/>
+        <source>Open as Archive opens</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The archive browser: its folders browsed like real ones, with thumbnails, the image viewer, and drag and copy out; what it extracts is kept in memory only. The simple list: one tree of everything in it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The archive browser</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>The simple list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Memory for what the archive browser extracts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A share of the computer&apos;s memory (at most what its memory folder, /dev/shm, has free). When it&apos;s full, the oldest copies are deleted to make room; copies still in use are kept.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>% of RAM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Passwords</source>
         <translation>パスワード</translation>
     </message>
@@ -12890,7 +13157,7 @@ This connects to the internet: the keyserver sees which key is asked for. Having
         </translation>
     </message>
     <message>
-        <location filename="../src/thumbs.cpp" line="-1310"/>
+        <location filename="../src/thumbs.cpp" line="-1403"/>
         <source>Red</source>
         <translation>赤</translation>
     </message>
@@ -12935,7 +13202,7 @@ This connects to the internet: the keyserver sees which key is asked for. Having
         <translation>茶</translation>
     </message>
     <message>
-        <location line="+1309"/>
+        <location line="+1402"/>
         <source>Thumbnails: %1</source>
         <translation>サムネイル: %1</translation>
     </message>
@@ -12960,7 +13227,7 @@ This connects to the internet: the keyserver sees which key is asked for. Having
         <translation>優先度低下 (フォルダーを離れた)</translation>
     </message>
     <message>
-        <location line="+199"/>
+        <location line="+197"/>
         <source>No preview could be made of %1</source>
         <translation>%1 のプレビューを作成できませんでした</translation>
     </message>
@@ -13311,7 +13578,7 @@ This connects to the internet: the keyserver sees which key is asked for. Having
         <translation>壁紙に設定 (UWP)</translation>
     </message>
     <message>
-        <location filename="../src/viewer.cpp" line="-531"/>
+        <location filename="../src/viewer.cpp" line="-528"/>
         <source>Fit</source>
         <translation>全体表示</translation>
     </message>
@@ -13331,17 +13598,17 @@ This connects to the internet: the keyserver sees which key is asked for. Having
         <translation>&lt;span style=&quot;color:#8a8a8a&quot;&gt;%1&lt;/span&gt;&lt;br&gt;%2</translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+47"/>
         <source>Reading its details…</source>
         <translation>詳細を読み込み中…</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+53"/>
         <source>%1 · &lt;a href=&quot;%2&quot;&gt;Show on a map&lt;/a&gt;</source>
         <translation>%1 · &lt;a href=&quot;%2&quot;&gt;地図で表示&lt;/a&gt;</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+16"/>
         <source>&lt;span style=&quot;color:#8a8a8a&quot;&gt;%1&lt;/span&gt;</source>
         <translation>&lt;span style=&quot;color:#8a8a8a&quot;&gt;%1&lt;/span&gt;</translation>
     </message>
@@ -13351,7 +13618,7 @@ This connects to the internet: the keyserver sees which key is asked for. Having
         <translation>すべてのメタデータ</translation>
     </message>
     <message>
-        <location line="+159"/>
+        <location line="+165"/>
         <source>Cannot display this image</source>
         <translation>この画像を表示できません</translation>
     </message>
@@ -13808,7 +14075,7 @@ This connects to the internet: the keyserver sees which key is asked for. Having
         <translation>元に戻す	Ctrl+Z</translation>
     </message>
     <message>
-        <location filename="../src/widgets.cpp" line="-2076"/>
+        <location filename="../src/widgets.cpp" line="-2120"/>
         <source>Match</source>
         <translation>一致</translation>
     </message>
@@ -13824,7 +14091,7 @@ This connects to the internet: the keyserver sees which key is asked for. Having
         <translation>%1 行目: %2</translation>
     </message>
     <message>
-        <location line="+707"/>
+        <location line="+751"/>
         <source>Type a location (Ctrl+L)</source>
         <translation>場所を入力 (Ctrl+L)</translation>
     </message>
@@ -14998,6 +15265,21 @@ Not in the list yet: Add to List keeps it.</source>
         <location line="+3"/>
         <source>Its files are loaded from the folder on disk when it comes up, and saved there when you log out or shut down, and as often as set here. A power cut loses what changed since the last save.</source>
         <translation>ファイルは起動時にディスク上のフォルダーから読み込まれ、ログアウトやシャットダウンのとき、およびここで設定した間隔でそこに保存されます。停電すると、最後の保存以降の変更は失われます。</translation>
+    </message>
+    <message>
+        <location filename="../src/archivecache.cpp" line="+257"/>
+        <source>The archive&apos;s memory cache is full: everything in it is still in use (open in an app, being dragged or copied, or on the clipboard). Close what uses it, or give the cache more memory in Preferences → Archives.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>It&apos;s bigger than the archive&apos;s whole memory cache. Extract it to a folder instead (Extract To…), or give the cache more memory in Preferences → Archives.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Kestrel has no folder in memory to extract it to (/dev/shm and $XDG_RUNTIME_DIR can&apos;t be used). Extract it to a folder instead (Extract To…).</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

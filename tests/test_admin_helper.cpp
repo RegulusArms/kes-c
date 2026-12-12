@@ -5,6 +5,7 @@
 // refused, and it must stay unchanged.
 #include "common.h"
 
+#include <QCryptographicHash>
 #include <QDir>
 #include <QDirIterator>
 #include <QElapsedTimer>
@@ -336,6 +337,47 @@ int main(int argc, char **argv)
                   !QFile::exists(join(W, "mg/dst/a-(3).txt")),
               "a merge with \"clash\": \"replace\" replaces files with the same names");
         QDir(join(W, "mg")).removeRecursively();
+    }
+    // "clash": "hash" (Kestrel's merge by contents): an identical file isn't copied; a different one goes beside as
+    // name-(last 4 hex digits of its SHA-256).ext; a move leaves the identical originals (and their folders) in place
+    // and names them in "identical", for Kestrel to put in the user's trash
+    {
+        auto put = [](const QString &p, const QByteArray &d) {
+            QDir().mkpath(dirname(p));
+            write_file(p, d);
+        };
+        auto tail = [](const QByteArray &d) {
+            return QString::fromLatin1(QCryptographicHash::hash(d, QCryptographicHash::Sha256).toHex().right(4));
+        };
+        put(join(W, "hs/src/same.txt"), "same");
+        put(join(W, "hs/src/sub/deep.txt"), "deep, same");
+        put(join(W, "hs/src/diff.txt"), "the source's");
+        put(join(W, "hs/src/new.txt"), "new");
+        put(join(W, "hs/dst/same.txt"), "same");
+        put(join(W, "hs/dst/sub/deep.txt"), "deep, same");
+        put(join(W, "hs/dst/diff.txt"), "someone else's");
+        QString hashed = join(W, "hs/dst/diff-(" + tail("the source's") + ").txt");
+        bool copied = ok(h.call({{"op", "copy"}, {"src", join(W, "hs/src")}, {"dst", join(W, "hs/dst")}, {"merge", true},
+                                 {"clash", "hash"}}));
+        QStringList after_copy = contents(join(W, "hs/dst"));
+        check(copied && read_file(join(W, "hs/dst/diff.txt")) == "someone else's" && read_file(hashed) == "the source's" &&
+                  read_file(join(W, "hs/dst/new.txt")) == "new" && after_copy.size() == 6 &&
+                  !QFile::exists(join(W, "hs/dst/same-(" + tail("same") + ").txt")),
+              "a merge with \"clash\": \"hash\" leaves out identical files, puts a different one beside as "
+              "name-(hash).ext (" + after_copy.join(", ") + ")");
+        QJsonObject moved = h.call({{"op", "move"}, {"src", join(W, "hs/src")}, {"dst", join(W, "hs/dst")},
+                                    {"merge", true}, {"clash", "hash"}});
+        QStringList left;
+        for (const QJsonValue &v : moved.value("identical").toArray())
+            left << v.toString();
+        left.sort();
+        QStringList want = {join(W, "hs/src/diff.txt"), join(W, "hs/src/new.txt"), join(W, "hs/src/same.txt"),
+                            join(W, "hs/src/sub/deep.txt")};
+        check(ok(moved) && left == want && contents(join(W, "hs/dst")) == after_copy &&
+                  read_file(join(W, "hs/src/sub/deep.txt")) == "deep, same",
+              "a move with \"clash\": \"hash\", everything already there: nothing added, the originals left in place "
+              "and named in \"identical\" (" + left.join(", ") + ")");
+        QDir(join(W, "hs")).removeRecursively();
     }
     QJsonObject into_move = h.call({{"op", "move"}, {"src", join(W, "tree3")}, {"dst", join(W, "tree3/d0/in")}}, 10000);
     QJsonObject into_copy = h.call({{"op", "copy"}, {"src", join(W, "tree3")}, {"dst", join(W, "tree3/d0/in")}}, 10000);

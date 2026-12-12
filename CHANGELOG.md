@@ -4,7 +4,17 @@
 
 What changed in each version of Kestrel Explorer, newest first.
 
-## 0.3.5-beta.0
+## 0.3.5-beta.1
+
+- **Folders can be merged by contents, so identical files aren't copied twice.** Until now, a merge kept every file
+  whose name was taken by putting it beside the one there as `name-(1).ext`, even when the two were the same file.
+  Now the File conflict window can compare them by their SHA-256 hashes instead (a box under Merge, and Preferences →
+  Files → Copying → *When merging, a file whose name is taken* sets which way it starts). An identical file isn't
+  copied, and when moving (cut and paste) its original goes to the trash. A file with different contents goes beside
+  as `name-(1a2b).ext`, named after the last four hex digits of its hash, so merging the same folder again adds
+  nothing. Keep Both for a single file can compare the same way. Merging by name is still the default.
+
+## 0.3.5-beta.0 (2026-12-01)
 
 - **The image viewer's info panel shows where a photo was taken first.** Its location now comes at the top, above the
   file's size, date and folder: the place a photo app wrote into it (sub-location, city, state and country, read with

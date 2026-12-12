@@ -914,13 +914,14 @@ enum class Merge {
     KeepBoth,    // into the existing folder; an item whose name is taken goes beside it as "name-(n).ext"
     Overwrite,   // into the existing folder; files with the same names are replaced (the user ticked the box)
     Resume,      // as KeepBoth, but an item already there that is this copy made before is left as it is
+    Hash,        // into the existing folder; an item whose name is taken is compared by contents (Job::hash)
 };
 
 static Merge merge_of(const Job &j)
 {
     if (!j.op.startsWith("merge"))
         return Merge::No;
-    return j.overwrite ? Merge::Overwrite : j.resume ? Merge::Resume : Merge::KeepBoth;
+    return j.hash ? Merge::Hash : j.overwrite ? Merge::Overwrite : j.resume ? Merge::Resume : Merge::KeepBoth;
 }
 
 class Ops {
@@ -940,6 +941,9 @@ public:
     QList<Job> touched;     // jobs that changed something (done, or begun): a tape among them gets its index written
     int replaced = 0, merged = 0;   // copies that replaced something and merges done: neither can be undone
     int overwrote = 0;              // merges that replaced files with the same names (the user's choice)
+    // the originals a merge by contents found already there (the same contents under the same name): not copied, and
+    // a move puts them in the trash rather than deleting them
+    QStringList identical;
 
     QStringList run()
     {
@@ -1010,8 +1014,9 @@ public:
                 } else if (j.op == "merge_copy" || j.op == "merge_move") {
                     ++merged;
                     overwrote += j.overwrite;
-                    task->log(j.overwrite ? tx("  done (merged into the folder there, replacing files with the same names)")
-                                          : tx("  done (merged into the folder there; nothing in it replaced)"));
+                    task->log(j.hash        ? tx("  done (merged by contents; nothing there replaced)")
+                              : j.overwrite ? tx("  done (merged into the folder there, replacing files with the same names)")
+                                            : tx("  done (merged into the folder there; nothing in it replaced)"));
                 } else {
                     completed << j;
                     task->log(tx("  done"));
@@ -1028,7 +1033,8 @@ public:
                         retry.op = "merge_copy";
                         retry.overwrite = false;
                     }
-                    if (retry.op.startsWith("merge") && !retry.overwrite)
+                    // (a merge by contents needs no resume: what it copied before is identical, and left alone)
+                    if (retry.op.startsWith("merge") && !retry.overwrite && !retry.hash)
                         retry.resume = true;
                     denied << retry;
                 } else {
@@ -1340,6 +1346,7 @@ private:
         }
         qsizetype pending = on_tape.size();
         int bad_before = mismatched.size();
+        qsizetype same_before = identical.size();
         copy(src, dst, merge, claim);
         check_on_tape(pending);   // a move onto a tape: its copies read back before the original goes
         if (mismatched.size() > bad_before) {
@@ -1351,7 +1358,23 @@ private:
                             bad.size())
                             .arg(bad.join(", ")));
         }
-        remove(src);
+        // a merge by contents: the originals already there go to the trash (the user's choice: not deleted), then
+        // the rest is deleted as in any move. One that can't go to the trash stops it: nothing more is deleted.
+        QStringList same = identical.mid(same_before);
+        identical.resize(same_before);
+        for (const QString &f : std::as_const(same)) {
+            task->check();
+            try {
+                util::trash(f);
+            } catch (const OSError &e) {
+                throw Error(tx("“%1” is already there with the same contents, but couldn't be put in the trash (%2), so "
+                               "nothing more was deleted from where it came from")
+                                .arg(f, e.message()));
+            }
+            task->log(tx("  “%1” was already there with the same contents: put in the trash").arg(f));
+        }
+        if (lexists(src))   // (a single file that was identical is in the trash already)
+            remove(src);
     }
 
     // Delete a file or tree one entry at a time, so it can report progress and be cancelled.
@@ -1425,7 +1448,10 @@ private:
         if (!lstat_(src, st))
             throw_errno(src);
         Fd sp(open_parent(src)), dp(open_parent(dst));
-        copy_at(sp.fd, basename(src), st, src, dp.fd, basename(dst), dst, merge, claim);
+        if (merge == Merge::Hash)   // the item itself is compared with what has its name (a file kept beside one)
+            merge_by_hash(sp.fd, basename(src), st, src, dp.fd, dirname(dst), basename(dst));
+        else
+            copy_at(sp.fd, basename(src), st, src, dp.fd, basename(dst), dst, merge, claim);
     }
 
     // claim: dname must still be free when the copy is put there (the items inside a folder being built never are
@@ -1477,7 +1503,9 @@ private:
                     struct stat est;
                     if (!stat_at(in.fd, e, est))
                         throw_errno(join(src, e));
-                    if (into_existing && (merge == Merge::KeepBoth || merge == Merge::Resume))
+                    if (into_existing && merge == Merge::Hash)
+                        merge_by_hash(in.fd, e, est, join(src, e), out, dst, e);
+                    else if (into_existing && (merge == Merge::KeepBoth || merge == Merge::Resume))
                         merge_in(in.fd, e, est, join(src, e), out, dst, merge);
                     else
                         copy_at(in.fd, e, est, join(src, e), out, e, join(dst, e), merge);
@@ -1585,6 +1613,97 @@ private:
                 task->log(tx("  “%1” was there already: kept, and the copy put beside it as “%2”").arg(sname, name));
             return;
         }
+    }
+
+    // One item of a merge by contents (Job::hash: src, named sname in sdir) into the existing folder out (dst), under
+    // dname: there under its own name when that's free, merged into a folder of that name. A file or link whose name
+    // is taken is compared with what's there (same_contents: a file's SHA-256, a link's target): the same, it's left
+    // out (in `identical`, for a move to put in the trash); different, it goes beside as "name-(1a2b).ext", the last
+    // four hex digits of its own hash (a link's: of its target), compared the same way if that's taken too, and
+    // after it the first free "name-(1a2b)-(n).ext". A folder whose name a file has goes beside as "name-(n)".
+    // Nothing there is ever replaced: each name is claimed, and one taken meanwhile moves it on to the next.
+    void merge_by_hash(int sdir, const QString &sname, const struct stat &st, const QString &src, int out,
+                       const QString &dst, const QString &dname)
+    {
+        bool is_dir = S_ISDIR(st.st_mode);
+        if (!is_dir && !S_ISREG(st.st_mode) && !S_ISLNK(st.st_mode))
+            throw Error(tx("%1 isn't a regular file, folder or link").arg(src));
+        QByteArray own;   // src's hash, once needed
+        auto own_hash = [&]() {
+            if (own.isEmpty())
+                own = S_ISREG(st.st_mode) ? hash_file(src, false, tx("Comparing — %1").arg(sname), nullptr, 0)
+                                          : QCryptographicHash::hash(link_target(sdir, sname, src), QCryptographicHash::Sha256);
+            return own;
+        };
+        QString hashed;   // "name-(1a2b).ext"
+        for (int n = 0;; ++n) {
+            task->check();
+            QString name;
+            if (n == 0)
+                name = dname;
+            else if (is_dir)
+                name = merge_name(dname, n, true);
+            else {
+                if (hashed.isEmpty()) {
+                    auto [stem, ext] = split_ext(dname);
+                    hashed = stem + "-(" + QString::fromLatin1(own_hash().toHex().right(4)) + ")" + ext;
+                }
+                name = n == 1 ? hashed : merge_name(hashed, n - 1, false);
+            }
+            QString to = join(dst, name);
+            struct stat there;
+            if (stat_at(out, name, there)) {
+                if (is_dir && S_ISDIR(there.st_mode) && n == 0) {
+                    copy_at(sdir, sname, st, src, out, name, to, Merge::Hash);   // a folder of that name: merged into
+                    return;
+                }
+                if (!is_dir && same_contents(st, out, name, to, there, own_hash)) {
+                    done += by_count ? 1 : (S_ISREG(st.st_mode) ? qint64(st.st_size) : 0);
+                    report_progress(sname);
+                    identical << src;
+                    task->log(tx("  “%1” is there already as “%2”, with the same contents: not copied").arg(src, name));
+                    return;
+                }
+                continue;
+            }
+            try {
+                copy_at(sdir, sname, st, src, out, name, to, Merge::Hash, true);
+            } catch (const NameTaken &e) {
+                if (e.path != to)   // (something inside it, not its own name)
+                    throw;
+                continue;
+            }
+            if (n > 0)
+                task->log(tx("  “%1” was there already, with other contents: kept, and the copy put beside it as “%2”")
+                              .arg(sname, name));
+            return;
+        }
+    }
+
+    static QByteArray link_target(int dir, const QString &name, const QString &shown)
+    {
+        QByteArray target(PATH_MAX, 0);
+        ssize_t n = ::readlinkat(dir, enc(name).constData(), target.data(), target.size() - 1);
+        if (n < 0)
+            throw_errno(shown);
+        target.truncate(n);
+        return target;
+    }
+
+    // the item being merged (`st`) and what's at name in dir (path `to`, `there`) have the same contents: two files with the
+    // same SHA-256 (own: src's, worked out when first asked for), or two links to the same target
+    bool same_contents(const struct stat &st, int dir, const QString &name, const QString &to, const struct stat &there,
+                       const std::function<QByteArray()> &own)
+    {
+        if (S_ISREG(st.st_mode) && S_ISREG(there.st_mode)) {
+            if (st.st_size != there.st_size)
+                return false;
+            QByteArray theirs = hash_file(to, false, tx("Comparing — %1").arg(name), nullptr, 0);
+            return own() == theirs;
+        }
+        if (S_ISLNK(st.st_mode) && S_ISLNK(there.st_mode))
+            return own() == QCryptographicHash::hash(link_target(dir, name, to), QCryptographicHash::Sha256);
+        return false;
     }
 
     // The item there (name in dir, `there`) is the copy of src made before: a file with the same contents (compared
@@ -2148,13 +2267,29 @@ static void retry_denied_as_admin(QWidget *parent, const QString &title, const Q
                                                            {"dst", j.dst},
                                                            {"merge", j.op.startsWith("merge")},
                                                            // what a merge does with a name taken there (Job::overwrite)
-                                                           {"clash", j.overwrite ? "replace" : j.resume ? "resume" : "rename"},
+                                                           {"clash", j.hash        ? "hash"
+                                                                     : j.overwrite ? "replace"
+                                                                     : j.resume    ? "resume"
+                                                                                   : "rename"},
                                                            {"replace", j.replace},
                                                            {"xattrs", keep_xattrs}});
                     QJsonArray names = r.value("xattrs_left_out").toArray();
                     left_items += r.value("xattrs_items").toInt();
                     for (const QJsonValue &n : names)
                         left_out << n.toString();
+                    // a move by contents: the originals already there were left for us to put in the trash, as the
+                    // user (the helper is root: it has no trash of the user's). One that can't go is left where it is.
+                    for (const QJsonValue &v : r.value("identical").toArray()) {
+                        QString f = v.toString();
+                        try {
+                            util::trash(f);
+                            task->log(tx("  “%1” was already there with the same contents: put in the trash").arg(f));
+                        } catch (const OSError &e) {
+                            errors << tx("“%1” is already there with the same contents, but couldn't be put in the trash "
+                                         "(%2): it's left where it was")
+                                          .arg(f, e.message());
+                        }
+                    }
                 }
             } catch (const admin::AdminError &e) {
                 errors << basename(j.src) + ": " + e.message();
@@ -2352,6 +2487,7 @@ struct Plan {
     QString dest_dir, op, dest_real;
     QString apply_all;   // a conflict's answer, "for all"
     bool apply_all_overwrite = false;   // and whether its box to replace was ticked
+    bool apply_all_hash = false;        // or its box to compare by contents
     QList<Job> jobs;
     int next = 0;
     std::function<void(const QList<Job> &)> planned;
@@ -2359,14 +2495,19 @@ struct Plan {
 }  // namespace
 
 // overwrite: the user ticked the box to replace. Without it nothing is replaced: Merge (or a Merge "for all" met by
-// a file) keeps both
-static void plan_job(Plan &p, const QString &choice, bool overwrite, const QString &src, const QString &dst,
+// a file) keeps both. hash: the box to compare by contents: a merge does (Job::hash), and so does keeping a file
+// beside one of the same name (Keep Both, or a Merge "for all" met by a file)
+static void plan_job(Plan &p, const QString &choice, bool overwrite, bool hash, const QString &src, const QString &dst,
                      const QString &name)
 {
     if (choice == "skip")
         return;
     bool merge = isdir(dst) && isdir(src);
-    if (choice == "both" || (!merge && !overwrite)) {
+    if (hash && !overwrite && (merge ? choice == "replace" : true)) {
+        Job j{"merge_" + p.op, src, dst, true};
+        j.hash = true;
+        p.jobs << j;
+    } else if (choice == "both" || (!merge && !overwrite)) {
         p.jobs << Job{p.op, src, unique_path(p.dest_dir, name, "num")};
     } else {
         Job j{merge ? "merge_" + p.op : p.op, src, dst, true};
@@ -2401,7 +2542,7 @@ static void plan_next(std::shared_ptr<Plan> p)
             continue;
         }
         if (!p->apply_all.isEmpty()) {
-            plan_job(*p, p->apply_all, p->apply_all_overwrite, src, dst, name);
+            plan_job(*p, p->apply_all, p->apply_all_overwrite, p->apply_all_hash, src, dst, name);
             continue;
         }
         // ask, and go on with the rest once it's answered
@@ -2409,12 +2550,13 @@ static void plan_next(std::shared_ptr<Plan> p)
         QObject::connect(dlg, &QDialog::finished, dlg, [p, dlg, src, dst, name]() {
             if (dlg->choice == "cancel")
                 return;
-            bool overwrite = dlg->overwrite_box->isChecked();
+            bool overwrite = dlg->overwrite_box->isChecked(), hash = dlg->hash_box->isChecked();
             if (dlg->all_box->isChecked()) {
                 p->apply_all = dlg->choice;
                 p->apply_all_overwrite = overwrite;
+                p->apply_all_hash = hash;
             }
-            plan_job(*p, dlg->choice, overwrite, src, dst, name);
+            plan_job(*p, dlg->choice, overwrite, hash, src, dst, name);
             ++p->next;
             plan_next(p);
         });
@@ -3029,6 +3171,22 @@ ConflictDialog::ConflictDialog(QWidget *parent, const QString &dst, bool is_dir)
         overwrite_box = new QCheckBox(tx("Allow replacing the file there (it's lost for good)"));
     }
     lay->addWidget(overwrite_box);
+    hash_box = new QCheckBox(is_dir ? tx("Compare files with the same names by their contents (SHA-256): identical ones "
+                                         "aren't copied again\n(a move puts their originals in the trash), different "
+                                         "ones go beside as “name-(1a2b).ext”")
+                                    : tx("Keep Both compares the two by their contents (SHA-256): identical, it isn't copied "
+                                         "again\n(a move puts the original in the trash); different, it goes beside as "
+                                         "“name-(1a2b).ext”"));
+    hash_box->setChecked(prefs::get("merge_by").toString() == "hash");
+    lay->addWidget(hash_box);
+    connect(hash_box, &QCheckBox::toggled, this, [this](bool on) {
+        if (on)
+            overwrite_box->setChecked(false);
+    });
+    connect(overwrite_box, &QCheckBox::toggled, this, [this](bool on) {
+        if (on)
+            hash_box->setChecked(false);
+    });
     all_box = new QCheckBox(tx("Apply this action to all conflicts"));
     lay->addWidget(all_box);
     auto *bb = new QDialogButtonBox;

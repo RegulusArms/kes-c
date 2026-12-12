@@ -268,6 +268,11 @@ struct Job {
     // same target) is left as it is rather than copied again beside it.
     bool overwrite = false;
     bool resume = false;
+    // A merge by contents (Preferences → Files → Copying, "merge_by"; the File conflict window's box): an item whose
+    // name is taken is compared with what's there by SHA-256. The same contents: it isn't copied, and a move puts the
+    // original in the trash. Different: it goes beside as "name-(1a2b).ext" (the last 4 hex digits of its hash).
+    // Also for a single file kept beside one of the same name (Keep Both). Never replaces anything.
+    bool hash = false;
 };
 
 // Copy/move/delete jobs on a thread, with progress and Cancel in the status bar. Jobs that fail for lack of
@@ -367,6 +372,9 @@ public:
     // ticked by the user: a merge replaces files with the same names, and a file's Replace can be clicked. Never
     // ticked by default, so an answer given without reading keeps everything.
     QCheckBox *overwrite_box;
+    // ticked: a file whose name is taken is compared by contents (SHA-256; Job::hash) instead of kept beside by name.
+    // Starts as Preferences → Files → Copying says ("merge_by"); ticking it unticks overwrite_box, and the other way.
+    QCheckBox *hash_box;
 };
 
 Q_DECLARE_METATYPE(fileops::DirStats)
