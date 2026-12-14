@@ -3,6 +3,7 @@
 // it shows a selection in, dragging an image out (and Ctrl+C), and new images in the folder joining the list.
 #include "common.h"
 #include "imgedit.h"
+#include "paint.h"
 #include "menus.h"
 #include "metadata.h"
 #include "places.h"
@@ -268,12 +269,42 @@ int main(int argc, char **argv)
         QString e2 = error_of([&]() { imgedit::save_rotation(png2, 90, false); });
         QString e3 = error_of([&]() { imgedit::save_edit(png2, png2, imgedit::Edit{0, false, QRect(0, 0, 10, 10), QSize()}); });
         QString e4 = error_of([&]() { imgedit::save_edit(t, join(dir, "new.jpg"), imgedit::Edit{0, false, QRect(0, 0, 10, 10), QSize()}); });
+        QImage painted = q.transformed(QTransform().rotate(180));
+        QString e5 = error_of([&]() { imgedit::save_image(png2, png2, painted); });
+        QString e6 = error_of([&]() { imgedit::save_image(png2, join(dir, "painted.png"), painted); });
         ::setrlimit(RLIMIT_FSIZE, &old_lim);
         ::signal(SIGXFSZ, old_handler);
         check(!e1.isEmpty() && !e2.isEmpty() && !e3.isEmpty() && !e4.isEmpty() && read_file(t) == jb &&
                   read_file(png2) == pb && !lexists(join(dir, "new.jpg")) && parts_in(dir).isEmpty(),
               "saving a rotation, a crop over the original or a new crop that fails part-way (a file-size limit) keeps "
               "the original as it was, and leaves no part file or half-made image");
+        check(!e5.isEmpty() && !e6.isEmpty() && read_file(png2) == pb && !lexists(join(dir, "painted.png")) &&
+                  parts_in(dir).isEmpty(),
+              "saving a painted image over the original or as a new file that fails part-way (a file-size limit) keeps "
+              "the original as it was, and leaves no part file or half-made image");
+    }
+
+    // ---- the paint editor's pieces: the fill, and see-through pixels in a JPEG
+    {
+        QImage cols(3, 2, QImage::Format_RGB32);
+        for (int y = 0; y < 2; ++y) {
+            cols.setPixel(0, y, qRgb(0, 0, 0));
+            cols.setPixel(1, y, qRgb(5, 5, 5));
+            cols.setPixel(2, y, qRgb(64, 64, 64));
+        }
+        QImage exact = cols, loose = cols;
+        qint64 n0 = paint::flood_fill(exact, QPoint(0, 0), Qt::red, 0);
+        qint64 n1 = paint::flood_fill(loose, QPoint(0, 0), Qt::red, 10);
+        check(n0 == 2 && exact.pixel(0, 1) == qRgb(255, 0, 0) && exact.pixel(1, 0) == qRgb(5, 5, 5) && n1 == 4 &&
+                  loose.pixel(1, 1) == qRgb(255, 0, 0) && loose.pixel(2, 0) == qRgb(64, 64, 64),
+              "the fill fills the joined pixels of the clicked colour; with a tolerance, also colours that close to it");
+        QImage clear(8, 8, QImage::Format_ARGB32_Premultiplied);
+        clear.fill(Qt::transparent);
+        QString cj = join(dir, "clear.jpg");
+        QString err = error_of([&]() { imgedit::save_image(join(dir, "full.png"), cj, clear); });
+        QColor got = QImage(cj).pixelColor(4, 4);
+        check(err.isEmpty() && got.red() > 245 && got.green() > 245 && got.blue() > 245,
+              "a painted image with see-through pixels saved as a JPEG is white there, not black");
     }
 
     // ---- Wipe Metadata: every tag out, the pixels untouched; a copy beside the image, or the image itself replaced
@@ -681,6 +712,161 @@ int main(int argc, char **argv)
     v->go_to(v->paths.indexOf(d));
     check(wait_for([&]() { return v->canvas->full == QSize(32, 24); }) && v->steps.isEmpty(),
           "...and the viewer shows the new one, not edited again");
+
+    // ---- paint mode (E): drawing, shapes, the fill, selections, undo; saved as a new file or over the original
+    {
+        QString pp = join(vdir, "paint.png");
+        QImage white(40, 30, QImage::Format_RGB32);
+        white.fill(Qt::white);
+        white.save(pp);
+        QByteArray pp_bytes = read_file(pp);
+        QPointer<ImageViewer> pv = open({pp}, 0);
+        wait_for([&]() { return pv->cache.contains(pp) && !pv->canvas->pix.isNull(); });
+        pv->start_paint();
+        bool opened = wait_for([&]() { return pv->painting(); });
+        PaintEditor *ed = pv->paint;
+        bool keys_off = opened;
+        for (QAction *a : pv->actions())
+            keys_off &= !a->isEnabled();
+        check(opened && ed->img.size() == QSize(40, 30) && ed->source() == pp && !ed->modified() && keys_off,
+              "E opens the image in paint mode at its full size, and the viewer's own keys (letters, arrows) are off "
+              "meanwhile");
+        if (!opened)
+            finish();
+        ed->set_zoom(4);
+        auto mouse = [&](QEvent::Type type, QPoint at, Qt::MouseButton b, Qt::KeyboardModifiers m) {
+            QPointF w = ed->canvas->to_widget(QPointF(at) + QPointF(0.5, 0.5));
+            QMouseEvent ev(type, w, ed->canvas->mapToGlobal(w), type == QEvent::MouseMove ? Qt::NoButton : b,
+                           type == QEvent::MouseButtonRelease ? Qt::MouseButtons() : Qt::MouseButtons(b), m);
+            QCoreApplication::sendEvent(ed->canvas, &ev);
+        };
+        auto drag = [&](QPoint a, QPoint z, Qt::MouseButton b = Qt::LeftButton, Qt::KeyboardModifiers m = Qt::NoModifier) {
+            mouse(QEvent::MouseButtonPress, a, b, m);
+            mouse(QEvent::MouseMove, z, b, m);
+            mouse(QEvent::MouseButtonRelease, z, b, m);
+        };
+        auto px = [&](int x, int y) { return ed->img.pixel(x, y) | 0xff000000u; };
+        const QRgb W = qRgb(255, 255, 255), R = qRgb(255, 0, 0), B = qRgb(0, 0, 255), G = qRgb(0, 255, 0), K = qRgb(0, 0, 0);
+        ed->size = 1;
+        ed->set_primary(Qt::red);
+        ed->set_secondary(Qt::black);
+        ed->set_tool(paint::PENCIL);
+        drag(QPoint(2, 2), QPoint(10, 2));
+        bool line = true;
+        for (int x = 2; x <= 10; ++x)
+            line &= px(x, 2) == R;
+        check(line && px(11, 2) == W && px(2, 3) == W && px(1, 2) == W && ed->modified() && read_file(pp) == pp_bytes,
+              "the pencil draws a line in the primary colour, pixel for pixel, and nothing is written to the file yet");
+        drag(QPoint(30, 25), QPoint(30, 25), Qt::RightButton);
+        check(px(30, 25) == K, "the right button paints in the secondary colour");
+        ed->set_tool(paint::HIGHLIGHTER);
+        ed->highlight_size = 3;
+        ed->set_primary(QColor(255, 128, 128));
+        mouse(QEvent::MouseButtonPress, QPoint(24, 25), Qt::LeftButton, Qt::NoModifier);
+        mouse(QEvent::MouseMove, QPoint(34, 25), Qt::LeftButton, Qt::NoModifier);
+        mouse(QEvent::MouseMove, QPoint(24, 25), Qt::LeftButton, Qt::NoModifier);   // back over itself
+        mouse(QEvent::MouseButtonRelease, QPoint(24, 25), Qt::LeftButton, Qt::NoModifier);
+        check(px(26, 25) == qRgb(255, 128, 128) && px(28, 24) == qRgb(255, 128, 128) && px(30, 25) == K &&
+                  px(26, 22) == W,
+              QString("the highlighter tints white in its colour, leaves black black (multiplied, so what's under it "
+                      "stays readable), and a stroke crossing itself is no darker (got %1)")
+                  .arg(QColor(px(26, 25)).name()));
+        ed->set_primary(Qt::red);
+        ed->set_secondary(Qt::white);
+        ed->set_primary(Qt::blue);
+        ed->set_tool(paint::RECT);
+        ed->style = paint::OUTLINE;
+        drag(QPoint(5, 10), QPoint(15, 20));
+        check(px(5, 10) == B && px(15, 20) == B && px(10, 10) == B && px(15, 14) == B && px(10, 15) == W &&
+                  px(16, 20) == W && px(4, 10) == W,
+              "the rectangle tool draws the outline of the rectangle dragged, corner to corner");
+        ed->set_primary(Qt::green);
+        ed->set_tool(paint::FILL);
+        drag(QPoint(10, 15), QPoint(10, 15));
+        int greens = 0;
+        for (int y = 0; y < 30; ++y)
+            for (int x = 0; x < 40; ++x)
+                greens += px(x, y) == G;
+        check(greens == 81 && px(10, 10) == B, "the fill fills inside the outline only (9 × 9 pixels), not past it");
+        ed->set_tool(paint::PICKER);
+        drag(QPoint(5, 10), QPoint(5, 10));
+        check(ed->primary == QColor(Qt::blue) && ed->tool() == paint::FILL,
+              "the colour picker takes the colour clicked as the primary one, and goes back to the tool before");
+        ed->undo();
+        bool undone = px(10, 15) == W && px(5, 10) == B;
+        ed->undo();
+        undone &= px(5, 10) == W && px(30, 25) == K;
+        ed->redo();
+        check(undone && px(5, 10) == B && px(10, 15) == W, "undo takes back one change at a time; redo puts it back");
+        ed->set_tool(paint::SELECT);
+        drag(QPoint(5, 10), QPoint(15, 20));
+        bool selected = ed->sel == QRect(5, 10, 11, 11);
+        drag(QPoint(10, 15), QPoint(30, 15));   // moved 20 pixels right
+        ed->deselect();
+        check(selected && px(25, 10) == B && px(35, 20) == B && px(5, 10) == W && px(15, 20) == W && ed->sel.isEmpty(),
+              "a selection dragged moves its pixels, leaving the secondary colour where they were");
+        QImage before_reset = ed->image();
+        ed->reset();
+        bool all_white = ed->img.convertToFormat(QImage::Format_RGB32) == white && !ed->modified() && ed->sel.isEmpty();
+        ed->undo();
+        check(all_white && ed->image() == before_reset && ed->modified(),
+              "Reset puts the image back as it was opened (nothing left to save), and undo brings the changes back");
+        QImage want = ed->image();
+        questions.clear();
+        pv->save_painting(0);
+        if (QAbstractButton *as_new = button(questions.value(0), "Save as New File"))
+            as_new->click();
+        QString edited = join(vdir, "paint (edited).png");
+        bool saved = wait_for([&]() { return lexists(edited) && ed->source() == edited && !ed->modified(); });
+        check(saved && QImage(edited).convertToFormat(QImage::Format_RGB32) == want.convertToFormat(QImage::Format_RGB32) &&
+                  read_file(pp) == pp_bytes && pv->painting() && undo::label() == "Edit",
+              "Ctrl+S in paint mode saves the painting as a new file (asked), the original untouched, and paint mode "
+              "goes on, now on the new file");
+        ed->set_tool(paint::PENCIL);
+        ed->set_primary(Qt::red);
+        drag(QPoint(0, 0), QPoint(0, 0));
+        QByteArray edited_bytes = read_file(edited);
+        questions.clear();
+        pv->stop_paint();
+        bool asked = questions.size() == 1 && pv->painting();
+        if (QAbstractButton *discard = button(questions.value(0), "Discard"))
+            discard->click();
+        check(asked && !pv->painting() && read_file(edited) == edited_bytes &&
+                  wait_for([&]() { return pv->current() == edited && pv->canvas->full == QSize(40, 30); }),
+              "leaving paint mode with changes not saved asks; Discard goes back to the view (of the new file), "
+              "writing nothing");
+        bool back_on = true;
+        for (QAction *a : pv->actions())
+            back_on &= a->isEnabled();
+        check(back_on, "...and the viewer's keys work again");
+        wait_for([&]() { return pv->cache.contains(edited); });
+        pv->start_paint();
+        wait_for([&]() { return pv->painting(); });
+        drag(QPoint(0, 0), QPoint(0, 0));
+        questions.clear();
+        pv->stop_paint();
+        if (QAbstractButton *replace = button(questions.value(0), "Replace Original"))
+            replace->click();
+        check(!pv->painting() && wait_for([&]() { return (QImage(edited).pixel(0, 0) | 0xff000000u) == R; }) &&
+                  parts_in(vdir).isEmpty(),
+              "...or Replace Original writes the painting over the file");
+        wait_for([&]() { return pv->cache.contains(edited); });
+        pv->start_paint();
+        wait_for([&]() { return pv->painting(); });
+        drag(QPoint(1, 1), QPoint(1, 1));
+        questions.clear();
+        pv->close();
+        bool still = pv && pv->isVisible() && questions.size() == 1;
+        if (QAbstractButton *cancel = button(questions.value(0), "Cancel"))
+            cancel->click();
+        check(still && pv && pv->painting(), "closing the viewer while painting asks first; Cancel keeps it painting");
+        QByteArray last_bytes = read_file(edited);
+        questions.clear();
+        pv->close();
+        if (QAbstractButton *discard = button(questions.value(0), "Discard"))
+            discard->click();
+        check(wait_for([&]() { return !pv; }) && read_file(edited) == last_bytes, "...and Discard closes it unsaved");
+    }
 
     // the right-click menu, laid out in Preferences → Menus
     {

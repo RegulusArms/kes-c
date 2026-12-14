@@ -122,7 +122,8 @@ QList<Entry> defaults(Kind k)
                      {item("rotate_right", tx("Rotate Right")), item("rotate_left", tx("Rotate Left")),
                       item("flip", tx("Flip Horizontally")), item("save_changes", tx("Save Rotation / Changes…")),
                       item("undo_edits", tx("Undo the Edits"), tx("with crops or resizes not saved")), sep(),
-                      item("crop", tx("Crop…")), item("resize", tx("Resize…")), item("straighten", tx("Straighten"))})
+                      item("crop", tx("Crop…")), item("resize", tx("Resize…")), item("paint", tx("Paint and Draw…")),
+                      item("straighten", tx("Straighten"))})
           << sep() << item("star", tx("Star / Unstar")) << item("pin", tx("Pin / Unpin"))
           << item("viewer_copy_to", tx("Copy To ▸")) << item("viewer_move_to", tx("Move To ▸"))
           << item("show_in_folder", tx("Show in Folder")) << sep()

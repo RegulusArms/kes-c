@@ -64,6 +64,11 @@ QImage preview(const QImage &img, QSize full, const QList<Edit> &steps, QSize *r
 void save_edit(const QString &src, const QString &dst, const QList<Edit> &steps, int quality = -1,
                bool keep_meta = false);   // the steps in turn
 inline void save_edit(const QString &src, const QString &dst, const Edit &e) { save_edit(src, dst, QList<Edit>{e}); }
+// An image made in Kestrel (the paint editor's) written to dst as save_edit writes one: src is the file it came from,
+// whose metadata it keeps the same way (dst == src: src replaced). A JPEG gets white where the image is see-through.
+void save_image(const QString &src, const QString &dst, const QImage &img, int quality = -1, bool keep_meta = false);
+// "50%", "1920x1080" (or ×), "1920" (the longer side), for an image of size `now`; empty if it isn't one of them
+QSize parse_size(const QString &text, QSize now);
 bool can_write(const QString &path);   // Kestrel can write files in this one's format
 // `data` (an image file Kestrel made of type ext from src) with src's metadata in it, its orientation tag set to 1: a
 // JPEG's EXIF and XMP segments from a JPEG, else EXIF, XMP and IPTC through exiftool (as it was without exiftool)

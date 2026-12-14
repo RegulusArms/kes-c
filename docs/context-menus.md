@@ -200,7 +200,7 @@ Right-click the picture in Kestrel's image viewer. The keys are shown in the men
 |---|---|---|
 | **Next** / **Previous** | The next or previous image (Right, Left) | Always |
 | **View ▸** | **Fullscreen** (F); **Start / Stop Slideshow** (S); **Fit to Window** (0); **Actual Size** (1); **Keep Zoom Between Images** (K); **Filmstrip** (T), **Info Panel** (I), **Info Line** (Tab); **Compare With the Next Image** (X) side by side, **One at a Time (A/B)** (V) and **Over Each Other, With a Slider** (D) while comparing, and **Show A / Show B** (B) when comparing one at a time | Always |
-| **Rotate and Edit ▸** | **Rotate Right** (R), **Rotate Left** (L), **Flip Horizontally** (H); **Save Rotation / Save Changes…** (Ctrl+S, lossless for JPEGs where possible); **Undo the Edits** (Esc) when there are crops or resizes not saved; **Crop…** (Shift+C), **Resize…** (Shift+S); **Straighten** (Shift+O: turns a JPEG's pixels the way its orientation tag says) | Always |
+| **Rotate and Edit ▸** | **Rotate Right** (R), **Rotate Left** (L), **Flip Horizontally** (H); **Save Rotation / Save Changes…** (Ctrl+S, lossless for JPEGs where possible); **Undo the Edits** (Esc) when there are crops or resizes not saved; **Crop…** (Shift+C), **Resize…** (Shift+S); **Paint and Draw…** (E: the image in the viewer's paint mode); **Straighten** (Shift+O: turns a JPEG's pixels the way its orientation tag says) | Always |
 | **Star** / **Unstar** | As in a folder (*) | Always |
 | **Pin in Its Folder** / **Unpin** | As in a folder (P) | Always |
 | **Copy To ▸** / **Move To ▸** | The last folders used (Alt+1–9 copies, Ctrl+1–9 moves), and **Other Folder…** (C, M) | Always |

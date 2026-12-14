@@ -2,7 +2,8 @@
 // pinch, double-click), slideshow and animations, a filmstrip, an info panel (EXIF, GPS, generation prompts,
 // histogram), comparing two images (side by side, A/B or over each other with a slider; zoom linked), rotations saved
 // without losing quality, crop and resize, quick file actions (star, copy or move to a recent folder, trash and undo),
-// and new images appearing in the folder joining the list.
+// a paint mode (E: drawing, text, shapes, fill, selections; paint.h), and new images appearing in the folder joining
+// the list.
 #pragma once
 
 #include <QHash>
@@ -27,6 +28,8 @@ class QMenu;
 class QPainter;
 class QMimeData;
 class QVBoxLayout;
+class QStackedLayout;
+class PaintEditor;
 
 // One image on screen with its own zoom, pan, rotation and flip. The pixmap may be a screen-size decode of a bigger
 // image: `full` is the image's real size, which zoom is measured against (100% = one image pixel per screen pixel).
@@ -217,6 +220,13 @@ public:
     void finish_crop();
     void resize_image();
     void straighten();
+    // Paint mode (E): the image (as shown, with its unsaved turns and crops) in the paint editor, in place of the view.
+    // Leaving it (Esc, Done) asks to save what was painted; Ctrl+S there saves without leaving.
+    void start_paint();
+    void stop_paint(bool discard = false);   // discard: without asking
+    void save_painting(int how);              // how: as ask_edit's
+    bool painting() const;
+    PaintEditor *paint = nullptr;
     // what's left to do with an edited image: a new file beside it, or the original replaced
     void add_edit(const QRect &crop, const QSize &size);   // shown at once; the file is only written when saved
     QList<imgedit::Edit> steps;   // the current image's crops and resizes not saved yet (each after its rotation)
@@ -275,8 +285,13 @@ private:
     void update_layout();
     void leave_image();   // its rotation saved, or asked about (Preferences → viewer_save_rotation)
     void ask_rotation(const QString &path, int rotation, bool flip, bool closing_viewer);
-    // how: 0 Ctrl+S (Cancel keeps the edits), 1 leaving the image (Discard), 2 closing the viewer (Discard, Cancel)
+    // how: 0 Ctrl+S (Cancel keeps the edits), 1 leaving the image (Discard), 2 closing the viewer (Discard, Cancel),
+    // 3 leaving paint mode (Discard, Cancel)
     void ask_edit(const QString &src, const QList<imgedit::Edit> &edits, int how);
+    // ask_edit's question and what follows: write(src, dst) makes the file (on a worker). what: in the new file's name;
+    // title: untranslated (also the undo label). paint_rev: the paint editor's revision being saved (-1: not painted).
+    void ask_save(const QString &src, const QString &what, const QString &title, const QString &question, int how,
+                  std::function<void(const QString &, const QString &)> write, int paint_rev = -1);
     QList<imgedit::Edit> all_steps() const;
     void close_after_question();   // steps, and a rotation made after the last one
     bool write_rotation(const QString &path, int rotation, bool flip);
@@ -309,4 +324,7 @@ private:
     QFileSystemWatcher *folder_watch = nullptr;
     QTimer rescan;            // a change to the followed folder: scanned after a moment, at most once a second
     bool scanning = false, scan_again = false;
+    QStackedLayout *pages = nullptr;   // the view, or the paint editor
+    QWidget *view_page = nullptr;
+    bool paint_loading = false;
 };

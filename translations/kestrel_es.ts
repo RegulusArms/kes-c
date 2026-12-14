@@ -36,7 +36,7 @@
         <location line="+9"/>
         <location filename="../src/app.cpp" line="+702"/>
         <location line="+609"/>
-        <location filename="../src/menus.cpp" line="+136"/>
+        <location filename="../src/menus.cpp" line="+137"/>
         <source>Paste</source>
         <translation>Pegar</translation>
     </message>
@@ -756,10 +756,11 @@ sudo apt install pkexec</translation>
         <location filename="../src/diskusage.cpp" line="+0"/>
         <location filename="../src/dupes.cpp" line="+0"/>
         <location filename="../src/fsmodel.cpp" line="+2"/>
+        <location filename="../src/paint.cpp" line="+407"/>
         <location filename="../src/pane.cpp" line="+870"/>
         <location filename="../src/prefs.cpp" line="+0"/>
         <location filename="../src/ramdiskwin.cpp" line="+50"/>
-        <location filename="../src/viewer.cpp" line="+643"/>
+        <location filename="../src/viewer.cpp" line="+645"/>
         <location filename="../src/widgets.cpp" line="+0"/>
         <location line="+2203"/>
         <source>Size</source>
@@ -1068,7 +1069,8 @@ Desactívelo en carpetas grandes o lentas para ir más rápido.</translation>
     </message>
     <message>
         <location line="+10"/>
-        <location filename="../src/viewer.cpp" line="+928"/>
+        <location filename="../src/viewer.cpp" line="+906"/>
+        <location line="+163"/>
         <source>Edit</source>
         <translation>Editar</translation>
     </message>
@@ -1076,6 +1078,7 @@ Desactívelo en carpetas grandes o lentas para ir más rápido.</translation>
         <location line="+1"/>
         <location line="+1410"/>
         <location filename="../src/menus.cpp" line="-4"/>
+        <location filename="../src/paint.cpp" line="+85"/>
         <location filename="../src/towerwin.cpp" line="+16"/>
         <source>Undo</source>
         <translation>Deshacer</translation>
@@ -1096,7 +1099,7 @@ Desactívelo en carpetas grandes o lentas para ir más rápido.</translation>
         <location filename="../src/jobswin.cpp" line="-304"/>
         <location filename="../src/menus.cpp" line="+0"/>
         <location filename="../src/towerwin.cpp" line="+19"/>
-        <location filename="../src/viewer.cpp" line="-852"/>
+        <location filename="../src/viewer.cpp" line="-993"/>
         <location filename="../src/widgets.cpp" line="+667"/>
         <source>Copy</source>
         <translation>Copiar</translation>
@@ -1131,7 +1134,7 @@ Desactívelo en carpetas grandes o lentas para ir más rápido.</translation>
     <message>
         <location line="-754"/>
         <location filename="../src/menus.cpp" line="-36"/>
-        <location filename="../src/viewer.cpp" line="+1419"/>
+        <location filename="../src/viewer.cpp" line="+1518"/>
         <source>Copy Path</source>
         <translation>Copiar ruta</translation>
     </message>
@@ -1151,7 +1154,7 @@ Desactívelo en carpetas grandes o lentas para ir más rápido.</translation>
     </message>
     <message>
         <location line="-1254"/>
-        <location filename="../src/menus.cpp" line="-187"/>
+        <location filename="../src/menus.cpp" line="-188"/>
         <location filename="../src/prefs.cpp" line="-14"/>
         <location line="+2"/>
         <location line="+2"/>
@@ -1159,7 +1162,7 @@ Desactívelo en carpetas grandes o lentas para ir más rápido.</translation>
         <location line="+1"/>
         <location line="+1"/>
         <location line="+193"/>
-        <location filename="../src/viewer.cpp" line="-52"/>
+        <location filename="../src/viewer.cpp" line="-53"/>
         <source>View</source>
         <translation>Ver</translation>
     </message>
@@ -1196,7 +1199,7 @@ Desactívelo en carpetas grandes o lentas para ir más rápido.</translation>
     <message>
         <location line="+1"/>
         <location line="+587"/>
-        <location filename="../src/menus.cpp" line="+72"/>
+        <location filename="../src/menus.cpp" line="+73"/>
         <source>Show Hidden Files</source>
         <translation>Mostrar archivos ocultos</translation>
     </message>
@@ -1210,7 +1213,7 @@ Desactívelo en carpetas grandes o lentas para ir más rápido.</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/menus.cpp" line="-22"/>
+        <location filename="../src/menus.cpp" line="-23"/>
         <source>Info Panel</source>
         <translation>Panel de información</translation>
     </message>
@@ -1353,7 +1356,7 @@ Desactívelo en carpetas grandes o lentas para ir más rápido.</translation>
     <message>
         <location line="+2"/>
         <location line="+523"/>
-        <location filename="../src/menus.cpp" line="+38"/>
+        <location filename="../src/menus.cpp" line="+39"/>
         <source>Open in New Window</source>
         <translation>Abrir en una ventana nueva</translation>
     </message>
@@ -1413,7 +1416,7 @@ Desactívelo en carpetas grandes o lentas para ir más rápido.</translation>
     </message>
     <message>
         <location line="+49"/>
-        <location filename="../src/menus.cpp" line="-85"/>
+        <location filename="../src/menus.cpp" line="-86"/>
         <source>Previews</source>
         <translation>Vistas previas</translation>
     </message>
@@ -1669,7 +1672,7 @@ Desactívelo en carpetas grandes o lentas para ir más rápido.</translation>
     <message>
         <location line="+20"/>
         <location line="+352"/>
-        <location filename="../src/menus.cpp" line="+37"/>
+        <location filename="../src/menus.cpp" line="+38"/>
         <location line="+105"/>
         <location filename="../src/overview.cpp" line="-13"/>
         <location filename="../src/widgets.cpp" line="-686"/>
@@ -1804,13 +1807,13 @@ Desactívelo en carpetas grandes o lentas para ir más rápido.</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location filename="../src/menus.cpp" line="-98"/>
+        <location filename="../src/menus.cpp" line="-99"/>
         <source>Copy Path / Name</source>
         <translation>Copiar ruta / nombre</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/menus.cpp" line="+101"/>
+        <location filename="../src/menus.cpp" line="+102"/>
         <source>Copy Full Path</source>
         <translation>Copiar ruta completa</translation>
     </message>
@@ -2051,20 +2054,21 @@ Desactívelo en carpetas grandes o lentas para ir más rápido.</translation>
         <location line="+4"/>
         <location filename="../src/menus.cpp" line="-74"/>
         <location line="+76"/>
-        <location filename="../src/viewer.cpp" line="+55"/>
+        <location filename="../src/viewer.cpp" line="+56"/>
         <source>Add to Selected UWP Monitor</source>
         <translation>Añadir al monitor UWP seleccionado</translation>
     </message>
     <message>
         <location line="+8"/>
         <location filename="../src/dialogs.cpp" line="-944"/>
-        <location filename="../src/menus.cpp" line="-140"/>
+        <location filename="../src/menus.cpp" line="-141"/>
+        <location filename="../src/paint.cpp" line="+4"/>
         <source>Image</source>
         <translation>Imagen</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location filename="../src/menus.cpp" line="+143"/>
+        <location filename="../src/menus.cpp" line="+144"/>
         <source>Use as Folder Cover</source>
         <translation>Usar como portada de la carpeta</translation>
     </message>
@@ -2085,19 +2089,20 @@ Desactívelo en carpetas grandes o lentas para ir más rápido.</translation>
         <location filename="../src/convert.cpp" line="+93"/>
         <location line="+19"/>
         <location line="+18"/>
-        <location filename="../src/menus.cpp" line="-146"/>
+        <location filename="../src/menus.cpp" line="-147"/>
         <source>Rotate</source>
         <translation>Girar</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location filename="../src/menus.cpp" line="+151"/>
+        <location filename="../src/menus.cpp" line="+152"/>
         <source>Rotate 90° Clockwise</source>
         <translation>Girar 90° en sentido horario</translation>
     </message>
     <message>
         <location line="+1"/>
         <location filename="../src/menus.cpp" line="+0"/>
+        <location filename="../src/paint.cpp" line="+4"/>
         <source>Rotate 180°</source>
         <translation>Girar 180°</translation>
     </message>
@@ -2109,14 +2114,16 @@ Desactívelo en carpetas grandes o lentas para ir más rápido.</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/menus.cpp" line="-97"/>
-        <location line="+97"/>
+        <location filename="../src/menus.cpp" line="-98"/>
+        <location line="+98"/>
+        <location filename="../src/paint.cpp" line="+1"/>
         <source>Flip Horizontally</source>
         <translation>Voltear horizontalmente</translation>
     </message>
     <message>
         <location line="+1"/>
         <location filename="../src/menus.cpp" line="+1"/>
+        <location filename="../src/paint.cpp" line="+1"/>
         <source>Flip Vertically</source>
         <translation>Voltear verticalmente</translation>
     </message>
@@ -3421,6 +3428,7 @@ Instálelo con:  sudo apt install %2</translation>
         <location line="-325"/>
         <location line="+242"/>
         <location line="+245"/>
+        <location filename="../src/viewer.cpp" line="-568"/>
         <source>Opening %1</source>
         <translation>Abriendo %1</translation>
     </message>
@@ -3780,6 +3788,7 @@ Instálelo con:  sudo apt install %2</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/paint.cpp" line="+7"/>
         <source>Copy	Ctrl+C</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3945,6 +3954,7 @@ Instálelo con:  sudo apt install </translation>
     </message>
     <message>
         <location filename="../src/chooser.cpp" line="-260"/>
+        <location filename="../src/paint.cpp" line="-403"/>
         <source>Select</source>
         <translation>Seleccionar</translation>
     </message>
@@ -3952,7 +3962,7 @@ Instálelo con:  sudo apt install </translation>
         <location line="+1"/>
         <location line="+282"/>
         <location filename="../src/ramdiskwin.cpp" line="+56"/>
-        <location filename="../src/viewer.cpp" line="-1012"/>
+        <location filename="../src/viewer.cpp" line="-539"/>
         <source>Save</source>
         <translation>Guardar</translation>
     </message>
@@ -4102,7 +4112,7 @@ Instálelo con:  sudo apt install </translation>
         <location filename="../src/dupes.cpp" line="-202"/>
         <location filename="../src/fsmodel.cpp" line="-11"/>
         <location filename="../src/linkwin.cpp" line="-521"/>
-        <location filename="../src/viewer.cpp" line="-484"/>
+        <location filename="../src/viewer.cpp" line="-488"/>
         <source>Folder</source>
         <translation>Carpeta</translation>
     </message>
@@ -4351,7 +4361,7 @@ Instálelo con:  sudo apt install </translation>
     </message>
     <message>
         <location line="+49"/>
-        <location filename="../src/viewer.cpp" line="+742"/>
+        <location filename="../src/viewer.cpp" line="+746"/>
         <source>Copying to %1</source>
         <translation>Copiando a %1</translation>
     </message>
@@ -4918,6 +4928,7 @@ Delete them and sync?</source>
     <message>
         <location line="+6"/>
         <location filename="../src/dialogs.cpp" line="-437"/>
+        <location filename="../src/paint.cpp" line="+303"/>
         <location filename="../src/ramdiskwin.cpp" line="-26"/>
         <source>Size:</source>
         <translation>Tamaño:</translation>
@@ -4962,11 +4973,14 @@ Delete them and sync?</source>
     </message>
     <message>
         <location line="-447"/>
+        <location filename="../src/paint.cpp" line="+13"/>
         <source> %</source>
         <translation> %</translation>
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../src/paint.cpp" line="-16"/>
+        <location line="+35"/>
         <location filename="../src/prefs.cpp" line="-179"/>
         <location line="+2"/>
         <location line="+197"/>
@@ -6628,6 +6642,7 @@ Obtenido: %2</translation>
     </message>
     <message>
         <location line="+62"/>
+        <location filename="../src/paint.cpp" line="+920"/>
         <source>%1%</source>
         <translation>%1%</translation>
     </message>
@@ -8916,7 +8931,7 @@ sudo apt install udisks2</translation>
         <translation>MMMM &apos;de&apos; yyyy</translation>
     </message>
     <message>
-        <location filename="../src/imgedit.cpp" line="+166"/>
+        <location filename="../src/imgedit.cpp" line="+168"/>
         <source>exiftool couldn&apos;t save the rotation of %1: %2</source>
         <translation>exiftool no pudo guardar el giro de %1: %2</translation>
     </message>
@@ -8972,17 +8987,19 @@ sudo apt install udisks2</translation>
         <translation>No se pudo enderezar %1: %2</translation>
     </message>
     <message>
-        <location line="+100"/>
+        <location line="+98"/>
+        <location line="+16"/>
         <source>Kestrel can&apos;t write %1 files.</source>
         <translation>Kestrel no puede escribir archivos %1.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-11"/>
+        <location filename="../src/viewer.cpp" line="+688"/>
         <source>Couldn&apos;t read %1: %2</source>
         <translation>No se pudo leer %1: %2</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+32"/>
         <location filename="../src/media.cpp" line="+279"/>
         <source>Couldn&apos;t write %1: %2</source>
         <translation>No se pudo escribir %1: %2</translation>
@@ -9023,6 +9040,7 @@ sudo apt install udisks2</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/paint.cpp" line="-841"/>
         <source>Done</source>
         <translation>Hecha</translation>
     </message>
@@ -9324,6 +9342,7 @@ Para todas las ventanas de Kestrel (también Preferencias → Imágenes y vídeo
     <message>
         <location line="-3"/>
         <location filename="../src/towerwin.cpp" line="+59"/>
+        <location filename="../src/viewer.cpp" line="-72"/>
         <source>Saved as %1</source>
         <translation>Guardado como %1</translation>
     </message>
@@ -9455,7 +9474,7 @@ Para todas las ventanas de Kestrel (también Preferencias → Imágenes y vídeo
         <translation>Nada de lo instalado aquí puede escribir %1.</translation>
     </message>
     <message>
-        <location filename="../src/menus.cpp" line="-535"/>
+        <location filename="../src/menus.cpp" line="-536"/>
         <source>A folder</source>
         <translation>Una carpeta</translation>
     </message>
@@ -9486,7 +9505,7 @@ Para todas las ventanas de Kestrel (también Preferencias → Imágenes y vídeo
     </message>
     <message>
         <location line="+12"/>
-        <location filename="../src/viewer.cpp" line="+1118"/>
+        <location filename="../src/viewer.cpp" line="+596"/>
         <source>Rotate and Edit</source>
         <translation>Girar y editar</translation>
     </message>
@@ -9568,11 +9587,13 @@ Para todas las ventanas de Kestrel (también Preferencias → Imágenes y vídeo
     </message>
     <message>
         <location line="+2"/>
+        <location filename="../src/paint.cpp" line="-22"/>
         <source>Rotate Right</source>
         <translation>Girar a la derecha</translation>
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../src/paint.cpp" line="+1"/>
         <source>Rotate Left</source>
         <translation>Girar a la izquierda</translation>
     </message>
@@ -9603,7 +9624,12 @@ Para todas las ventanas de Kestrel (también Preferencias → Imágenes y vídeo
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/viewer.cpp" line="-447"/>
+        <source>Paint and Draw…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../src/viewer.cpp" line="-454"/>
         <source>Straighten</source>
         <translation>Enderezar</translation>
     </message>
@@ -9631,7 +9657,7 @@ Para todas las ventanas de Kestrel (también Preferencias → Imágenes y vídeo
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/viewer.cpp" line="+477"/>
+        <location filename="../src/viewer.cpp" line="+485"/>
         <source>Open With Default Application</source>
         <translation>Abrir con la aplicación predeterminada</translation>
     </message>
@@ -10037,7 +10063,7 @@ Para todas las ventanas de Kestrel (también Preferencias → Imágenes y vídeo
     <message>
         <location line="+2"/>
         <location line="+2"/>
-        <location filename="../src/viewer.cpp" line="-1444"/>
+        <location filename="../src/viewer.cpp" line="-1543"/>
         <location line="+9"/>
         <location line="+7"/>
         <source>GPS</source>
@@ -10649,6 +10675,7 @@ Para todas las ventanas de Kestrel (también Preferencias → Imágenes y vídeo
     <message>
         <location line="+2"/>
         <location line="+3"/>
+        <location filename="../src/paint.cpp" line="-385"/>
         <source>Text</source>
         <translation>Texto</translation>
     </message>
@@ -13786,12 +13813,392 @@ Esto se conecta a Internet: el servidor de claves ve qué clave se pide. Tener l
         <translation>Establecer como fondo de escritorio (UWP)</translation>
     </message>
     <message>
+        <location filename="../src/paint.cpp" line="-8"/>
+        <source>Select: drag a rectangle, then drag it to move it (Ctrl+drag moves a copy)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pencil</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Pencil: hard-edged lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Brush</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Brush: smooth, round lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Airbrush</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Airbrush: sprays dots while held</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Highlighter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Highlighter: a see-through stroke that leaves what&apos;s under it readable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Eraser</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Eraser: paints with the secondary colour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Fill</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Fill: fills an area of one colour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pick Colour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Pick colour: takes the colour under the pointer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Text: click where it starts, type, then click elsewhere or press Esc</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Line (Shift: straight or at 45°)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Rectangle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Rectangle (Shift: a square)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Rounded Rectangle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Rounded rectangle (Shift: a square)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Ellipse</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Ellipse (Shift: a circle)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+293"/>
+        <source>Outline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Outline and Fill</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Fill Only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Shape style</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Outline in the primary colour, filled with the secondary one (the right button swaps them)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Tolerance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>How different a colour may be and still be filled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Tolerance:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Font</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Font size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>B</source>
+        <comment>bold</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <location line="+1"/>
+        <source>Bold</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>I</source>
+        <comment>italic</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <location line="+1"/>
+        <source>Italic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>Undo (Ctrl+Z)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Redo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Redo (Ctrl+Y)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+310"/>
+        <source>Reset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-310"/>
+        <source>Back to the image as it was opened, or last saved (Undo brings the changes back)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Turn, flip, resize or crop the image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Resize…	Ctrl+W</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Crop to Selection	Ctrl+Shift+X</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Invert Colours	Ctrl+Shift+I</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Select All	Ctrl+A</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Cut	Ctrl+X</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Paste	Ctrl+V</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Delete the Selection	Delete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>−</source>
+        <comment>zoom out</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Zoom out (Ctrl+−)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>+</source>
+        <comment>zoom in</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Zoom in (Ctrl++)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <location filename="../src/viewer.cpp" line="-528"/>
         <source>Fit</source>
         <translation>Ajustar</translation>
     </message>
     <message>
-        <location line="+133"/>
+        <location line="+0"/>
+        <source>Fit to the window (Ctrl+0)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Save…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Save as a new file or over the original (Ctrl+S)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Back to viewing (Esc)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Primary colour (left button): click to choose another</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Secondary colour (right button): click to choose another</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>⇄</source>
+        <comment>swap colours</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+1"/>
+        <source>Swap the two colours</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+25"/>
+        <source>Left click: primary colour; right click: secondary colour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+142"/>
+        <source>Primary Colour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Secondary Colour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+87"/>
+        <source>Nothing to reset: the image is as it was opened or last saved</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+93"/>
+        <source>Select the part to keep first</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+40"/>
+        <source>There&apos;s no image on the clipboard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+90"/>
+        <source>The image is %1 × %2. New size: a percentage (50%), width × height (1920x1080), or the longer side in pixels (1920):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+341"/>
+        <source>%1, %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Selection: %1 × %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 × %2 px</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+19"/>
+        <source>Text to place</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/viewer.cpp" line="+133"/>
         <source>Drag over the part to keep · Esc: cancel</source>
         <translation>Arrastre sobre la parte que quiere conservar · Esc: cancelar</translation>
     </message>
@@ -13826,7 +14233,7 @@ Esto se conecta a Internet: el servidor de claves ve qué clave se pide. Tener l
         <translation>Todos los metadatos</translation>
     </message>
     <message>
-        <location line="+165"/>
+        <location line="+169"/>
         <source>Cannot display this image</source>
         <translation>No se puede mostrar esta imagen</translation>
     </message>
@@ -13934,45 +14341,50 @@ Esto se conecta a Internet: el servidor de claves ve qué clave se pide. Tener l
     </message>
     <message>
         <location line="+8"/>
-        <location line="+47"/>
+        <location line="+21"/>
+        <location line="+161"/>
         <source>Stop comparing first (X)</source>
         <translation>Primero deje de comparar (X)</translation>
     </message>
     <message>
-        <location line="-45"/>
+        <location line="-180"/>
         <source>Animations can&apos;t be cropped</source>
         <translation>Las animaciones no se pueden recortar</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+43"/>
+        <location line="+17"/>
+        <location line="+169"/>
         <source>Still loading</source>
         <translation>Aún se está cargando</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-169"/>
         <source>Animations can&apos;t be resized</source>
         <translation>Las animaciones no se pueden redimensionar</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location filename="../src/paint.cpp" line="-364"/>
+        <location line="+9"/>
+        <location filename="../src/viewer.cpp" line="+6"/>
         <location line="+9"/>
         <location line="+40"/>
         <source>Resize</source>
         <translation>Redimensionar</translation>
     </message>
     <message>
-        <location line="-48"/>
+        <location filename="../src/viewer.cpp" line="-48"/>
         <source>“%1” is %2 × %3. New size: a percentage (50%), width × height (1920x1080), or the longer side in pixels (1920):</source>
         <translation>“%1” mide %2 × %3. Tamaño nuevo: un porcentaje (50%), ancho × alto (1920x1080) o el lado más largo en píxeles (1920):</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location filename="../src/paint.cpp" line="+0"/>
+        <location filename="../src/viewer.cpp" line="+8"/>
         <source>“%1” isn&apos;t a size Kestrel understands.</source>
         <translation>“%1” no es un tamaño que Kestrel entienda.</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location filename="../src/viewer.cpp" line="+29"/>
         <source>Edits undone</source>
         <translation>Ediciones deshechas</translation>
     </message>
@@ -13982,12 +14394,13 @@ Esto se conecta a Internet: el servidor de claves ve qué clave se pide. Tener l
         <translation>Recortar</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
+        <location line="+163"/>
         <source>Save the edited image as a new file, “%1”, or replace “%2” with it?</source>
         <translation>¿Guardar la imagen editada como archivo nuevo, “%1”, o reemplazar “%2” con ella?</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-162"/>
         <source>Save the cropped image as a new file, “%1”, or replace “%2” with it?</source>
         <translation>¿Guardar la imagen recortada como archivo nuevo, “%1”, o reemplazar “%2” con ella?</translation>
     </message>
@@ -14002,7 +14415,7 @@ Esto se conecta a Internet: el servidor de claves ve qué clave se pide. Tener l
         <translation>¿Guardar la imagen girada como archivo nuevo, “%1”, o reemplazar “%2” con ella?</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+11"/>
         <source>Replacing the original can&apos;t be undone.</source>
         <translation>Reemplazar el original no se puede deshacer.</translation>
     </message>
@@ -14027,17 +14440,27 @@ Esto se conecta a Internet: el servidor de claves ve qué clave se pide. Tener l
         <translation>Descartar</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+18"/>
         <source>Saving %1</source>
         <translation>Guardando %1</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+26"/>
         <source>Saved</source>
         <translation>Guardado</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+47"/>
+        <source>Animations can&apos;t be painted on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <source>Paint</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+52"/>
         <source>Nothing to straighten: no orientation tag turns it</source>
         <translation>Nada que enderezar: ninguna etiqueta de orientación la gira</translation>
     </message>
@@ -14083,12 +14506,13 @@ Esto se conecta a Internet: el servidor de claves ve qué clave se pide. Tener l
         <translation>Arrastrando una copia tal como se muestra (sin guardar)</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location filename="../src/paint.cpp" line="-113"/>
+        <location filename="../src/viewer.cpp" line="+29"/>
         <source>Copied</source>
         <translation>Copiado</translation>
     </message>
     <message>
-        <location line="+149"/>
+        <location filename="../src/viewer.cpp" line="+156"/>
         <source>Next	Right</source>
         <translation>Siguiente	Derecha</translation>
     </message>
@@ -14211,6 +14635,11 @@ Esto se conecta a Internet: el servidor de claves ve qué clave se pide. Tener l
         <location line="+1"/>
         <source>Resize…	Shift+S</source>
         <translation>Redimensionar…	Mayús+S</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Paint and Draw…	E</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>

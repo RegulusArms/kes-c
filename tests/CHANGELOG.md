@@ -6,6 +6,24 @@ What changed in the test suite (`tests/`) and in CI's test jobs (`.github/workfl
 newest first, and why. The versions and their grouping follow the main [CHANGELOG](../CHANGELOG.md): a test is listed
 under the version whose change it covers. What each test checks today is in [README.md](README.md).
 
+## 0.3.5-beta.2
+
+### Added
+
+- `viewer`: paint mode (E) opens the image at full size with the viewer's own keys off; the pencil draws pixel for
+  pixel in the primary colour and the right button in the secondary one; the rectangle tool draws the outline
+  dragged; the fill stays inside it; the colour picker takes a colour and goes back to the tool before; undo and redo
+  go one change at a time; a dragged selection moves its pixels and leaves the secondary colour behind. Ctrl+S saves
+  the painting as a new file (paint mode goes on, on that file), leaving paint mode with changes asks (Discard writes
+  nothing, Replace Original writes over the file), and closing the viewer while painting asks (Cancel keeps it
+  painting, Discard closes). The highlighter tints white in its colour, leaves black black and is no darker where a
+  stroke crosses itself. Reset puts the image back as it was opened, with nothing left to save, and undo brings the
+  changes back. These cover the new paint mode.
+- `viewer`: the fill with and without a tolerance, and a painted image with see-through pixels saved as a JPEG (white
+  there, not black).
+- `viewer`: a painted image saved over the original or as a new file under a file-size limit fails and keeps the
+  original as it was, with no part file or half-made image (the new write path, `imgedit::save_image`).
+
 ## 0.3.5-beta.1
 
 ### Added

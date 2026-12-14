@@ -4,7 +4,23 @@
 
 What changed in each version of Kestrel Explorer, newest first.
 
-## 0.3.5-beta.1
+## 0.3.5-beta.2
+
+- **The image viewer can paint and draw on images.** Press **E** (or right-click → Rotate and Edit → Paint and
+  Draw…) and the viewer's window becomes a simple paint program, with the image at full size: a pencil, a brush, an
+  airbrush, a highlighter (see-through, so text under it stays readable) and an eraser in any size; lines,
+  rectangles, rounded rectangles and ellipses (outlined, filled or both; Shift for straight lines, squares and
+  circles); a fill with a tolerance; a colour picker; text in any font, size, bold or italic; and a rectangle
+  selection that can be moved (Ctrl+drag moves a copy), nudged with the arrow keys, cut, copied, pasted, deleted,
+  turned, flipped or cropped to. The whole image can be turned, flipped, resized or have its colours inverted. The
+  left button paints in the primary colour, the right one in the secondary colour, chosen from a palette or any
+  colour. Everything can be undone and redone (Ctrl+Z, Ctrl+Y); Reset goes back to the image as it was opened or last
+  saved (Undo brings the changes back); Ctrl+wheel zooms in, with a pixel grid when close. Turns and crops not saved
+  yet are already in the image when it opens. Nothing is written until it's saved: Ctrl+S saves it as a new file
+  beside the original (`photo (edited).jpg`) or over it, as for crops, and keeps the camera details of a JPEG;
+  leaving paint mode (Esc or Done) or closing the viewer with changes asks first.
+
+## 0.3.5-beta.1 (2026-12-11)
 
 - **Folders can be merged by contents, so identical files aren't copied twice.** Until now, a merge kept every file
   whose name was taken by putting it beside the one there as `name-(1).ext`, even when the two were the same file.

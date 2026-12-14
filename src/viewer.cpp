@@ -6,6 +6,7 @@
 #include "imgedit.h"
 #include "menus.h"
 #include "metadata.h"
+#include "paint.h"
 #include "places.h"
 #include "prefs.h"
 #include "thumbs.h"
@@ -39,6 +40,7 @@
 #include <QPushButton>
 #include <QRandomGenerator>
 #include <QScreen>
+#include <QStackedLayout>
 #include <QVBoxLayout>
 #include <QWheelEvent>
 
@@ -780,7 +782,11 @@ ImageViewer::ImageViewer(const QStringList &paths_, int idx, Callbacks callbacks
     col->setSpacing(0);
     col->addLayout(canvases, 1);
     col->addWidget(filmstrip);
-    auto *top = new QHBoxLayout(this);
+    view_page = new QWidget;
+    pages = new QStackedLayout(this);
+    pages->setContentsMargins(0, 0, 0, 0);
+    pages->addWidget(view_page);
+    auto *top = new QHBoxLayout(view_page);
     top->setContentsMargins(0, 0, 0, 0);
     top->setSpacing(0);
     top->addLayout(col, 1);
@@ -1485,32 +1491,6 @@ void ImageViewer::finish_crop()
     add_edit(r, QSize());
 }
 
-// "50%", "1920x1080" (or ×), "1920" (the longer side); invalid if it isn't one of them
-static QSize parse_size(const QString &text, QSize now)
-{
-    QString t = text.trimmed().toLower().remove(' ');
-    bool ok = false;
-    QSize out;
-    if (t.endsWith('%')) {
-        double p = t.chopped(1).toDouble(&ok);
-        if (ok && p > 0)
-            out = QSize(qRound(now.width() * p / 100), qRound(now.height() * p / 100));
-    } else if (t.contains('x') || t.contains(QChar(0xD7))) {
-        QStringList wh = t.split(QRegularExpression("[x×]"));
-        bool ok2 = false;
-        int w = wh.value(0).toInt(&ok), h = wh.value(1).toInt(&ok2);
-        if (ok && ok2 && wh.size() == 2)
-            out = QSize(w, h);
-    } else {
-        int n = t.toInt(&ok);
-        if (ok && n > 0)
-            out = now.scaled(n, n, Qt::KeepAspectRatio);
-    }
-    if (out.width() < 1 || out.height() < 1 || out.width() > 30000 || out.height() > 30000)
-        return QSize();
-    return out;
-}
-
 void ImageViewer::resize_image()
 {
     if (compare || movie || !cache.contains(shown)) {
@@ -1527,7 +1507,7 @@ void ImageViewer::resize_image()
              "50%", [self, path, now](const QString &t) {
                  if (!self || self->shown != path)
                      return;
-                 QSize s = parse_size(t, now);
+                 QSize s = imgedit::parse_size(t, now);
                  if (s.isEmpty())
                      warn(self, tx("Resize"), tx("“%1” isn't a size Kestrel understands.").arg(t));
                  else
@@ -1570,11 +1550,18 @@ void ImageViewer::ask_edit(const QString &src, const QList<imgedit::Edit> &edits
     }
     QString what = crops && sizes ? "edited" : crops ? "cropped" : sizes ? "resized" : "turned";   // (in the new file's name)
     QString title = crops && !sizes ? TX_NOOP("Crop") : sizes && !crops ? TX_NOOP("Resize") : TX_NOOP("Edit");   // (and the undo label)
-    bool can_replace = imgedit::can_write(src);
     QString question = crops && sizes ? tx("Save the edited image as a new file, “%1”, or replace “%2” with it?")
                        : crops        ? tx("Save the cropped image as a new file, “%1”, or replace “%2” with it?")
                        : sizes        ? tx("Save the resized image as a new file, “%1”, or replace “%2” with it?")
                                       : tx("Save the turned image as a new file, “%1”, or replace “%2” with it?");
+    ask_save(src, what, title, question, how,
+             [edits](const QString &from, const QString &to) { imgedit::save_edit(from, to, edits); });
+}
+
+void ImageViewer::ask_save(const QString &src, const QString &what, const QString &title, const QString &question,
+                           int how, std::function<void(const QString &, const QString &)> write, int paint_rev)
+{
+    bool can_replace = imgedit::can_write(src);
     auto *box = new QMessageBox(QMessageBox::Question, tx(title),
                                 question.arg(basename(imgedit::new_name(src, what)), basename(src)), QMessageBox::NoButton, this);
     box->setInformativeText(can_replace ? tx("Replacing the original can't be undone.")
@@ -1586,30 +1573,40 @@ void ImageViewer::ask_edit(const QString &src, const QList<imgedit::Edit> &edits
         box->addButton(QMessageBox::Cancel);
     box->setDefaultButton(qobject_cast<QPushButton *>(as_new));
     QPointer<ImageViewer> self(this);
-    ask_box(box, [self, src, what, title, edits, how, as_new, replace, discard](QAbstractButton *b) {
+    ask_box(box, [self, src, what, title, write, how, paint_rev, as_new, replace, discard](QAbstractButton *b) {
         if (!self)
             return;
         bool save = b && (b == as_new || b == replace);
         if (how == 2 && (save || (b && b == discard)))
             self->close_after_question();   // the save goes on without the viewer
+        if (how == 3 && (save || (b && b == discard)))
+            self->stop_paint(true);         // back to the view; the save goes on
         if (!save)
             return;
         bool over = b == replace;
         QString dst = over ? src : imgedit::new_name(src, what);   // named now: one may have appeared meanwhile
         fileops::run_task(
             nullptr, tx("Saving %1").arg(basename(dst)),
-            [src, dst, edits]() -> QVariant {
+            [src, dst, write]() -> QVariant {
                 try {
-                    imgedit::save_edit(src, dst, edits);
+                    write(src, dst);
                     return QString();
                 } catch (const Error &x) {
                     return x.message();
                 }
             },
-            [self, src, dst, over, title](const QVariant &res) {
+            [self, src, dst, over, title, paint_rev](const QVariant &res) {
                 if (!res.toString().isEmpty()) {
                     warn(self, tx(title), res.toString());
                     return;
+                }
+                // still painting what was saved: that's the file being edited now, saved as it was then
+                bool in_paint = self && paint_rev >= 0 && self->painting() && self->paint->source() == src;
+                if (in_paint) {
+                    self->paint->set_source(dst);
+                    if (self->paint->revision == paint_rev)
+                        self->paint->mark_saved(paint_rev);
+                    Q_EMIT self->paint->status(tx("Saved as %1").arg(basename(dst)));
                 }
                 if (over) {
                     undo::record("none", title, {});   // what was replaced is gone
@@ -1626,7 +1623,13 @@ void ImageViewer::ask_edit(const QString &src, const QList<imgedit::Edit> &edits
                 if (i < 0)
                     return;
                 self->paths.insert(i + 1, dst);
-                if (self->shown == src) {   // still on it (Ctrl+S): the new file is shown, the original as it was
+                if (in_paint) {   // the view moves on to the new file when paint mode ends
+                    self->steps.clear();   // (painted into it)
+                    self->canvas->reset_view();
+                    self->index = i + 1;
+                    self->filmstrip->set_items(self->paths, self->index);
+                    self->update_title();
+                } else if (self->shown == src) {   // still on it (Ctrl+S): the new file is shown, the original as it was
                     self->steps.clear();
                     self->canvas->reset_view();
                     self->go_to(i + 1);
@@ -1641,6 +1644,96 @@ void ImageViewer::ask_edit(const QString &src, const QList<imgedit::Edit> &edits
             true);
     });
     ask(box);
+}
+
+// ------------------------------------------------------------ paint mode
+
+bool ImageViewer::painting() const { return paint && pages->currentWidget() == paint; }
+
+void ImageViewer::start_paint()
+{
+    if (painting() || paint_loading)
+        return;
+    if (compare) {
+        canvas->show_osd(tx("Stop comparing first (X)"));
+        return;
+    }
+    if (movie) {
+        canvas->show_osd(tx("Animations can't be painted on"));
+        return;
+    }
+    if (shown.isEmpty() || !cache.contains(shown) || canvas->pix.isNull()) {
+        canvas->show_osd(tx("Still loading"));
+        return;
+    }
+    QString src = shown;
+    QList<imgedit::Edit> edits = all_steps();
+    slideshow.stop();
+    paint_loading = true;
+    QPointer<ImageViewer> self(this);
+    fileops::run_task(
+        this, tx("Opening %1").arg(basename(src)),
+        [src, edits]() -> QVariant {
+            QImageReader reader(src);
+            reader.setAutoTransform(true);
+            QImage img = reader.read();
+            if (img.isNull())
+                return tx("Couldn't read %1: %2").arg(basename(src), reader.errorString());
+            for (const imgedit::Edit &e : edits)
+                img = imgedit::apply(img, e);
+            return QVariant::fromValue(img);
+        },
+        [self, src](const QVariant &res) {
+            if (!self)
+                return;
+            self->paint_loading = false;
+            if (self->shown != src || self->painting())
+                return;
+            if (res.typeId() == QMetaType::QString) {
+                warn(self, tx("Paint"), res.toString());
+                return;
+            }
+            if (!self->paint) {
+                self->paint = new PaintEditor;
+                self->pages->addWidget(self->paint);
+                connect(self->paint, &PaintEditor::save_wanted, self, [v = self.data()]() { v->save_painting(0); });
+                connect(self->paint, &PaintEditor::done_wanted, self, [v = self.data()]() { v->stop_paint(); });
+            }
+            for (QAction *a : self->actions())   // the viewer's keys (letters, arrows) are the editor's now
+                a->setEnabled(false);
+            self->pages->setCurrentWidget(self->paint);
+            self->paint->start(src, res.value<QImage>());
+        },
+        true);
+}
+
+void ImageViewer::save_painting(int how)
+{
+    if (!paint)
+        return;
+    QImage pic = paint->image();
+    ask_save(paint->source(), "edited", TX_NOOP("Edit"),
+             tx("Save the edited image as a new file, “%1”, or replace “%2” with it?"), how,
+             [pic](const QString &from, const QString &to) { imgedit::save_image(from, to, pic); }, paint->revision);
+}
+
+void ImageViewer::stop_paint(bool discard)
+{
+    if (!painting())
+        return;
+    if (!discard && paint->modified()) {
+        save_painting(3);
+        return;
+    }
+    paint->commit_text();
+    pages->setCurrentWidget(view_page);
+    for (QAction *a : actions())
+        a->setEnabled(true);
+    setFocus();
+    if (current() != shown)   // saved as a new file meanwhile: that one's shown
+        show_current();
+    else
+        update_overlay();
 }
 
 void ImageViewer::straighten()
@@ -2005,6 +2098,7 @@ void ImageViewer::add_shortcuts()
     add({"Shift+C"}, [this]() { start_crop(); });
     add({"Shift+S"}, [this]() { resize_image(); });
     add({"Shift+O"}, [this]() { straighten(); });
+    add({"E"}, [this]() { start_paint(); });
     add({"Alt+Return", "Ctrl+I"}, [this]() {
         if (cb.on_properties)
             cb.on_properties(current());
@@ -2027,6 +2121,8 @@ void ImageViewer::escape()
 
 void ImageViewer::wheelEvent(QWheelEvent *ev)
 {
+    if (painting())
+        return;
     int dy = ev->angleDelta().y();
     if (!dy)
         return;
@@ -2043,6 +2139,8 @@ void ImageViewer::wheelEvent(QWheelEvent *ev)
 
 void ImageViewer::mousePressEvent(QMouseEvent *ev)
 {
+    if (painting())
+        return;
     if (ev->button() == Qt::BackButton)
         navigate(-1);
     else if (ev->button() == Qt::ForwardButton)
@@ -2053,6 +2151,8 @@ void ImageViewer::mousePressEvent(QMouseEvent *ev)
 
 void ImageViewer::contextMenuEvent(QContextMenuEvent *ev)
 {
+    if (painting())
+        return;
     if (QMenu *m = build_menu()) {
         m->exec(ev->globalPos());
         delete m;
@@ -2112,6 +2212,7 @@ QMenu *ImageViewer::build_menu()
     edit->addSeparator();
     add(edit, "crop", tx("Crop…\tShift+C"), [this]() { start_crop(); });
     add(edit, "resize", tx("Resize…\tShift+S"), [this]() { resize_image(); });
+    add(edit, "paint", tx("Paint and Draw…\tE"), [this]() { start_paint(); });
     add(edit, "straighten", tx("Straighten (Apply the Orientation Tag)\tShift+O"), [this]() { straighten(); });
     m->addSeparator();
     add(m, "star", places::is_starred(path) ? tx("Unstar\t*") : tx("Star\t*"), [this]() { toggle_star(); });
@@ -2153,6 +2254,12 @@ QMenu *ImageViewer::build_menu()
 
 void ImageViewer::closeEvent(QCloseEvent *ev)
 {
+    if (!closing && painting() && paint->modified()) {
+        ev->ignore();   // asked first; the answer closes it
+        save_painting(2);
+        return;
+    }
+    stop_paint(true);
     if (!closing && !shown.isEmpty() && !steps.isEmpty()) {
         ev->ignore();   // asked first; the answer closes it
         ask_edit(shown, all_steps(), 2);

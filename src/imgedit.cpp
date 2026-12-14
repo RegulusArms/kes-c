@@ -9,6 +9,8 @@
 #include <QImageReader>
 #include <QImageWriter>
 #include <QMap>
+#include <QPainter>
+#include <QRegularExpression>
 #include <QSet>
 #include <QTransform>
 
@@ -369,9 +371,7 @@ QByteArray with_metadata(const QString &src, const QByteArray &data, const QStri
 
 void save_edit(const QString &src, const QString &dst, const QList<Edit> &steps, int quality, bool keep_meta)
 {
-    bool replace = dst == src;
-    QByteArray fmt = writer_format(dst);
-    if (fmt.isEmpty())
+    if (writer_format(dst).isEmpty())
         throw Error(tx("Kestrel can't write %1 files.").arg(ext_of(dst).mid(1).toUpper()));
     QImageReader reader(src);
     reader.setAutoTransform(true);
@@ -380,21 +380,67 @@ void save_edit(const QString &src, const QString &dst, const QList<Edit> &steps,
         throw Error(tx("Couldn't read %1: %2").arg(basename(src), reader.errorString()));
     for (const Edit &e : steps)
         img = apply(img, e);   // keeps a PNG's text chunks (generation prompts), which the writer writes again
+    save_image(src, dst, img, quality, keep_meta);
+}
+
+void save_image(const QString &src, const QString &dst, const QImage &image, int quality, bool keep_meta)
+{
+    bool replace = dst == src;
+    QByteArray fmt = writer_format(dst);
+    if (fmt.isEmpty())
+        throw Error(tx("Kestrel can't write %1 files.").arg(ext_of(dst).mid(1).toUpper()));
+    QImage img = image;
+    bool jpeg = fmt == "jpg" || fmt == "jpeg";
+    if (jpeg && img.hasAlphaChannel()) {   // JPEG has no transparency: what's see-through becomes white, not black
+        QImage flat(img.size(), QImage::Format_RGB32);
+        flat.fill(Qt::white);
+        flat.setDotsPerMeterX(img.dotsPerMeterX());
+        flat.setDotsPerMeterY(img.dotsPerMeterY());
+        QPainter p(&flat);
+        p.drawImage(0, 0, img);
+        p.end();
+        img = flat;
+    }
     QBuffer buf;
     buf.open(QIODevice::WriteOnly);
     QImageWriter w(&buf, fmt);
     if (quality >= 0)
         w.setQuality(quality);
-    else if (fmt == "jpg" || fmt == "jpeg" || fmt == "webp")
+    else if (jpeg || fmt == "webp")
         w.setQuality(95);
     if (!w.write(img))
         throw Error(tx("Couldn't write %1: %2").arg(basename(dst), w.errorString()));
     QByteArray data = buf.data();
-    if (is_jpeg(src) && (fmt == "jpg" || fmt == "jpeg"))
+    if (is_jpeg(src) && jpeg)
         data = with_app1(data, app1_segments(src));
     else if (keep_meta)
         data = with_metadata(src, data, ext_of(dst));
     write_parts(dst, [&](int fd) { write_all(fd, data.constData(), data.size(), dst); }, !replace, replace);
+}
+
+QSize parse_size(const QString &text, QSize now)
+{
+    QString t = text.trimmed().toLower().remove(' ');
+    bool ok = false;
+    QSize out;
+    if (t.endsWith('%')) {
+        double p = t.chopped(1).toDouble(&ok);
+        if (ok && p > 0)
+            out = QSize(qRound(now.width() * p / 100), qRound(now.height() * p / 100));
+    } else if (t.contains('x') || t.contains(QChar(0xD7))) {
+        QStringList wh = t.split(QRegularExpression("[x×]"));
+        bool ok2 = false;
+        int w = wh.value(0).toInt(&ok), h = wh.value(1).toInt(&ok2);
+        if (ok && ok2 && wh.size() == 2)
+            out = QSize(w, h);
+    } else {
+        int n = t.toInt(&ok);
+        if (ok && n > 0)
+            out = now.scaled(n, n, Qt::KeepAspectRatio);
+    }
+    if (out.width() < 1 || out.height() < 1 || out.width() > 30000 || out.height() > 30000)
+        return QSize();
+    return out;
 }
 
 }  // namespace imgedit
