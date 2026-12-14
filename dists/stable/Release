@@ -1,0 +1,19 @@
+Origin: Kestrel Explorer
+Label: Kestrel Explorer
+Codename: stable
+Date: Wed, 02 Dec 2026 01:03:58 UTC
+Architectures: amd64
+Components: main
+Description: Kestrel Explorer releases (merges to main)
+MD5Sum:
+ 1301849769ad151152ae3537f1472086 1347 main/binary-amd64/Packages
+ 30265b13039d804989fe9532b0fe2692 777 main/binary-amd64/Packages.gz
+ 19af948ee654db0b45eeacc69ca05af0 141 main/binary-amd64/Release
+SHA1:
+ d70d0acc62a1133f58e1b978472e10f62b4f5932 1347 main/binary-amd64/Packages
+ c21bcc08bc5af50f5544137f82893d8641efb366 777 main/binary-amd64/Packages.gz
+ aa0d67414e69c43114bc4fa971786758e3b45eaa 141 main/binary-amd64/Release
+SHA256:
+ 59f902e8ded85d947074ea7fbebbdab32a23eb92a591977d229d5455aa8d3e7a 1347 main/binary-amd64/Packages
+ deb087f3509ab44e4c59cdd0ee9b821295bd4d317028039bd3b9460a0a8a27bc 777 main/binary-amd64/Packages.gz
+ ed9285f876583b07987ba1fdf0efefaca034ba3a1a743138fe970ec37155a5bd 141 main/binary-amd64/Release

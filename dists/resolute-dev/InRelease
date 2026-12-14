@@ -1,0 +1,38 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: Kestrel Explorer
+Label: Kestrel Explorer
+Codename: resolute-dev
+Date: Mon, 14 Dec 2026 03:06:51 UTC
+Architectures: amd64
+Components: main
+Description: Kestrel Explorer development builds for Ubuntu 26.04 (resolute) and systems based on it
+MD5Sum:
+ 92290ae3634fc004a7c2c7651f2b9d20 1386 main/binary-amd64/Packages
+ ceaec9c28e84c66974bd8f7cd5fc66cf 793 main/binary-amd64/Packages.gz
+ dee6fdeb119ed61fd460ac18ca3e7b7c 186 main/binary-amd64/Release
+SHA1:
+ 1b4a273653774791ff6b3e25f5eca755016154c7 1386 main/binary-amd64/Packages
+ 9cf56db647d460208d8ffa178ebd9ae261e5ea71 793 main/binary-amd64/Packages.gz
+ a0b433af5e5db54a8b399d05c0a01d4b52112909 186 main/binary-amd64/Release
+SHA256:
+ 3f093c4e9a2c8dda637251c1a3d13b643ae21b3c0c741c87af66d65723e61a6c 1386 main/binary-amd64/Packages
+ b5a529bede7652ad20cb6d2cfdc5d3ab7d877c0e869f236a36c2d71cd50ffa1d 793 main/binary-amd64/Packages.gz
+ 74ddfacb43c333592305f34de6801f19660e3b25f2ac1b64a1cf3a7be374753e 186 main/binary-amd64/Release
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEQPAla0OYKoWytqRpkl2syCFqQh8FAmsfXUsACgkQkl2syCFq
+Qh8FpBAAmKAFaNm2+TKnDzajETU337HGEkDkB3sGH7sV6hH2Lfq1PrkRADh/jjNP
+DT3zYG/iDzi4CeZ7YAiFtXwIi8QgNYPvH40FOK53DHouvJgsDYdyTohYGA8fcyLL
+cFuOp39qMqtG3AS3/OgcFM7iR4EIMyLeV+4pBu38GqbCAYSxQbRHTgmH08RIqY5G
+sqnVNcWU2TlvR/PJ9JVVOWbTvST0W2pUNNLEuNoaG30PlEZ7OxNz6ePU56tnT8ZS
+sKWIWsOJnodPg4BAyrpQVHRoBJOJSlZFijPKUVhPn/qBBrnMRITuLdWriQtnhLYQ
+ZmYDEsHsCz4eqD+HV7bFXCwJe0bABKRA36chzNvdxTkUZxcxJy1uPan4Rg9z5rMP
+NxmYQNfpGJpSwC4ztB7YsEYFuJ0XldwkLpP26V4R5114pwTpmGn2hiKi5RKOd2l+
+Ks3gQ0ZVSow5+5mFhBcsS9EgiRtj3QRiJDjEtup2QOo2RuIjjBOPEme99OtL1TdU
+qZQBxHJ6FbH3w1xA1PHxmpMGMoBz+upw8vlltZKKbOr2SHSq6/SbqPtoMN04FuQs
+HLOAVbwjrvJzST9DkmOFZH+/fC+MG9RQiGHXwR2ldbG23cXjIPeqZ37zahFtB/Ig
+Wto89yDkaIssC3IwtNRSq2ZpcsffxoE4R4dspOLcVoBDfz5XA8U=
+=PESb
+-----END PGP SIGNATURE-----

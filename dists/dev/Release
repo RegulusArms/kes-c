@@ -1,0 +1,19 @@
+Origin: Kestrel Explorer
+Label: Kestrel Explorer
+Codename: dev
+Date: Mon, 14 Dec 2026 03:06:51 UTC
+Architectures: amd64
+Components: main
+Description: Kestrel Explorer development builds (the DEV branch)
+MD5Sum:
+ 977f57f97cfccd2778165dc6c337d765 1379 main/binary-amd64/Packages
+ 0b6cb76b71fa833a33a40476546e20e1 794 main/binary-amd64/Packages.gz
+ da476341b9ecabc545244ab00b966731 151 main/binary-amd64/Release
+SHA1:
+ a6e6bd9e228dd0a4d09f18e23636132600a048c0 1379 main/binary-amd64/Packages
+ 20bfe0c17aedcbcc5ff5a8b1e30e46aa0c2f5be2 794 main/binary-amd64/Packages.gz
+ 7b46a07416eb821f79a003d15fa665c53ed261dd 151 main/binary-amd64/Release
+SHA256:
+ defc7a5dba952dfd0132a55808b41037e81e6058d3657740d25e6cbc36a3aa52 1379 main/binary-amd64/Packages
+ 9243ae0e2aefb287b7fe51ac2835ef9707042cede9a947e7d22a2174eb53313c 794 main/binary-amd64/Packages.gz
+ 5bf834a9daa365366c7b52dc9fb3f9f38e1e6d71437a40a91a192829a80f23ef 151 main/binary-amd64/Release
