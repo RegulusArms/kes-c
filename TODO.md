@@ -91,6 +91,15 @@ into.
     many files and how big; whether anything else was cut or open at the time (another tab or window on `1`); the
     dataset's properties. Next time: turn on saving job logs, and check the folder with `ls` before anything else.
 
+- [ ] **Cut after Ctrl+A and Ctrl+click deselecting sometimes takes the deselected items too.** Select everything
+  with Ctrl+A, Ctrl+click some items to deselect them, then Cut and Paste: sometimes everything is moved, including
+  the items that were deselected. Not every time.
+  - Still to find out: which view (icons, list, details, grouped by date); whether the deselected items still looked
+    deselected when Cut was used; Ctrl+X or the right-click menu; whether Copy does the same; whether the folder
+    changed in between (a file added or renamed, which re-lists the model).
+  - Places to look: how Cut reads the selection (selected rows vs. a remembered "select all" state), and whether a
+    Ctrl+A selection held as one range is split properly by Ctrl+click in the pane (src/pane.cpp).
+
 ## New features
 
 ### Jobs
