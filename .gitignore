@@ -22,6 +22,9 @@ compile_commands.json
 CLAUDE.md
 ROADMAP.md
 
+# Claude Code's Console workspace switch and its stored API key (local only)
+cvp/
+
 # Private to-do list (local only)
 PERSONAL-TODO.md
 
