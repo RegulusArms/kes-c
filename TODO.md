@@ -1,6 +1,6 @@
 # To do
 
-← Back to [the README](README.md) · [Changelog](CHANGELOG.md) · [Bugs found elsewhere](docs/bugs-elsewhere.md)
+← Back to [the README](README.md) · [Changelog](CHANGELOG.md) · [Bugs found elsewhere](docs/bugs-elsewhere.md) · [Possible improvements to the code](docs/improvements.md)
 
 Things to add, fix or change. Newest at the bottom; tick an item off (`[x]`) when it's done, with the version it went
 into.
@@ -38,6 +38,7 @@ into.
   - A few short dips (about 5 seconds) with no such question from any program; cause unknown.
   - Kestrel could interrupt the drive less still: before every file on a tape, `copy_file_at` (src/fileops.cpp) checks
     the free space (fstatvfs: on LTFS probably a command to the drive); once per job and counting down would do.
+    Still so on 2026-12-21: the check runs once for every file.
   - While LTFS holds the drive's SCSI generic node, its logs can be read through the drive's /dev/bsg node instead
     (sg_logs gets EBUSY on the sg one).
 
@@ -58,6 +59,20 @@ into.
   - Next: time Kestrel's own steps from main() to the first window shown under the benchmark's conditions (the private
     bus with only dconf and gvfs, gvfs already running, `GTK_A11Y=none`/`NO_AT_BRIDGE=1`), to find the rest of the
     gap. Also check whether anything the GTK integration loads can wait until after the window is shown.
+  - A first timing of those steps (2026-12-21), in a bare Ubuntu 26.04 container (offscreen, a private bus, no
+    desktop services or icon theme installed; 12 launches, medians), so not yet the benchmark's conditions:
+    everything before the first window takes about 35 ms together, of which 20 ms is the first icon looked up (the
+    app's own: it loads the icon theme, which the first window would otherwise pay for) and 7 ms is asking
+    `gsettings` for the icon theme's name by starting it as a program (only when Qt hasn't been told the theme: not
+    on a GNOME desktop with Qt's GTK integration). Migrating old settings, the desktop entry, the RAM disk and
+    archive cache clean-ups, the thumbnail manager, the tower's radio and FileManager1 are each under half a
+    millisecond, except the thumbnail manager (3 ms). So the gap isn't in the steps before the window.
+  - The rest is building and showing the first window, and there the time went into icons: in that container (no
+    theme, so every icon is missing) the main thread made 330,000 file-exists checks looking for them, close to a
+    second. With a theme and its cache installed that's far less, but it points at where to look: how many icons the
+    first window asks for, how many of those the theme doesn't have (each miss is searched for in every folder of the
+    theme and its parents), and whether some are for things not shown yet (menus, the sidebar's hidden sections).
+    Next: the same timing in the benchmark's image, with the icon lookups counted.
 
 - [ ] **A drag into a Brave page's "drop files here" box sometimes fails on the first try.** Dragging a file from
   Kestrel onto a page's upload box often didn't work the first time; the second or third try did. Dropping onto an
@@ -90,15 +105,37 @@ into.
   - Still to find out: whether the file was really gone or the folder view just didn't show it (`ls`, or F5); how
     many files and how big; whether anything else was cut or open at the time (another tab or window on `1`); the
     dataset's properties. Next time: turn on saving job logs, and check the folder with `ls` before anything else.
+  - Read again (2026-12-21), the whole path this time, including what the dialog's boxes change (replace files with
+    the same names, compare by contents): still no way found for a file to be dropped. The move is a copy of each
+    file into `1` under a part name, claimed without replacing anything, and only then the removal of `1/1`. A paste
+    into the selected folder (Paste Into Folder on `1`, which going up leaves selected) is a move to where the item
+    already is, and does nothing. Two pastes answered one after the other give an error or a second copy, not a loss.
+  - Possibly related: the Cut bug below. In the grid view, what Cut takes can be more than what looks selected, so
+    "cut `1/1`" may have taken other items of that folder with it. That wouldn't lose a file either, but it's worth
+    knowing which view it was in.
+  - Noticed on the way, not a loss: a merge gives the existing folder the incoming folder's permissions, times and
+    extended attributes (`copy_into` in `copy_at`, src/fileops.cpp, does it for a merge as for a new folder). Merging
+    a private folder (0700) into a shared one makes the shared one private. To decide: should a folder that was
+    already there keep its own?
 
 - [ ] **Cut after Ctrl+A and Ctrl+click deselecting sometimes takes the deselected items too.** Select everything
   with Ctrl+A, Ctrl+click some items to deselect them, then Cut and Paste: sometimes everything is moved, including
   the items that were deselected. Not every time.
-  - Still to find out: which view (icons, list, details, grouped by date); whether the deselected items still looked
-    deselected when Cut was used; Ctrl+X or the right-click menu; whether Copy does the same; whether the folder
-    changed in between (a file added or renamed, which re-lists the model).
-  - Places to look: how Cut reads the selection (selected rows vs. a remembered "select all" state), and whether a
-    Ctrl+A selection held as one range is split properly by Ctrl+click in the pane (src/pane.cpp).
+  - Cause found (2026-12-21), and reproduced in a container with real Ctrl+click events on a pane: it happens in the
+    grid view every time, and never in the list view. That's the "sometimes".
+  - The folder's model has four columns. Select All in the grid selects all four of every
+    row. A Ctrl+click in the grid then deselects only the item's name (the grid selects single cells, the list whole
+    rows), so the item is drawn deselected while its other three columns stay selected. `Pane::selected_paths`
+    (src/pane.cpp) counts a row as selected when any of its columns is, so the item is still in the list.
+  - So it isn't only Cut: everything that asks for the selection gets the deselected items too (Copy, Move to Trash,
+    Delete Permanently, Rename, the right-click menu), and the status bar keeps counting them ("4 selected of
+    4"). It also happens without Ctrl+A when the selection was made in the list view (whole rows) and the view is then
+    switched to the grid before Ctrl+clicking.
+  - Fix, when it's done: the grid selects whole rows as the list does (`setSelectionBehavior(SelectRows)` on it in
+    `Pane`, so every toggle carries all the columns), and `selected_paths` / `selected_known` go by the name column
+    alone, so the two can't disagree again. With a check in the tests that Ctrl+clicks an item after Select All in
+    both views and reads the selection back. The archive browser shares one selection between a grid and a list the
+    same way (src/archivebrowser.cpp): check it for the same thing.
 
 ## New features
 
