@@ -525,6 +525,7 @@ int main(int argc, char **argv)
             previewed = synced = false;
             sw->deletes->setChecked(true);
             wait_for([&]() { return previewed; }, 10000);
+            previewed = false;   // (the preview the sync runs when it's done: waited for below)
             sw->sync_now();
             bool question = wait_for([]() { return shown_window<QMessageBox>() != nullptr; }, 5000);
             spin(300);
@@ -536,7 +537,9 @@ int main(int argc, char **argv)
             check(question && still && synced && !exists(join(D, "extra.txt")) && all_same,
                   "...deleting on the destination asks again, deletes nothing before the answer, and then the folders match");
 
-            // saved pairs: kept in sync-pairs.json, and run again in one click
+            // saved pairs: kept in sync-pairs.json, and run again in one click. A sync ends by previewing what's left,
+            // and a saved pair clicked while that preview runs is ignored (SyncWindow::preview): wait for it first
+            wait_for([&]() { return previewed; }, 15000);
             sw->save_pair("Test pair");
             QList<compare::Pair> saved = compare::pairs();
             write_text(join(S, "later.txt"), "later");

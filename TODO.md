@@ -7,6 +7,12 @@ into.
 
 ## Bugs
 
+- [ ] **Sync To…: a saved pair clicked right after a sync does nothing.** When a sync finishes, the window previews
+  what's left (`SyncWindow::start`'s `after`), and `preview()` returns at once while a task runs, so a saved pair
+  clicked (or Preview / Sync Now pressed) during that preview is ignored without a word. Seen as a flaky `tools`
+  check under load (2026-12-22; the check now waits for the preview). Fix: remember the request and run it when the
+  running preview ends, or disable the saved pairs' buttons while a task runs, as Preview and Sync Now are.
+
 - [ ] **A merge gives the existing folder the incoming folder's permissions, times and extended attributes.**
   Noticed while investigating the lost-file merge: `copy_into` in `copy_at` (src/fileops.cpp) does it for a merge as
   for a new folder, and the admin helper's `copy()` likewise. Merging a private folder (0700) into a shared one makes

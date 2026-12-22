@@ -27,6 +27,12 @@ under the version whose change it covers. What each test checks today is in [REA
 - `admin_helper`: a merge (move and copy) of `anc/1/1` into `anc/1`, a folder that contains it, is refused and
   nothing is copied or moved. Covers the helper's side of the same fix.
 
+### Changed
+
+- `tools`: the saved-sync-pair check waits for the preview a finished sync starts before clicking the saved pair.
+  The Sync window ignores a click on a saved pair while a preview runs, so on a loaded runner (four jobs building at
+  once) the click was dropped and the check failed; it tests the saved pair, not the runner's speed.
+
 ## 0.3.5-beta.2
 
 ### Added
