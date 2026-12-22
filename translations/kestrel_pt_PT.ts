@@ -13,7 +13,7 @@
     </message>
     <message numerus="yes">
         <location line="+0"/>
-        <location filename="../src/archivebrowser.cpp" line="+1268"/>
+        <location filename="../src/archivebrowser.cpp" line="+1269"/>
         <source>%Ln item(s) copied</source>
         <translation>
             <numerusform>%Ln item copiado</numerusform>
@@ -734,8 +734,8 @@ sudo apt install pkexec</translation>
     </message>
     <message>
         <location filename="../src/app.cpp" line="-1264"/>
-        <location filename="../src/archivebrowser.cpp" line="-1069"/>
-        <location line="+422"/>
+        <location filename="../src/archivebrowser.cpp" line="-1070"/>
+        <location line="+423"/>
         <location filename="../src/archivewin.cpp" line="+337"/>
         <location filename="../src/diskusage.cpp" line="-260"/>
         <location filename="../src/dupes.cpp" line="+370"/>
@@ -749,15 +749,15 @@ sudo apt install pkexec</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/archivebrowser.cpp" line="-422"/>
-        <location line="+422"/>
+        <location filename="../src/archivebrowser.cpp" line="-423"/>
+        <location line="+423"/>
         <location filename="../src/archivewin.cpp" line="+0"/>
         <location filename="../src/compare.cpp" line="+887"/>
         <location filename="../src/diskusage.cpp" line="+0"/>
         <location filename="../src/dupes.cpp" line="+0"/>
         <location filename="../src/fsmodel.cpp" line="+2"/>
         <location filename="../src/paint.cpp" line="+407"/>
-        <location filename="../src/pane.cpp" line="+870"/>
+        <location filename="../src/pane.cpp" line="+880"/>
         <location filename="../src/prefs.cpp" line="+0"/>
         <location filename="../src/ramdiskwin.cpp" line="+50"/>
         <location filename="../src/viewer.cpp" line="+645"/>
@@ -768,8 +768,8 @@ sudo apt install pkexec</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/archivebrowser.cpp" line="-422"/>
-        <location line="+422"/>
+        <location filename="../src/archivebrowser.cpp" line="-423"/>
+        <location line="+423"/>
         <location filename="../src/fsmodel.cpp" line="+2"/>
         <location filename="../src/pane.cpp" line="-3"/>
         <location filename="../src/prefs.cpp" line="+0"/>
@@ -780,8 +780,8 @@ sudo apt install pkexec</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/archivebrowser.cpp" line="-422"/>
-        <location line="+422"/>
+        <location filename="../src/archivebrowser.cpp" line="-423"/>
+        <location line="+423"/>
         <location filename="../src/archivewin.cpp" line="+0"/>
         <location filename="../src/dupes.cpp" line="+0"/>
         <location filename="../src/prefs.cpp" line="+0"/>
@@ -884,7 +884,7 @@ Desative em pastas grandes ou lentas para acelerar.</translation>
     <message>
         <location line="+9"/>
         <location line="+1"/>
-        <location filename="../src/archivebrowser.cpp" line="-74"/>
+        <location filename="../src/archivebrowser.cpp" line="-75"/>
         <source>Sort</source>
         <translation>Ordenar</translation>
     </message>
@@ -896,7 +896,7 @@ Desative em pastas grandes ou lentas para acelerar.</translation>
     </message>
     <message>
         <location line="+21"/>
-        <location filename="../src/archivebrowser.cpp" line="+78"/>
+        <location filename="../src/archivebrowser.cpp" line="+79"/>
         <location filename="../src/prefs.cpp" line="-19"/>
         <source>Ascending</source>
         <translation>Ascendente</translation>
@@ -1263,7 +1263,7 @@ Desative em pastas grandes ou lentas para acelerar.</translation>
     <message>
         <location line="+1"/>
         <location filename="../src/dupes.cpp" line="-27"/>
-        <location filename="../src/pane.cpp" line="-482"/>
+        <location filename="../src/pane.cpp" line="-491"/>
         <location filename="../src/prefs.cpp" line="+49"/>
         <location line="+1"/>
         <source>Search</source>
@@ -1914,8 +1914,8 @@ Desative em pastas grandes ou lentas para acelerar.</translation>
     </message>
     <message>
         <location line="+4"/>
-        <location filename="../src/archivebrowser.cpp" line="-653"/>
-        <location line="+424"/>
+        <location filename="../src/archivebrowser.cpp" line="-654"/>
+        <location line="+425"/>
         <location filename="../src/archivewin.cpp" line="-318"/>
         <location line="+195"/>
         <location filename="../src/menus.cpp" line="+4"/>
@@ -1924,8 +1924,8 @@ Desative em pastas grandes ou lentas para acelerar.</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location filename="../src/archivebrowser.cpp" line="-422"/>
-        <location line="+423"/>
+        <location filename="../src/archivebrowser.cpp" line="-423"/>
+        <location line="+424"/>
         <location filename="../src/archivewin.cpp" line="-193"/>
         <location line="+194"/>
         <location filename="../src/menus.cpp" line="+0"/>
@@ -2608,7 +2608,7 @@ Serão geradas de novo à medida que navega.</translation>
     </message>
     <message numerus="yes">
         <location line="+27"/>
-        <location filename="../src/fileops.cpp" line="+1111"/>
+        <location filename="../src/fileops.cpp" line="+1125"/>
         <location filename="../src/hashcheck.cpp" line="+487"/>
         <source>…and %Ln more</source>
         <translation>
@@ -3111,7 +3111,7 @@ Podem continuar sem nenhuma janela do Kestrel: a janela Tarefas mostra-as, e o K
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/pane.cpp" line="+494"/>
+        <location filename="../src/pane.cpp" line="+503"/>
         <source>KB</source>
         <translation>KB</translation>
     </message>
@@ -3334,7 +3334,7 @@ Podem continuar sem nenhuma janela do Kestrel: a janela Tarefas mostra-as, e o K
         <location line="+1"/>
         <location filename="../src/chooser.cpp" line="+259"/>
         <location filename="../src/compare.cpp" line="+1"/>
-        <location filename="../src/fileops.cpp" line="+944"/>
+        <location filename="../src/fileops.cpp" line="+952"/>
         <location filename="../src/prefs.cpp" line="+0"/>
         <source>Replace</source>
         <translation>Substituir</translation>
@@ -3684,7 +3684,7 @@ Instale-o com:  sudo apt install %2</translation>
         <translation>Comprimir para “%1”</translation>
     </message>
     <message>
-        <location filename="../src/archivebrowser.cpp" line="-865"/>
+        <location filename="../src/archivebrowser.cpp" line="-866"/>
         <location filename="../src/archivewin.cpp" line="-373"/>
         <source>Encrypted: extracting it needs the archive&apos;s password</source>
         <translation>Cifrado: para o extrair é preciso a palavra-passe do arquivo</translation>
@@ -3695,13 +3695,13 @@ Instale-o com:  sudo apt install %2</translation>
         <translation>Não foi possível criar uma pasta temporária em %1</translation>
     </message>
     <message>
-        <location filename="../src/archivebrowser.cpp" line="+921"/>
+        <location filename="../src/archivebrowser.cpp" line="+922"/>
         <location filename="../src/archivewin.cpp" line="+54"/>
         <source>Extracting for a drop</source>
         <translation>A extrair para largar</translation>
     </message>
     <message>
-        <location line="-644"/>
+        <location line="-645"/>
         <location filename="../src/archivewin.cpp" line="+65"/>
         <source>%1 — Archive</source>
         <translation>%1 — Arquivo</translation>
@@ -3762,7 +3762,7 @@ Instale-o com:  sudo apt install %2</translation>
         <translation>Verificar cada ficheiro do arquivo com a sua soma de verificação, sem extrair</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+58"/>
         <source>Zoom (Ctrl+wheel, Ctrl++ / Ctrl+−)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3814,19 +3814,19 @@ Instale-o com:  sudo apt install %2</translation>
         <translation>Filtrar por nome</translation>
     </message>
     <message>
-        <location filename="../src/archivebrowser.cpp" line="-998"/>
-        <location line="+422"/>
+        <location filename="../src/archivebrowser.cpp" line="-999"/>
+        <location line="+423"/>
         <location filename="../src/archivewin.cpp" line="+11"/>
         <source>Packed</source>
         <translation>Comprimido</translation>
     </message>
     <message>
-        <location line="-61"/>
+        <location line="-62"/>
         <source>Filter this folder by name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+51"/>
         <location filename="../src/archivewin.cpp" line="+13"/>
         <source>Reading the archive…</source>
         <translation>A ler o arquivo…</translation>
@@ -6260,7 +6260,7 @@ Real: %2</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/pane.cpp" line="-473"/>
+        <location filename="../src/pane.cpp" line="-482"/>
         <source>Regular expression</source>
         <translation>Expressão regular</translation>
     </message>
@@ -6904,7 +6904,7 @@ Isto não pode ser anulado.</numerusform>
 %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/fileops.cpp" line="-3022"/>
+        <location filename="../src/fileops.cpp" line="-3044"/>
         <source>… %Ln line(s) not kept …</source>
         <translation>
             <numerusform>… %Ln linha não mantida …</numerusform>
@@ -7125,7 +7125,7 @@ Isto não pode ser anulado.</numerusform>
     </message>
     <message numerus="yes">
         <location line="+6"/>
-        <location line="+1229"/>
+        <location line="+1243"/>
         <source>Extended attributes left out on %Ln item(s), as the destination can&apos;t hold them: %1</source>
         <translation>
             <numerusform>Atributos expandidos deixados de fora em %Ln item, porque o destino não os consegue guardar: %1</numerusform>
@@ -7133,7 +7133,7 @@ Isto não pode ser anulado.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location line="-1220"/>
+        <location line="-1234"/>
         <source>%Ln file(s) cloned (the copy shares the original&apos;s space until one of them changes)</source>
         <translation>
             <numerusform>%Ln ficheiro clonado (a cópia partilha o espaço do original até um deles mudar)</numerusform>
@@ -7198,12 +7198,12 @@ Isto não pode ser anulado.</numerusform>
     </message>
     <message>
         <location line="+51"/>
-        <location line="+128"/>
+        <location line="+136"/>
         <source>%1 is a folder</source>
         <translation>%1 é uma pasta</translation>
     </message>
     <message numerus="yes">
-        <location line="-110"/>
+        <location line="-118"/>
         <source>%Ln copied file(s) don&apos;t match their originals (read back after copying), so nothing was deleted from where it came from: %1</source>
         <translation>
             <numerusform>%Ln ficheiro copiado não corresponde ao original (relido após a cópia), por isso nada foi eliminado de onde veio: %1</numerusform>
@@ -7217,19 +7217,24 @@ Isto não pode ser anulado.</numerusform>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+912"/>
+        <location line="+926"/>
         <source>  “%1” was already there with the same contents: put in the trash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-872"/>
+        <location line="-886"/>
         <source>%1 is on another drive (a mount point); not deleting it</source>
         <translation>%1 está noutra unidade (um ponto de montagem); não será eliminado</translation>
     </message>
     <message>
-        <location line="+107"/>
+        <location line="+115"/>
         <source>%1 exists and isn&apos;t a folder</source>
         <translation>%1 existe e não é uma pasta</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Cannot merge “%1” into “%2”: that is the folder being copied or moved itself.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+53"/>
@@ -7510,7 +7515,12 @@ Isto não pode ser anulado.</numerusform>
         <translation>Juntar não pode ser anulado: o que foi substituído perde-se.</translation>
     </message>
     <message>
-        <location line="+770"/>
+        <location line="+152"/>
+        <source>Cannot merge “%1” into “%2”, which contains it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+626"/>
         <source>Merge puts the contents into the existing folder. Nothing there is replaced: a file
 with the same name as one there is put beside it as “name-(1).ext”. A merge can&apos;t be undone.</source>
         <translation>Combinar coloca o conteúdo na pasta existente. Nada lá é substituído: um ficheiro
@@ -7549,7 +7559,7 @@ com o mesmo nome de um que lá está é colocado ao lado como “nome-(1).ext”
         <translation>Manter ambos</translation>
     </message>
     <message>
-        <location line="-799"/>
+        <location line="-807"/>
         <source>Replace can&apos;t be undone: what was replaced is gone.</source>
         <translation>Substituir não pode ser anulado: o que foi substituído perde-se.</translation>
     </message>
@@ -7597,11 +7607,12 @@ com o mesmo nome de um que lá está é colocado ao lado como “nome-(1).ext”
     </message>
     <message>
         <location line="+70"/>
+        <location line="+19"/>
         <source>Cannot transfer</source>
         <translation>Não é possível transferir</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-19"/>
         <source>Cannot move “%1” into itself.</source>
         <translation>Não é possível mover “%1” para dentro de si próprio.</translation>
     </message>
@@ -7611,7 +7622,7 @@ com o mesmo nome de um que lá está é colocado ao lado como “nome-(1).ext”
         <translation>Não é possível copiar “%1” para dentro de si próprio.</translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="+66"/>
         <source>Counting files</source>
         <translation>A contar ficheiros</translation>
     </message>
@@ -7800,7 +7811,7 @@ Copiá-los mesmo assim?</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/pane.cpp" line="+467"/>
+        <location filename="../src/pane.cpp" line="+476"/>
         <source>Today</source>
         <translation>Hoje</translation>
     </message>
@@ -9022,7 +9033,7 @@ sudo apt install udisks2</translation>
         <translation>À espera da sua vez (a unidade está em uso)…</translation>
     </message>
     <message>
-        <location filename="../src/fileops.cpp" line="-868"/>
+        <location filename="../src/fileops.cpp" line="-876"/>
         <source>Waiting</source>
         <translation>À espera</translation>
     </message>
@@ -10899,7 +10910,7 @@ Para todas as janelas do Kestrel (também em Preferências → Imagens e vídeos
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/pane.cpp" line="-277"/>
+        <location filename="../src/pane.cpp" line="-282"/>
         <location filename="../src/prefs.cpp" line="+44"/>
         <location line="+2"/>
         <location line="+3"/>
@@ -11178,7 +11189,7 @@ Para todas as janelas do Kestrel (também em Preferências → Imagens e vídeos
         <translation>Remover dos locais para guardar</translation>
     </message>
     <message>
-        <location filename="../src/pane.cpp" line="-222"/>
+        <location filename="../src/pane.cpp" line="-226"/>
         <source>Search… (supports * and ? wildcards)</source>
         <translation>Procurar… (aceita os carateres universais * e ?)</translation>
     </message>
@@ -11240,12 +11251,12 @@ Para todas as janelas do Kestrel (também em Preferências → Imagens e vídeos
     <message>
         <location line="+8"/>
         <location line="+4"/>
-        <location line="+558"/>
+        <location line="+567"/>
         <source>Filters</source>
         <translation>Filtros</translation>
     </message>
     <message>
-        <location line="-559"/>
+        <location line="-568"/>
         <source>Find by type, size and date too (also with an empty name)</source>
         <translation>Encontrar também por tipo, tamanho e data (também com o nome vazio)</translation>
     </message>
@@ -11256,7 +11267,7 @@ Para todas as janelas do Kestrel (também em Preferências → Imagens e vídeos
     </message>
     <message>
         <location line="+40"/>
-        <location line="+1067"/>
+        <location line="+1103"/>
         <source>Folder is empty</source>
         <translation>A pasta está vazia</translation>
     </message>
@@ -11266,7 +11277,7 @@ Para todas as janelas do Kestrel (também em Preferências → Imagens e vídeos
         <translation>Colunas</translation>
     </message>
     <message>
-        <location filename="../src/pane.cpp" line="-680"/>
+        <location filename="../src/pane.cpp" line="-707"/>
         <source>Any type</source>
         <translation>Qualquer tipo</translation>
     </message>
@@ -11406,7 +11417,7 @@ Para todas as janelas do Kestrel (também em Preferências → Imagens e vídeos
         <translation>Filtros •</translation>
     </message>
     <message>
-        <location line="-418"/>
+        <location line="-423"/>
         <source>Not found</source>
         <translation>Não encontrado</translation>
     </message>
@@ -11426,12 +11437,12 @@ Para todas as janelas do Kestrel (também em Preferências → Imagens e vídeos
         <translation>Não tem permissão para abrir “%1”.</translation>
     </message>
     <message>
-        <location line="+604"/>
+        <location line="+612"/>
         <source>(unknown)</source>
         <translation>(desconhecido)</translation>
     </message>
     <message>
-        <location line="+358"/>
+        <location line="+382"/>
         <source>Trash is empty</source>
         <translation>O lixo está vazio</translation>
     </message>
@@ -11457,7 +11468,7 @@ Para todas as janelas do Kestrel (também em Preferências → Imagens e vídeos
         <translation>O conteúdo dos ficheiros não é procurado numa fita ou disquete: teria de ler cada ficheiro</translation>
     </message>
     <message>
-        <location line="+365"/>
+        <location line="+355"/>
         <location filename="../src/widgets.cpp" line="-179"/>
         <location line="+190"/>
         <source>Trash</source>
@@ -11491,7 +11502,7 @@ Para todas as janelas do Kestrel (também em Preferências → Imagens e vídeos
         <translation>Grelha</translation>
     </message>
     <message>
-        <location filename="../src/archivebrowser.cpp" line="-920"/>
+        <location filename="../src/archivebrowser.cpp" line="-921"/>
         <location filename="../src/prefs.cpp" line="+0"/>
         <source>List</source>
         <translation>Lista</translation>

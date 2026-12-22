@@ -7,6 +7,11 @@ into.
 
 ## Bugs
 
+- [ ] **A merge gives the existing folder the incoming folder's permissions, times and extended attributes.**
+  Noticed while investigating the lost-file merge: `copy_into` in `copy_at` (src/fileops.cpp) does it for a merge as
+  for a new folder, and the admin helper's `copy()` likewise. Merging a private folder (0700) into a shared one makes
+  the shared one private. To decide: should a folder that was already there keep its own? Not a loss of data.
+
 - [ ] **Resizing a window by its edge can send it flying off the screen.** In one long-running Kestrel window,
   pressing and dragging any edge (the resize cursor showing) sent the window off into empty space instead of resizing
   it; Alt+F7 brought it back. Reopening Kestrel fixed it, and it hasn't been reproduced since.
@@ -91,51 +96,6 @@ into.
     and drag from that window until one fails. The log shows whether Brave refused the drop (it never accepted, or
     its last action was none) or Kestrel did something wrong. If Brave refused it, compare with a drag from GNOME
     Files into the same page.
-
-- [ ] **A merge into the parent folder lost a file (seen once, not reproduced yet).** On ZFS (2026-11-12): a folder
-  `1` held a folder `1` with pictures in it (`1/1/img.jpg`). Cut `1/1` with the mouse, went up to the folder above,
-  pasted; the conflict question came up for `1`, answered Merge with "Apply this action to all conflicts". The job
-  finished and the status bar said the merge can't be undone, but img.jpg wasn't in `1` afterwards.
-  - Not reproduced: the same steps through the real paste path (cut, paste, the conflict dialog's Merge with "all"),
-    on ext4 and on ZFS 2.4.1 with block cloning (plain and aes-256-gcm encrypted datasets), with a few files, 3 MB
-    files, and 500 files of mixed sizes, with and without files of the same names already in `1`: every file arrived
-    whole and `1/1` was deleted. Reading the code (plan_transfer → merge_move → copy_at into the existing folder,
-    then remove(src)) finds no path that drops a file.
-  - Job logs weren't being saved (Preferences → Jobs), so there's no record of that run.
-  - Still to find out: whether the file was really gone or the folder view just didn't show it (`ls`, or F5); how
-    many files and how big; whether anything else was cut or open at the time (another tab or window on `1`); the
-    dataset's properties. Next time: turn on saving job logs, and check the folder with `ls` before anything else.
-  - Read again (2026-12-21), the whole path this time, including what the dialog's boxes change (replace files with
-    the same names, compare by contents): still no way found for a file to be dropped. The move is a copy of each
-    file into `1` under a part name, claimed without replacing anything, and only then the removal of `1/1`. A paste
-    into the selected folder (Paste Into Folder on `1`, which going up leaves selected) is a move to where the item
-    already is, and does nothing. Two pastes answered one after the other give an error or a second copy, not a loss.
-  - Possibly related: the Cut bug below. In the grid view, what Cut takes can be more than what looks selected, so
-    "cut `1/1`" may have taken other items of that folder with it. That wouldn't lose a file either, but it's worth
-    knowing which view it was in.
-  - Noticed on the way, not a loss: a merge gives the existing folder the incoming folder's permissions, times and
-    extended attributes (`copy_into` in `copy_at`, src/fileops.cpp, does it for a merge as for a new folder). Merging
-    a private folder (0700) into a shared one makes the shared one private. To decide: should a folder that was
-    already there keep its own?
-
-- [ ] **Cut after Ctrl+A and Ctrl+click deselecting sometimes takes the deselected items too.** Select everything
-  with Ctrl+A, Ctrl+click some items to deselect them, then Cut and Paste: sometimes everything is moved, including
-  the items that were deselected. Not every time.
-  - Cause found (2026-12-21), and reproduced in a container with real Ctrl+click events on a pane: it happens in the
-    grid view every time, and never in the list view. That's the "sometimes".
-  - The folder's model has four columns. Select All in the grid selects all four of every
-    row. A Ctrl+click in the grid then deselects only the item's name (the grid selects single cells, the list whole
-    rows), so the item is drawn deselected while its other three columns stay selected. `Pane::selected_paths`
-    (src/pane.cpp) counts a row as selected when any of its columns is, so the item is still in the list.
-  - So it isn't only Cut: everything that asks for the selection gets the deselected items too (Copy, Move to Trash,
-    Delete Permanently, Rename, the right-click menu), and the status bar keeps counting them ("4 selected of
-    4"). It also happens without Ctrl+A when the selection was made in the list view (whole rows) and the view is then
-    switched to the grid before Ctrl+clicking.
-  - Fix, when it's done: the grid selects whole rows as the list does (`setSelectionBehavior(SelectRows)` on it in
-    `Pane`, so every toggle carries all the columns), and `selected_paths` / `selected_known` go by the name column
-    alone, so the two can't disagree again. With a check in the tests that Ctrl+clicks an item after Select All in
-    both views and reads the selection back. The archive browser shares one selection between a grid and a list the
-    same way (src/archivebrowser.cpp): check it for the same thing.
 
 ## New features
 
@@ -418,6 +378,23 @@ into.
   - Note the findings, fix them, and add the checks to tests/CHANGELOG.md.
 
 ## Done
+
+- [x] **A merge into the parent folder lost a file** (0.3.5-beta.3). Seen once on ZFS (2026-11-12), reproduced
+  2026-12-22 in a container (`fileops`): a folder `x/1/1` holding `img.jpg` and a folder `1` with `pic.jpg`, cut and
+  pasted into `x` with Merge, was merged into its own parent `x/1`; the inner `1` met "a folder of that name" there,
+  `x/1/1`, the source itself, so pic.jpg was copied into the source and deleted with it, the job reporting success.
+  Fixed both ways: `plan_transfer` refuses a merge into a folder that contains the source with a message (before the
+  conflict question), and `Ops::copy_at` and the admin helper (`handle()` and `copy()`) refuse a merge that reaches
+  the folder being copied or moved, by dev/ino, with every file still in place. Checks in `fileops` and
+  `admin_helper`. The side note from its investigation (a merge gives the existing folder the incoming folder's
+  permissions, times and xattrs) is its own entry under Bugs.
+
+- [x] **Cut after Ctrl+A and Ctrl+click deselecting sometimes took the deselected items too** (0.3.5-beta.3). The
+  grid selected single cells over a four-column model while Select All (or a selection made in the list) took whole
+  rows, so a Ctrl+click deselected only the name: drawn deselected, still in `selected_paths` (and so in Cut, Copy,
+  Trash, Delete, Rename, the menu and the status line's count). The grid (and the archive browser's) now selects
+  whole rows, `selected_paths` / `selected_known` go by the name column alone, and `ui` Ctrl+clicks items after
+  Select All in both views, through file changes and re-sorts, and reads the selection and Cut back.
 
 - [x] **Kestrel as the file chooser for native GTK apps too (opt-in), and where it can't be** (0.3.4-alpha.1).
   `kes-setup --native-gtk` / `install.sh --native-gtk`: GTK_USE_PORTAL=1 and GDK_DEBUG=portals in

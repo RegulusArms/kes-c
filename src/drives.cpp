@@ -591,12 +591,19 @@ MountWatch::MountWatch()
     moveToThread(QCoreApplication::instance() ? QCoreApplication::instance()->thread() : thread());
     g_main_context_push_thread_default(g_main_context_default());
     GUnixMountMonitor *m = g_unix_mount_monitor_get();
+    GVolumeMonitor *v = g_volume_monitor_get();   // (GVFS's shares and phones: no kernel mount of their own)
     g_main_context_pop_thread_default(g_main_context_default());
     g_signal_connect(m, "mounts-changed", G_CALLBACK(+[](GUnixMountMonitor *, gpointer self) {
                          static_cast<MountWatch *>(self)->mounts_changed();
                      }),
                      this);
+    g_signal_connect(v, "mount-removed", G_CALLBACK(+[](GVolumeMonitor *, GMount *, gpointer self) {
+                         static_cast<MountWatch *>(self)->gio_removed();
+                     }),
+                     this);
 }
+
+void MountWatch::gio_removed() { Q_EMIT gio_mount_removed(); }
 
 void MountWatch::mounts_changed()
 {

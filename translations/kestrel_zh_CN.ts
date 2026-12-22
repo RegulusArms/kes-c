@@ -12,7 +12,7 @@
     </message>
     <message numerus="yes">
         <location line="+0"/>
-        <location filename="../src/archivebrowser.cpp" line="+1268"/>
+        <location filename="../src/archivebrowser.cpp" line="+1269"/>
         <source>%Ln item(s) copied</source>
         <translation>
             <numerusform>已复制 %Ln 个项目</numerusform>
@@ -704,8 +704,8 @@ sudo apt install pkexec</translation>
     </message>
     <message>
         <location filename="../src/app.cpp" line="-1264"/>
-        <location filename="../src/archivebrowser.cpp" line="-1069"/>
-        <location line="+422"/>
+        <location filename="../src/archivebrowser.cpp" line="-1070"/>
+        <location line="+423"/>
         <location filename="../src/archivewin.cpp" line="+337"/>
         <location filename="../src/diskusage.cpp" line="-260"/>
         <location filename="../src/dupes.cpp" line="+370"/>
@@ -719,15 +719,15 @@ sudo apt install pkexec</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/archivebrowser.cpp" line="-422"/>
-        <location line="+422"/>
+        <location filename="../src/archivebrowser.cpp" line="-423"/>
+        <location line="+423"/>
         <location filename="../src/archivewin.cpp" line="+0"/>
         <location filename="../src/compare.cpp" line="+887"/>
         <location filename="../src/diskusage.cpp" line="+0"/>
         <location filename="../src/dupes.cpp" line="+0"/>
         <location filename="../src/fsmodel.cpp" line="+2"/>
         <location filename="../src/paint.cpp" line="+407"/>
-        <location filename="../src/pane.cpp" line="+870"/>
+        <location filename="../src/pane.cpp" line="+880"/>
         <location filename="../src/prefs.cpp" line="+0"/>
         <location filename="../src/ramdiskwin.cpp" line="+50"/>
         <location filename="../src/viewer.cpp" line="+645"/>
@@ -738,8 +738,8 @@ sudo apt install pkexec</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/archivebrowser.cpp" line="-422"/>
-        <location line="+422"/>
+        <location filename="../src/archivebrowser.cpp" line="-423"/>
+        <location line="+423"/>
         <location filename="../src/fsmodel.cpp" line="+2"/>
         <location filename="../src/pane.cpp" line="-3"/>
         <location filename="../src/prefs.cpp" line="+0"/>
@@ -750,8 +750,8 @@ sudo apt install pkexec</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/archivebrowser.cpp" line="-422"/>
-        <location line="+422"/>
+        <location filename="../src/archivebrowser.cpp" line="-423"/>
+        <location line="+423"/>
         <location filename="../src/archivewin.cpp" line="+0"/>
         <location filename="../src/dupes.cpp" line="+0"/>
         <location filename="../src/prefs.cpp" line="+0"/>
@@ -854,7 +854,7 @@ Turn off in large or slow folders to speed things up.</source>
     <message>
         <location line="+9"/>
         <location line="+1"/>
-        <location filename="../src/archivebrowser.cpp" line="-74"/>
+        <location filename="../src/archivebrowser.cpp" line="-75"/>
         <source>Sort</source>
         <translation>排序</translation>
     </message>
@@ -866,7 +866,7 @@ Turn off in large or slow folders to speed things up.</source>
     </message>
     <message>
         <location line="+21"/>
-        <location filename="../src/archivebrowser.cpp" line="+78"/>
+        <location filename="../src/archivebrowser.cpp" line="+79"/>
         <location filename="../src/prefs.cpp" line="-19"/>
         <source>Ascending</source>
         <translation>升序</translation>
@@ -1230,7 +1230,7 @@ Turn off in large or slow folders to speed things up.</source>
     <message>
         <location line="+1"/>
         <location filename="../src/dupes.cpp" line="-27"/>
-        <location filename="../src/pane.cpp" line="-482"/>
+        <location filename="../src/pane.cpp" line="-491"/>
         <location filename="../src/prefs.cpp" line="+49"/>
         <location line="+1"/>
         <source>Search</source>
@@ -1876,8 +1876,8 @@ Turn off in large or slow folders to speed things up.</source>
     </message>
     <message>
         <location line="+4"/>
-        <location filename="../src/archivebrowser.cpp" line="-653"/>
-        <location line="+424"/>
+        <location filename="../src/archivebrowser.cpp" line="-654"/>
+        <location line="+425"/>
         <location filename="../src/archivewin.cpp" line="-318"/>
         <location line="+195"/>
         <location filename="../src/menus.cpp" line="+4"/>
@@ -1886,8 +1886,8 @@ Turn off in large or slow folders to speed things up.</source>
     </message>
     <message>
         <location line="+3"/>
-        <location filename="../src/archivebrowser.cpp" line="-422"/>
-        <location line="+423"/>
+        <location filename="../src/archivebrowser.cpp" line="-423"/>
+        <location line="+424"/>
         <location filename="../src/archivewin.cpp" line="-193"/>
         <location line="+194"/>
         <location filename="../src/menus.cpp" line="+0"/>
@@ -2569,7 +2569,7 @@ They will be regenerated as you browse.</source>
     </message>
     <message numerus="yes">
         <location line="+27"/>
-        <location filename="../src/fileops.cpp" line="+1111"/>
+        <location filename="../src/fileops.cpp" line="+1125"/>
         <location filename="../src/hashcheck.cpp" line="+487"/>
         <source>…and %Ln more</source>
         <translation>
@@ -3070,7 +3070,7 @@ They can go on without any Kestrel window: the Jobs window shows them, and Kestr
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/pane.cpp" line="+494"/>
+        <location filename="../src/pane.cpp" line="+503"/>
         <source>KB</source>
         <translation>KB</translation>
     </message>
@@ -3293,7 +3293,7 @@ They can go on without any Kestrel window: the Jobs window shows them, and Kestr
         <location line="+1"/>
         <location filename="../src/chooser.cpp" line="+259"/>
         <location filename="../src/compare.cpp" line="+1"/>
-        <location filename="../src/fileops.cpp" line="+944"/>
+        <location filename="../src/fileops.cpp" line="+952"/>
         <location filename="../src/prefs.cpp" line="+0"/>
         <source>Replace</source>
         <translation>替换</translation>
@@ -3627,7 +3627,7 @@ Install it with:  sudo apt install %2</source>
         <translation>压缩为“%1”</translation>
     </message>
     <message>
-        <location filename="../src/archivebrowser.cpp" line="-865"/>
+        <location filename="../src/archivebrowser.cpp" line="-866"/>
         <location filename="../src/archivewin.cpp" line="-373"/>
         <source>Encrypted: extracting it needs the archive&apos;s password</source>
         <translation>已加密：解压需要压缩包的密码</translation>
@@ -3638,13 +3638,13 @@ Install it with:  sudo apt install %2</source>
         <translation>无法在 %1 中创建临时文件夹</translation>
     </message>
     <message>
-        <location filename="../src/archivebrowser.cpp" line="+921"/>
+        <location filename="../src/archivebrowser.cpp" line="+922"/>
         <location filename="../src/archivewin.cpp" line="+54"/>
         <source>Extracting for a drop</source>
         <translation>正在为拖放解压</translation>
     </message>
     <message>
-        <location line="-644"/>
+        <location line="-645"/>
         <location filename="../src/archivewin.cpp" line="+65"/>
         <source>%1 — Archive</source>
         <translation>%1 — 压缩包</translation>
@@ -3705,7 +3705,7 @@ Install it with:  sudo apt install %2</source>
         <translation>不解压，逐个对照校验和检查压缩包中的文件</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+58"/>
         <source>Zoom (Ctrl+wheel, Ctrl++ / Ctrl+−)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3757,19 +3757,19 @@ Install it with:  sudo apt install %2</source>
         <translation>按名称筛选</translation>
     </message>
     <message>
-        <location filename="../src/archivebrowser.cpp" line="-998"/>
-        <location line="+422"/>
+        <location filename="../src/archivebrowser.cpp" line="-999"/>
+        <location line="+423"/>
         <location filename="../src/archivewin.cpp" line="+11"/>
         <source>Packed</source>
         <translation>压缩后</translation>
     </message>
     <message>
-        <location line="-61"/>
+        <location line="-62"/>
         <source>Filter this folder by name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+51"/>
         <location filename="../src/archivewin.cpp" line="+13"/>
         <source>Reading the archive…</source>
         <translation>正在读取压缩包…</translation>
@@ -6152,7 +6152,7 @@ Actual: %2</source>
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/pane.cpp" line="-473"/>
+        <location filename="../src/pane.cpp" line="-482"/>
         <source>Regular expression</source>
         <translation>正则表达式</translation>
     </message>
@@ -6773,7 +6773,7 @@ This can&apos;t be undone.</source>
 %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/fileops.cpp" line="-3022"/>
+        <location filename="../src/fileops.cpp" line="-3044"/>
         <source>… %Ln line(s) not kept …</source>
         <translation>
             <numerusform>… 省略 %Ln 行 …</numerusform>
@@ -6988,14 +6988,14 @@ This can&apos;t be undone.</source>
     </message>
     <message numerus="yes">
         <location line="+6"/>
-        <location line="+1229"/>
+        <location line="+1243"/>
         <source>Extended attributes left out on %Ln item(s), as the destination can&apos;t hold them: %1</source>
         <translation>
             <numerusform>由于目标无法保存，已略过 %Ln 个项目的扩展属性：%1</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location line="-1220"/>
+        <location line="-1234"/>
         <source>%Ln file(s) cloned (the copy shares the original&apos;s space until one of them changes)</source>
         <translation>
             <numerusform>已克隆 %Ln 个文件（在其中一个更改之前，副本与原件共享空间）</numerusform>
@@ -7057,12 +7057,12 @@ This can&apos;t be undone.</source>
     </message>
     <message>
         <location line="+51"/>
-        <location line="+128"/>
+        <location line="+136"/>
         <source>%1 is a folder</source>
         <translation>%1 是文件夹</translation>
     </message>
     <message numerus="yes">
-        <location line="-110"/>
+        <location line="-118"/>
         <source>%Ln copied file(s) don&apos;t match their originals (read back after copying), so nothing was deleted from where it came from: %1</source>
         <translation>
             <numerusform>%Ln 个复制的文件与原件不一致（复制后回读），因此没有从来源处删除任何内容：%1</numerusform>
@@ -7075,19 +7075,24 @@ This can&apos;t be undone.</source>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+912"/>
+        <location line="+926"/>
         <source>  “%1” was already there with the same contents: put in the trash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-872"/>
+        <location line="-886"/>
         <source>%1 is on another drive (a mount point); not deleting it</source>
         <translation>%1 位于另一个驱动器上（挂载点）；不删除</translation>
     </message>
     <message>
-        <location line="+107"/>
+        <location line="+115"/>
         <source>%1 exists and isn&apos;t a folder</source>
         <translation>%1 已存在且不是文件夹</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Cannot merge “%1” into “%2”: that is the folder being copied or moved itself.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+53"/>
@@ -7343,7 +7348,12 @@ This can&apos;t be undone.</source>
         <translation>合并无法撤销：被替换的内容会消失。</translation>
     </message>
     <message>
-        <location line="+770"/>
+        <location line="+152"/>
+        <source>Cannot merge “%1” into “%2”, which contains it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+626"/>
         <source>Merge puts the contents into the existing folder. Nothing there is replaced: a file
 with the same name as one there is put beside it as “name-(1).ext”. A merge can&apos;t be undone.</source>
         <translation>合并会把内容放入现有文件夹。其中不会有任何内容被替换：
@@ -7382,7 +7392,7 @@ with the same name as one there is put beside it as “name-(1).ext”. A merge 
         <translation>保留两者</translation>
     </message>
     <message>
-        <location line="-799"/>
+        <location line="-807"/>
         <source>Replace can&apos;t be undone: what was replaced is gone.</source>
         <translation>替换无法撤销：被替换的内容会消失。</translation>
     </message>
@@ -7429,11 +7439,12 @@ with the same name as one there is put beside it as “name-(1).ext”. A merge 
     </message>
     <message>
         <location line="+70"/>
+        <location line="+19"/>
         <source>Cannot transfer</source>
         <translation>无法传输</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-19"/>
         <source>Cannot move “%1” into itself.</source>
         <translation>无法将“%1”移动到其自身内部。</translation>
     </message>
@@ -7443,7 +7454,7 @@ with the same name as one there is put beside it as “name-(1).ext”. A merge 
         <translation>无法将“%1”复制到其自身内部。</translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="+66"/>
         <source>Counting files</source>
         <translation>正在统计文件</translation>
     </message>
@@ -7623,7 +7634,7 @@ Copy them anyway?</source>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/pane.cpp" line="+467"/>
+        <location filename="../src/pane.cpp" line="+476"/>
         <source>Today</source>
         <translation>今天</translation>
     </message>
@@ -8827,7 +8838,7 @@ sudo apt install udisks2</translation>
         <translation>正在排队（其驱动器正在使用）…</translation>
     </message>
     <message>
-        <location filename="../src/fileops.cpp" line="-868"/>
+        <location filename="../src/fileops.cpp" line="-876"/>
         <source>Waiting</source>
         <translation>等待中</translation>
     </message>
@@ -10702,7 +10713,7 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/pane.cpp" line="-277"/>
+        <location filename="../src/pane.cpp" line="-282"/>
         <location filename="../src/prefs.cpp" line="+44"/>
         <location line="+2"/>
         <location line="+3"/>
@@ -10980,7 +10991,7 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
         <translation>从保存位置中移除</translation>
     </message>
     <message>
-        <location filename="../src/pane.cpp" line="-222"/>
+        <location filename="../src/pane.cpp" line="-226"/>
         <source>Search… (supports * and ? wildcards)</source>
         <translation>搜索…（支持 * 和 ? 通配符）</translation>
     </message>
@@ -11042,12 +11053,12 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
     <message>
         <location line="+8"/>
         <location line="+4"/>
-        <location line="+558"/>
+        <location line="+567"/>
         <source>Filters</source>
         <translation>筛选</translation>
     </message>
     <message>
-        <location line="-559"/>
+        <location line="-568"/>
         <source>Find by type, size and date too (also with an empty name)</source>
         <translation>也按类型、大小和日期查找（名称为空时也可以）</translation>
     </message>
@@ -11058,7 +11069,7 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
     </message>
     <message>
         <location line="+40"/>
-        <location line="+1067"/>
+        <location line="+1103"/>
         <source>Folder is empty</source>
         <translation>文件夹为空</translation>
     </message>
@@ -11068,7 +11079,7 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
         <translation>列</translation>
     </message>
     <message>
-        <location filename="../src/pane.cpp" line="-680"/>
+        <location filename="../src/pane.cpp" line="-707"/>
         <source>Any type</source>
         <translation>任意类型</translation>
     </message>
@@ -11208,7 +11219,7 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
         <translation>筛选 •</translation>
     </message>
     <message>
-        <location line="-418"/>
+        <location line="-423"/>
         <source>Not found</source>
         <translation>未找到</translation>
     </message>
@@ -11228,12 +11239,12 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
         <translation>您没有打开“%1”的权限。</translation>
     </message>
     <message>
-        <location line="+604"/>
+        <location line="+612"/>
         <source>(unknown)</source>
         <translation>（未知）</translation>
     </message>
     <message>
-        <location line="+358"/>
+        <location line="+382"/>
         <source>Trash is empty</source>
         <translation>回收站是空的</translation>
     </message>
@@ -11259,7 +11270,7 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
         <translation>不会在磁带或软盘上搜索文件内容：那需要读取每个文件</translation>
     </message>
     <message>
-        <location line="+365"/>
+        <location line="+355"/>
         <location filename="../src/widgets.cpp" line="-179"/>
         <location line="+190"/>
         <source>Trash</source>
@@ -11293,7 +11304,7 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
         <translation>网格</translation>
     </message>
     <message>
-        <location filename="../src/archivebrowser.cpp" line="-920"/>
+        <location filename="../src/archivebrowser.cpp" line="-921"/>
         <location filename="../src/prefs.cpp" line="+0"/>
         <source>List</source>
         <translation>列表</translation>

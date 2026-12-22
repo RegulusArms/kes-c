@@ -53,6 +53,7 @@
 
 #include <unistd.h>
 
+#include <algorithm>
 #include <condition_variable>
 #include <mutex>
 #include <optional>
@@ -513,6 +514,10 @@ Pane::Pane(MainWindow *win, const QString &start) : win(win), thumbs(win->thumbs
         if (st == Qt::ApplicationActive)
             check_results();
     });
+    // the folder's drive unmounted (by this Kestrel or anything else): to the Overview
+    connect(drives::MountWatch::instance(), &drives::MountWatch::changed, this, [this]() { mount_changed(false); });
+    connect(drives::MountWatch::instance(), &drives::MountWatch::gio_mount_removed, this,
+            [this]() { mount_changed(true); });
     attach(proxy);
     set_view_mode(win->view_value("view_mode", "grid").toString());
     if (win->chooser) {   // a new tab in a chooser window
@@ -605,6 +610,11 @@ void Pane::setup_common(QAbstractItemView *v)
 {
     v->setAccessibleName(tx("Files"));
     v->setSelectionMode(QAbstractItemView::ExtendedSelection);
+    // Whole rows in the grid too (the list's default): the two views share one selection over a model of four
+    // columns, and Select All takes every column of every row. A grid that selected single cells deselected only the
+    // item's name on Ctrl+click, leaving its other three columns selected: drawn deselected, but still in the
+    // selection (selected_paths, Cut, Delete, the status line counted it).
+    v->setSelectionBehavior(QAbstractItemView::SelectRows);
     v->setEditTriggers(QAbstractItemView::NoEditTriggers);
     v->setDragEnabled(true);
     v->setAcceptDrops(true);
@@ -1060,6 +1070,7 @@ bool Pane::set_path(const QString &target, bool record, const QString &select_in
         if (in_search || search_bar->isVisible())
             close_search(false, true);
         path = OVERVIEW;
+        mount.clear();
         view()->clearSelection();
         stack->setCurrentWidget(overview);
         empty->hide();
@@ -1074,6 +1085,7 @@ bool Pane::set_path(const QString &target, bool record, const QString &select_in
         if (in_search || search_bar->isVisible())
             close_search(false, true);
         path = target;
+        mount.clear();
         stack->setCurrentWidget(mode_view);
         view()->selectionModel()->clear();
         pending_select = select;
@@ -1103,6 +1115,7 @@ bool Pane::set_path(const QString &target, bool record, const QString &select_in
     if (in_search || search_bar->isVisible())
         close_search(false, true);
     path = p;
+    mount = drives::mount_root(p);   // (from the mount table: no drive asked)
     if (p != prev && !win->chooser && !is_trash())   // (a chooser's folders are the other app's choice)
         places::visit_folder(p);
     stack->setCurrentWidget(mode_view);
@@ -1317,6 +1330,30 @@ void Pane::run_results_check()
                 results_timer->start();
         },
         true);
+}
+
+// The drive this folder is on was unmounted: the pane goes to the Overview, since the folder went with it (left
+// there, it would show the drive's empty mount point, or nothing), with the folder kept in Back for when the drive is
+// mounted again. From the kernel's mount table (gio false): the mount point remembered when the folder was opened is
+// no longer in it. A network share or phone (gio true) has no kernel mount of its own: its folder under GVFS's FUSE
+// mount is gone instead. Nothing here asks a drive anything: the table, and one stat of a folder GVFS no longer has.
+void Pane::mount_changed(bool gio)
+{
+    if (mount.isEmpty() || mount == "/")   // not a folder (the Overview, Starred, Recent); the root file system
+        return;
+    bool mounted = true;
+    if (gio) {
+        if (drives::mount_fstype(path) != "fuse.gvfsd-fuse")
+            return;
+        mounted = isdir(path);
+    } else {
+        QList<drives::Mount> all = drives::mounts();
+        mounted = std::any_of(all.cbegin(), all.cend(), [this](const drives::Mount &mt) { return mt.root == mount; });
+        if (mounted)
+            mount = drives::mount_root(path);   // (a drive mounted on or above this folder since it was opened)
+    }
+    if (!mounted)
+        set_path(OVERVIEW, true);
 }
 
 void Pane::dir_loaded(const QString &p)
@@ -1707,13 +1744,9 @@ QList<Pane::Known> Pane::selected_known() const
     QItemSelectionModel *sm = view()->selectionModel();
     if (!sm)
         return out;
-    QAbstractItemModel *m = view()->model();
-    QSet<QPair<int, QModelIndex>> seen;
-    for (const QModelIndex &i : sm->selectedIndexes()) {
-        if (seen.contains({i.row(), i.parent()}))
+    for (const QModelIndex &c : sm->selectedIndexes()) {
+        if (c.column() != 0)   // an item is selected by its name column (the views select whole rows: it's among them)
             continue;
-        seen.insert({i.row(), i.parent()});
-        QModelIndex c = m->index(i.row(), 0, i.parent());
         Known k;
         k.path = c.data(PathRole).toString();
         if (k.path.isEmpty())
@@ -1742,20 +1775,14 @@ QStringList Pane::selected_paths() const
     QItemSelectionModel *sm = view()->selectionModel();
     if (!sm)
         return {};
-    QList<QPair<int, QModelIndex>> rows;
-    QSet<QPair<int, QModelIndex>> seen;   // (a set: each row comes once per column, and 800 rows made a list slow)
-    for (const QModelIndex &i : sm->selectedIndexes()) {
-        QPair<int, QModelIndex> key(i.row(), i.parent());
-        if (!seen.contains(key)) {
-            seen.insert(key);
-            rows << key;
-        }
-    }
-    std::stable_sort(rows.begin(), rows.end(), [](const auto &a, const auto &b) { return a.first < b.first; });
-    QAbstractItemModel *m = view()->model();
+    QModelIndexList rows;
+    for (const QModelIndex &i : sm->selectedIndexes())
+        if (i.column() == 0)   // an item is selected by its name column (the views select whole rows: it's among them)
+            rows << i;
+    std::stable_sort(rows.begin(), rows.end(), [](const QModelIndex &a, const QModelIndex &b) { return a.row() < b.row(); });
     QStringList out;
-    for (const auto &[row, parent] : rows) {
-        QString p = m->index(row, 0, parent).data(PathRole).toString();
+    for (const QModelIndex &i : rows) {
+        QString p = i.data(PathRole).toString();
         if (!p.isEmpty())
             out << p;
     }

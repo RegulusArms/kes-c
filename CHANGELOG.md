@@ -4,7 +4,27 @@
 
 What changed in each version of Kestrel Explorer, newest first.
 
-## 0.3.5-beta.2
+## 0.3.5-beta.3
+
+- **Unmounting a drive you're browsing moves that tab to the Overview.** Before, a tab in a folder on a drive that was
+  unmounted (from Kestrel's sidebar or Overview, or by anything else) kept showing the folder it could no longer
+  read: its empty mount point, or a listing that was no longer there. Now each tab in a folder on the drive goes to
+  the Overview the moment the drive is unmounted, with the folder kept in Back for when it's mounted again. The same
+  for a network share or a phone disconnected while a tab is in it.
+- **Fixed: in the grid view, an item deselected with Ctrl+click after Select All was still cut, copied, deleted or
+  renamed with the rest.** The grid selected single cells while Select All took every column of every row, so the
+  Ctrl+click only deselected the item's name: it was drawn deselected but stayed in the selection (the status bar
+  kept counting it too). The grid now selects whole rows, as the list does, and the selection is read from the name
+  column alone. The list view never had the problem, which is why it seemed to happen only sometimes.
+- **Fixed: a merge into a folder that contains the one being moved could lose files.** Cutting a folder `1` out of
+  a folder also named `1` and pasting it one level up, answering Merge, merged it into its own parent. If it held
+  another folder named `1`, that one was merged into the folder being moved itself, and the move then deleted it
+  with the files just put there, reporting success (this is the lost file reported in November). Paste now refuses
+  to merge a folder into a folder that contains it, with a message, before asking anything; the copy itself (and the
+  admin helper's) also stops with an error, with every file still in place, if a job planned any other way reaches
+  the folder being copied or moved.
+
+## 0.3.5-beta.2 (2026-12-21)
 
 - **The image viewer can paint and draw on images.** Press **E** (or right-click → Rotate and Edit → Paint and
   Draw…) and the viewer's window becomes a simple paint program, with the image at full size: a pencil, a brush, an

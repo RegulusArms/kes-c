@@ -36,14 +36,18 @@ QString user_loop(const QString &device);
 
 // The kernel's mount table changing (a drive mounted or unmounted, by anything): changed() then, and only then. Nothing
 // is polled: GIO waits on /proc/self/mountinfo, which the kernel wakes. mounts() and the labels are read afresh after.
+// A GIO mount going (a network share or phone: in GVFS, which the kernel's table says nothing about, its FUSE mount
+// staying): gio_mount_removed() then.
 class MountWatch : public QObject {
     Q_OBJECT
 public:
     static MountWatch *instance();
     void mounts_changed();   // (GIO's signal; also for the tests, standing for a mount or unmount)
+    void gio_removed();      // (GIO's mount-removed; also for the tests, standing for a share or phone unmounted)
 
 Q_SIGNALS:
     void changed();
+    void gio_mount_removed();
 
 private:
     MountWatch();

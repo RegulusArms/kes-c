@@ -257,9 +257,9 @@ Right-click a tab's title.
 | **Empty Trash** / **Empty Trash with BleachBit…** | As on the Trash's empty space | Trash (BleachBit's when installed) |
 | **Write Tape Index Now** | Writes the LTFS index to the tape now, so what's written so far is kept if the drive loses power | LTFS tapes |
 | **Show Previews on This Drive** | Allows thumbnails, folder previews and image details, which make the drive seek (off by default) | Tapes and floppies |
-| **Unmount** | Unmounts the drive (a tape writes its index first); asks first while a job still uses it | Drives, mounted network shares |
+| **Unmount** | Unmounts the drive (a tape writes its index first); asks first while a job still uses it. A tab browsing it goes to the Overview | Drives, mounted network shares |
 | **Remove from Recent Servers** | Forgets a recently used server | Servers not connected |
-| **Eject** / **Unmount** | Disconnects the phone or camera | Mounted phones and cameras |
+| **Eject** / **Unmount** | Disconnects the phone or camera; a tab browsing it goes to the Overview | Mounted phones and cameras |
 | **Bring Back into Memory** | Makes the RAM disk again (mounting one with a size limit asks for your password once), and loads its saved files if it keeps them | RAM disks not in memory now (greyed; a click does the same) |
 | **Save to Disk Now** | Saves the RAM disk's files to its folder on disk now, as a job (only what changed) | RAM disks that save their files to disk, while in memory |
 | **Edit RAM Disk…** | Changes its name, size limit, how long it lasts, and where and how often it's saved | RAM disks |
@@ -285,7 +285,7 @@ On the Overview page.
 | **Back Up Drive to Image…** | As in the sidebar | Drives, mounted or not (not phones, network shares, tapes or floppies) |
 | **Drive Health…** | What the drive reports about itself (S.M.A.R.T., through udisks), in plain words; also opened by clicking the card's health line | Drives with a health line (Preferences → Overview → Show each drive's health) |
 | **Write Tape Index Now** / **Show Previews on This Drive** | As in the sidebar | Tapes (both), floppies (Show Previews) |
-| **Unmount** / **Eject** | Unmounts or ejects it | Drives that can be |
+| **Unmount** / **Eject** | Unmounts or ejects it; a tab browsing it goes to the Overview | Drives that can be |
 | **Edit Bookmark…** / **Remove Bookmark** | As in the sidebar | Bookmarks |
 | **Move Earlier** / **Move Later** | Reorders the save locations | Save locations (a Save window's Overview) |
 | **Remove from Save Locations** | Takes the folder off the list (the folder stays) | Save locations |

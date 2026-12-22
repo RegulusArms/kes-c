@@ -439,6 +439,43 @@ int main(int argc, char **argv)
     }
     check(page->section_titles() == QStringList({"Drives", "Phones & Cameras", "Bookmarks"}),
           "...and Up moves one earlier (" + page->section_titles().join(", ") + ")");
+
+    // -- a pane in a folder on a drive goes to the Overview when the drive is unmounted (the kernel's mount table
+    // changing, MountWatch; the pane answers the signal at once, so the checks follow the call directly)
+    QString gvfs = home_path("gvfs"), share = gvfs + "/smb-share:server=nas,share=photos", plain = home_path("plain");
+    makedirs(share, true);
+    makedirs(plain, true);
+    QString base = disk + "|ext4|/dev/kestrel-test-sdz1;" + gvfs + "|fuse.gvfsd-fuse|gvfsd-fuse";
+    qputenv("KESTREL_TEST_MOUNTS", (base + ";" + usb + "|exfat|/dev/kestrel-test-sdy1").toUtf8());
+    drives::MountWatch::instance()->mounts_changed();
+    w->pane()->set_path(usb);
+    qputenv("KESTREL_TEST_MOUNTS", base.toUtf8());   // the usb drive unmounted
+    drives::MountWatch::instance()->mounts_changed();
+    bool moved = w->pane()->is_overview();
+    w->pane()->go_back();
+    check(moved && w->pane()->path == usb,
+          "a pane in a folder on a drive goes to the Overview when the drive is unmounted, and Back returns to the folder");
+    w->pane()->set_path(disk);
+    qputenv("KESTREL_TEST_MOUNTS", (base + ";" + usb + "|exfat|/dev/kestrel-test-sdy1").toUtf8());
+    drives::MountWatch::instance()->mounts_changed();   // another drive mounted
+    bool stayed = w->pane()->path == disk;
+    qputenv("KESTREL_TEST_MOUNTS", base.toUtf8());
+    drives::MountWatch::instance()->mounts_changed();   // and unmounted again
+    check(stayed && w->pane()->path == disk, "a pane on another drive stays where it is when the mount table changes");
+    // a network share or phone has no kernel mount: GIO says it went, and its folder under GVFS's FUSE mount is gone
+    w->pane()->set_path(share);
+    drives::MountWatch::instance()->gio_removed();   // another share: this one's folder is still there
+    bool kept = w->pane()->path == share;
+    QDir().rmdir(share);
+    drives::MountWatch::instance()->gio_removed();
+    check(kept && w->pane()->is_overview(),
+          "a pane in a network share goes to the Overview when the share is disconnected, not while it's there");
+    w->pane()->set_path(plain);
+    QDir().rmdir(plain);
+    drives::MountWatch::instance()->gio_removed();
+    drives::MountWatch::instance()->mounts_changed();
+    check(w->pane()->path == plain, "a pane in an ordinary folder that's deleted isn't moved by the drives changing");
     qunsetenv("KESTREL_TEST_MOUNTS");
+    drives::MountWatch::instance()->mounts_changed();
     finish();
 }

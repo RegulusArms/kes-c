@@ -6,13 +6,16 @@
 #include "drives.h"
 #include "places.h"
 #include "widgets.h"
+#include "fsmodel.h"
 
 #include "groups.h"
 #include "linkwin.h"
 
 #include <QAbstractSlider>
 #include <QAccessible>
+#include <QClipboard>
 #include <QComboBox>
+#include <QDateTime>
 #include <QDir>
 #include <QDropEvent>
 #include <QElapsedTimer>
@@ -1358,6 +1361,104 @@ int main(int argc, char **argv)
                         .arg(missing.mid(0, 3).join(" | "), extra.mid(0, 3).join(" | "),
                              missing.isEmpty() && extra.isEmpty() ? QString("; the order differs") : QString());
         check(!want.isEmpty() && got == want, what);
+    }
+    // -- Ctrl+click after Select All deselects for good: what Cut takes is what's still selected, through the folder's
+    // events (files changing, the rows re-sorted, a changed file moving), in the grid and the list
+    {
+        QString dir = home_path("cutsel");
+        makedirs(dir, true);
+        QStringList files;
+        for (int i = 0; i < 400; ++i) {   // (over 1,000 cells: Qt's selection model takes a shortcut for a whole table)
+            QString f = join(dir, QString("f%1.txt").arg(i, 3, 10, QChar('0')));
+            write_text(f, "x");
+            files << f;
+        }
+        w->open_location(dir);
+        Pane *p = w->pane();
+        wait_for([&]() { return p->path == dir && p->all_paths().size() == 400; });
+        QStringList problems;
+        for (const char *mode : {"grid", "list"}) {
+            p->set_view_mode(mode);
+            p->sort_by(FSModel::NAME, Qt::AscendingOrder);
+            QAbstractItemView *v = p->view();
+            QWidget *vp = v->viewport();
+            auto index_of = [&](const QString &path) {
+                for (int r = 0; r < v->model()->rowCount(v->rootIndex()); ++r) {
+                    QModelIndex i = v->model()->index(r, 0, v->rootIndex());
+                    if (i.data(PathRole).toString() == path)
+                        return i;
+                }
+                return QModelIndex();
+            };
+            // Ctrl+click as the mouse does it: the press on a selected item changes nothing (a drag may follow), the
+            // release deselects it
+            auto ctrl_click = [&](const QString &path) {
+                QModelIndex i = index_of(path);
+                v->scrollTo(i);
+                QRect r = v->visualRect(i);
+                QPoint at;
+                for (QPoint c : {r.center(), QPoint(r.center().x(), r.top() + r.height() / 4),
+                                 QPoint(r.center().x(), r.bottom() - r.height() / 4), QPoint(r.left() + 8, r.center().y())})
+                    if (v->indexAt(c) == i) {
+                        at = c;
+                        break;
+                    }
+                if (at.isNull())
+                    return false;
+                QMouseEvent press(QEvent::MouseButtonPress, QPointF(at), vp->mapToGlobal(QPointF(at)), Qt::LeftButton,
+                                  Qt::LeftButton, Qt::ControlModifier);
+                QApplication::sendEvent(vp, &press);
+                QMouseEvent release(QEvent::MouseButtonRelease, QPointF(at), vp->mapToGlobal(QPointF(at)), Qt::LeftButton,
+                                    Qt::NoButton, Qt::ControlModifier);
+                QApplication::sendEvent(vp, &release);
+                return true;
+            };
+            wait_for([&]() { return index_of(files[0]).isValid() && !v->visualRect(index_of(files[0])).isEmpty(); });
+            v->selectAll();
+            QStringList off = {files[5], files[200], files[399]};
+            for (const QString &f : off)
+                if (!ctrl_click(f))
+                    problems << QString("%1: no point on %2 to click").arg(mode, basename(f));
+            auto wrong = [&](const QString &when) {
+                QStringList sel = p->selected_paths();
+                QStringList back;
+                for (const QString &f : off)
+                    if (sel.contains(f))
+                        back << basename(f);
+                if (!back.isEmpty() || sel.size() != 397)
+                    problems << QString("%1, %2: %3 selected, back in: %4").arg(mode, when).arg(sel.size()).arg(back.join(" "));
+            };
+            wrong("after the clicks");
+            // files changing (a copy writing them): their rows updated
+            for (int i = 10; i < 20; ++i)
+                write_text(files[i], "longer contents");
+            wait_for([&]() { return index_of(files[19]).data(SizeRole).toLongLong() == 15; });
+            wrong("after files changed");
+            // sorted by date: the rows re-sorted; a changed file moves to the top
+            p->sort_by(FSModel::MODIFIED, Qt::DescendingOrder);
+            wrong("after sorting by date");
+            {
+                QFile f(files[300]);
+                f.open(QIODevice::ReadWrite);
+                f.setFileTime(QDateTime::currentDateTime().addSecs(3600), QFileDevice::FileModificationTime);
+            }
+            wait_for([&]() {
+                return v->model()->index(0, 0, v->rootIndex()).data(PathRole).toString() == files[300];
+            });
+            wrong("after a changed file moved to the top");
+            w->clip(true, p->selected_paths());
+            auto [op, cut] = w->read_clipboard();
+            QStringList back;
+            for (const QString &f : off)
+                if (cut.contains(f))
+                    back << basename(f);
+            if (op != "cut" || cut.size() != 397 || !back.isEmpty())
+                problems << QString("%1: Cut took %2 (%3), deselected among them: %4").arg(mode).arg(cut.size()).arg(op, back.join(" "));
+            QGuiApplication::clipboard()->clear();
+        }
+        check(problems.isEmpty(), "Ctrl+click after Select All deselects for good, through files changing and re-sorting, and "
+                                  "Cut takes only what's selected" + (problems.isEmpty() ? QString() : " (" + problems.join("; ") + ")"));
+        w->open_location(home);
     }
     finish();
 }

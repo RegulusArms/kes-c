@@ -384,6 +384,17 @@ int main(int argc, char **argv)
     check(!into_move.isEmpty() && !ok(into_move) && !into_copy.isEmpty() && !ok(into_copy) &&
               contents(join(W, "tree3")) == tree_before,
           "moving or copying a folder into itself is refused, and the folder is left as it was");
+    // a merge into a folder that contains the source (x/1/1 into x/1): a subfolder named like the source would be
+    // merged into the source itself, which the move then deletes with the files just put there
+    QDir().mkpath(join(W, "anc/1/1/1"));
+    write_file(join(W, "anc/1/1/img.jpg"), "outer");
+    write_file(join(W, "anc/1/1/1/pic.jpg"), "inner");
+    QJsonObject anc_move = h.call({{"op", "move"}, {"src", join(W, "anc/1/1")}, {"dst", join(W, "anc/1")}, {"merge", true}}, 10000);
+    QJsonObject anc_copy = h.call({{"op", "copy"}, {"src", join(W, "anc/1/1")}, {"dst", join(W, "anc/1")}, {"merge", true}}, 10000);
+    check(!anc_move.isEmpty() && !ok(anc_move) && !anc_copy.isEmpty() && !ok(anc_copy) &&
+              read_file(join(W, "anc/1/1/img.jpg")) == "outer" && read_file(join(W, "anc/1/1/1/pic.jpg")) == "inner" &&
+              !QFile::exists(join(W, "anc/1/img.jpg")),
+          "merging a folder into a folder that contains it is refused, and nothing is copied or moved");
     write_file(join(W, "hl-a"), "linked");
     (void)!::link(enc(join(W, "hl-a")).constData(), enc(join(W, "hl-b")).constData());
     h.call({{"op", "move"}, {"src", join(W, "hl-a")}, {"dst", join(W, "hl-b")}});

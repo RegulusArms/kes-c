@@ -553,6 +553,10 @@ public:
     explicit Job(qint64 id) : id(id) {}
     qint64 id;
     double done = 0, total = 0;
+    // the request's source, when a folder: a merge must never reach it (copy)
+    bool root_dir = false;
+    dev_t root_dev = 0;
+    ino_t root_ino = 0;
     bool to_tape = false;   // the destination is on an LTFS tape (on_tape): a new file is written straight to its name
     bool xattrs = false;    // copies get their originals' extended attributes and ACLs too (Kestrel's "copy_xattrs")
     // What a merge does with an item whose name is taken in the folder it goes into (Kestrel's Job::overwrite and
@@ -651,6 +655,8 @@ public:
         if (S_ISDIR(st.st_mode) && merge && dst_exists) {
             if (!S_ISDIR(dst_st.st_mode))
                 throw Failure(dst + " exists and isn't a folder");
+            if (root_dir && dst_st.st_dev == root_dev && dst_st.st_ino == root_ino)   // (handle() refuses it earlier)
+                throw Failure("can't merge " + src + " into " + dst + ": that's the folder being copied or moved itself");
             Fd in = open_dir_at(src_dir, src, st);
             Fd out = open_dir_at(dst_dir, dst, dst_st);
             for (const std::string &e : list_dir(in.get())) {
@@ -1433,6 +1439,14 @@ static void handle(const QJsonObject &req, QJsonObject &reply)
         }
         if (have_src && S_ISDIR(src_st.st_mode) && dst.path.rfind(src.path + "/", 0) == 0)
             throw Failure("can't " + op + " " + src.path + " into itself");
+        // A merge into a folder that contains the source (x/1/1 into x/1): a subfolder named like the source would be
+        // merged into the source itself, and a move then deletes it with the files just put there. Refused here, and
+        // in copy() for whatever reaches it another way.
+        if (merge && have_src && S_ISDIR(src_st.st_mode) && src.path.rfind(dst.path + "/", 0) == 0)
+            throw Failure("can't merge " + src.path + " into " + dst.path + ", which contains it");
+        job.root_dir = have_src && S_ISDIR(src_st.st_mode);
+        job.root_dev = src_st.st_dev;
+        job.root_ino = src_st.st_ino;
         // progress: every item, and the bytes copied; a move then deletes the items
         job.total = job.count(src.dir.get(), src.name, true) + (op == "move" ? job.count(src.dir.get(), src.name) : 0);
         job.to_tape = on_tape(dst.path);

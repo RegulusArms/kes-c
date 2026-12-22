@@ -588,6 +588,7 @@ ArchiveBrowser::ArchiveBrowser(MainWindow *owner_, const QString &path) : Archiv
     list->header()->setStretchLastSection(false);
     for (QAbstractItemView *v : {static_cast<QAbstractItemView *>(grid), static_cast<QAbstractItemView *>(list)}) {
         v->setSelectionMode(QAbstractItemView::ExtendedSelection);
+        v->setSelectionBehavior(QAbstractItemView::SelectRows);   // the grid too: one selection of whole rows for both
         v->setEditTriggers(QAbstractItemView::NoEditTriggers);
         v->setDragEnabled(true);
         v->setDragDropMode(QAbstractItemView::DragOnly);

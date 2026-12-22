@@ -1442,11 +1442,19 @@ private:
     }
 
     // claim: dst must be new (see Job::replace)
+    // the item this copy() was given, when a folder: a merge must never reach it (copy_at)
+    bool root_dir = false;
+    dev_t root_dev = 0;
+    ino_t root_ino = 0;
+
     void copy(const QString &src, const QString &dst, Merge merge, bool claim)
     {
         struct stat st;
         if (!lstat_(src, st))
             throw_errno(src);
+        root_dir = S_ISDIR(st.st_mode);
+        root_dev = st.st_dev;
+        root_ino = st.st_ino;
         Fd sp(open_parent(src)), dp(open_parent(dst));
         if (merge == Merge::Hash)   // the item itself is compared with what has its name (a file kept beside one)
             merge_by_hash(sp.fd, basename(src), st, src, dp.fd, dirname(dst), basename(dst));
@@ -1519,6 +1527,12 @@ private:
                 // error keeps what was put in so far, each item whole.
                 if (!S_ISDIR(dst_st.st_mode))
                     throw Error(tx("%1 exists and isn't a folder").arg(dst));
+                // never into the folder being copied or moved itself: a merge into a folder that contains it (x/1/1
+                // into x/1) meets a subfolder named like it there, and merging that into the source would put its
+                // files where a move then deletes them (it did, once). plan_transfer refuses it with a clearer
+                // message; this holds for every job, from wherever it was planned.
+                if (root_dir && dst_st.st_dev == root_dev && dst_st.st_ino == root_ino)
+                    throw Error(tx("Cannot merge “%1” into “%2”: that is the folder being copied or moved itself.").arg(src, dst));
                 Fd out(open_dir_at(ddir, dname, dst_st, dst));
                 copy_into(out.fd, true);
             } else if (!dst_exists && ::mkdirat(ddir, enc(dname).constData(), 0700) == 0) {
@@ -2539,6 +2553,14 @@ static void plan_next(std::shared_ptr<Plan> p)
         QString dst = join(p->dest_dir, name);
         if (!lexists(dst)) {
             p->jobs << Job{p->op, src, dst};
+            continue;
+        }
+        if (isdir(src) && !islink(src) && isdir(dst) && realpath(src).startsWith(realpath(dst) + "/")) {
+            // A merge with a folder the source is inside (x/1/1 pasted into x, where x/1 is): a subfolder of the source
+            // named like it (x/1/1/1) would be merged into the source itself, and a move then deletes the source with
+            // the files just put there (it lost a folder's files once). Refused before anything is asked or done; the
+            // copy itself refuses it too (Ops::copy_at), for a job planned elsewhere.
+            warn(p->parent, tx("Cannot transfer"), tx("Cannot merge “%1” into “%2”, which contains it.").arg(name, dst));
             continue;
         }
         if (!p->apply_all.isEmpty()) {

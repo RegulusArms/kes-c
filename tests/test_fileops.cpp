@@ -166,6 +166,38 @@ int main(int argc, char **argv)
                   !lexists(P("B/both-(3).txt")),
               "merge with \"Replace files with the same names\" ticked replaces them, and adds no -(n) copies");
     }
+    // ---- a merge into a folder that contains the source, the source holding a folder named like itself: x/1/1
+    // moved to x is merged into x/1, and its entry "1" (x/1/1/1) meets a folder of that name there, x/1/1, the
+    // source itself: the inner folder's files were copied into the source and deleted with it (seen once). The copy
+    // refuses the merge into the source, with every file still there, and Paste refuses the plan with a message.
+    make(P("x/1/1/img.jpg"), "outer");
+    make(P("x/1/1/1/pic.jpg"), "inner");
+    {
+        boxes.clear();
+        bool ran = run_ops(w, {{"merge_move", P("x/1/1"), P("x/1"), true}});
+        bool told = wait_for([]() { return boxes.join(" ").contains("the folder being copied or moved itself"); }, 5000);
+        QStringList inner;   // where "inner" ended up, anywhere under x
+        for (QDirIterator it(P("x"), QDir::Files | QDir::Hidden, QDirIterator::Subdirectories); it.hasNext();)
+            if (text_of(it.next()) == "inner")
+                inner << it.filePath().mid(P("x").size());
+        check(ran && told && text_of(P("x/1/1/1/pic.jpg")) == "inner" && inner.size() == 1 &&
+                  (text_of(P("x/1/1/img.jpg")) == "outer" || text_of(P("x/1/img.jpg")) == "outer") && isdir(P("x/1/1")),
+              "a merge into a folder that contains the source stops with an error when it reaches the source itself, "
+                  "and nothing is lost (pic.jpg at: " + (inner.isEmpty() ? QString("nowhere, lost") : inner.join(", ")) + ")");
+        boxes.clear();
+        QList<fileops::Job> planned;
+        bool done = false;
+        fileops::plan_transfer(w, {P("x/1/1")}, P("x"), "move", [&](const QList<fileops::Job> &jobs) {
+            planned = jobs;
+            done = true;
+        });
+        bool refused = wait_for([&]() { return done; }, 5000) &&
+                       wait_for([]() { return boxes.join(" ").contains("which contains it"); }, 5000);
+        check(refused && planned.isEmpty() && !shown_window<ConflictDialog>(),
+              "pasting a folder into a folder that contains it, where a folder of its name is, is refused with a message "
+              "instead of asking to merge");
+        boxes.clear();
+    }
     check(merge_name("1.jpeg", 1, false) == "1-(1).jpeg" && merge_name("1-(1).jpeg", 2, false) == "1-(2).jpeg" &&
               merge_name("v1.2", 1, true) == "v1.2-(1)" && merge_name(".bashrc", 1, false) == ".bashrc-(1)" &&
               merge_name("a.tar.gz", 3, false) == "a-(3).tar.gz" && merge_name("-(1)", 1, false) == "-(1)-(1)" &&

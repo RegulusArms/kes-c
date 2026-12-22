@@ -12,7 +12,7 @@
     </message>
     <message numerus="yes">
         <location line="+0"/>
-        <location filename="../src/archivebrowser.cpp" line="+1268"/>
+        <location filename="../src/archivebrowser.cpp" line="+1269"/>
         <source>%Ln item(s) copied</source>
         <translation>
             <numerusform>항목 %Ln개를 복사했습니다</numerusform>
@@ -704,8 +704,8 @@ sudo apt install pkexec</translation>
     </message>
     <message>
         <location filename="../src/app.cpp" line="-1264"/>
-        <location filename="../src/archivebrowser.cpp" line="-1069"/>
-        <location line="+422"/>
+        <location filename="../src/archivebrowser.cpp" line="-1070"/>
+        <location line="+423"/>
         <location filename="../src/archivewin.cpp" line="+337"/>
         <location filename="../src/diskusage.cpp" line="-260"/>
         <location filename="../src/dupes.cpp" line="+370"/>
@@ -719,15 +719,15 @@ sudo apt install pkexec</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/archivebrowser.cpp" line="-422"/>
-        <location line="+422"/>
+        <location filename="../src/archivebrowser.cpp" line="-423"/>
+        <location line="+423"/>
         <location filename="../src/archivewin.cpp" line="+0"/>
         <location filename="../src/compare.cpp" line="+887"/>
         <location filename="../src/diskusage.cpp" line="+0"/>
         <location filename="../src/dupes.cpp" line="+0"/>
         <location filename="../src/fsmodel.cpp" line="+2"/>
         <location filename="../src/paint.cpp" line="+407"/>
-        <location filename="../src/pane.cpp" line="+870"/>
+        <location filename="../src/pane.cpp" line="+880"/>
         <location filename="../src/prefs.cpp" line="+0"/>
         <location filename="../src/ramdiskwin.cpp" line="+50"/>
         <location filename="../src/viewer.cpp" line="+645"/>
@@ -738,8 +738,8 @@ sudo apt install pkexec</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/archivebrowser.cpp" line="-422"/>
-        <location line="+422"/>
+        <location filename="../src/archivebrowser.cpp" line="-423"/>
+        <location line="+423"/>
         <location filename="../src/fsmodel.cpp" line="+2"/>
         <location filename="../src/pane.cpp" line="-3"/>
         <location filename="../src/prefs.cpp" line="+0"/>
@@ -750,8 +750,8 @@ sudo apt install pkexec</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/archivebrowser.cpp" line="-422"/>
-        <location line="+422"/>
+        <location filename="../src/archivebrowser.cpp" line="-423"/>
+        <location line="+423"/>
         <location filename="../src/archivewin.cpp" line="+0"/>
         <location filename="../src/dupes.cpp" line="+0"/>
         <location filename="../src/prefs.cpp" line="+0"/>
@@ -854,7 +854,7 @@ Turn off in large or slow folders to speed things up.</source>
     <message>
         <location line="+9"/>
         <location line="+1"/>
-        <location filename="../src/archivebrowser.cpp" line="-74"/>
+        <location filename="../src/archivebrowser.cpp" line="-75"/>
         <source>Sort</source>
         <translation>정렬</translation>
     </message>
@@ -866,7 +866,7 @@ Turn off in large or slow folders to speed things up.</source>
     </message>
     <message>
         <location line="+21"/>
-        <location filename="../src/archivebrowser.cpp" line="+78"/>
+        <location filename="../src/archivebrowser.cpp" line="+79"/>
         <location filename="../src/prefs.cpp" line="-19"/>
         <source>Ascending</source>
         <translation>오름차순</translation>
@@ -1230,7 +1230,7 @@ Turn off in large or slow folders to speed things up.</source>
     <message>
         <location line="+1"/>
         <location filename="../src/dupes.cpp" line="-27"/>
-        <location filename="../src/pane.cpp" line="-482"/>
+        <location filename="../src/pane.cpp" line="-491"/>
         <location filename="../src/prefs.cpp" line="+49"/>
         <location line="+1"/>
         <source>Search</source>
@@ -1876,8 +1876,8 @@ Turn off in large or slow folders to speed things up.</source>
     </message>
     <message>
         <location line="+4"/>
-        <location filename="../src/archivebrowser.cpp" line="-653"/>
-        <location line="+424"/>
+        <location filename="../src/archivebrowser.cpp" line="-654"/>
+        <location line="+425"/>
         <location filename="../src/archivewin.cpp" line="-318"/>
         <location line="+195"/>
         <location filename="../src/menus.cpp" line="+4"/>
@@ -1886,8 +1886,8 @@ Turn off in large or slow folders to speed things up.</source>
     </message>
     <message>
         <location line="+3"/>
-        <location filename="../src/archivebrowser.cpp" line="-422"/>
-        <location line="+423"/>
+        <location filename="../src/archivebrowser.cpp" line="-423"/>
+        <location line="+424"/>
         <location filename="../src/archivewin.cpp" line="-193"/>
         <location line="+194"/>
         <location filename="../src/menus.cpp" line="+0"/>
@@ -2569,7 +2569,7 @@ They will be regenerated as you browse.</source>
     </message>
     <message numerus="yes">
         <location line="+27"/>
-        <location filename="../src/fileops.cpp" line="+1111"/>
+        <location filename="../src/fileops.cpp" line="+1125"/>
         <location filename="../src/hashcheck.cpp" line="+487"/>
         <source>…and %Ln more</source>
         <translation>
@@ -3070,7 +3070,7 @@ Kestrel 창이 없어도 계속할 수 있습니다. 작업 창에 표시되며,
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/pane.cpp" line="+494"/>
+        <location filename="../src/pane.cpp" line="+503"/>
         <source>KB</source>
         <translation>KB</translation>
     </message>
@@ -3293,7 +3293,7 @@ Kestrel 창이 없어도 계속할 수 있습니다. 작업 창에 표시되며,
         <location line="+1"/>
         <location filename="../src/chooser.cpp" line="+259"/>
         <location filename="../src/compare.cpp" line="+1"/>
-        <location filename="../src/fileops.cpp" line="+944"/>
+        <location filename="../src/fileops.cpp" line="+952"/>
         <location filename="../src/prefs.cpp" line="+0"/>
         <source>Replace</source>
         <translation>바꾸기</translation>
@@ -3627,7 +3627,7 @@ Install it with:  sudo apt install %2</source>
         <translation>“%1”(으)로 압축</translation>
     </message>
     <message>
-        <location filename="../src/archivebrowser.cpp" line="-865"/>
+        <location filename="../src/archivebrowser.cpp" line="-866"/>
         <location filename="../src/archivewin.cpp" line="-373"/>
         <source>Encrypted: extracting it needs the archive&apos;s password</source>
         <translation>암호화됨: 압축을 풀려면 압축 파일의 암호가 필요합니다</translation>
@@ -3638,13 +3638,13 @@ Install it with:  sudo apt install %2</source>
         <translation>%1에 임시 폴더를 만들 수 없습니다</translation>
     </message>
     <message>
-        <location filename="../src/archivebrowser.cpp" line="+921"/>
+        <location filename="../src/archivebrowser.cpp" line="+922"/>
         <location filename="../src/archivewin.cpp" line="+54"/>
         <source>Extracting for a drop</source>
         <translation>놓기를 위해 압축 푸는 중</translation>
     </message>
     <message>
-        <location line="-644"/>
+        <location line="-645"/>
         <location filename="../src/archivewin.cpp" line="+65"/>
         <source>%1 — Archive</source>
         <translation>%1 — 압축 파일</translation>
@@ -3705,7 +3705,7 @@ Install it with:  sudo apt install %2</source>
         <translation>압축을 풀지 않고 압축 파일의 모든 파일을 체크섬으로 검사</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+58"/>
         <source>Zoom (Ctrl+wheel, Ctrl++ / Ctrl+−)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3757,19 +3757,19 @@ Install it with:  sudo apt install %2</source>
         <translation>이름으로 거르기</translation>
     </message>
     <message>
-        <location filename="../src/archivebrowser.cpp" line="-998"/>
-        <location line="+422"/>
+        <location filename="../src/archivebrowser.cpp" line="-999"/>
+        <location line="+423"/>
         <location filename="../src/archivewin.cpp" line="+11"/>
         <source>Packed</source>
         <translation>압축 크기</translation>
     </message>
     <message>
-        <location line="-61"/>
+        <location line="-62"/>
         <source>Filter this folder by name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+51"/>
         <location filename="../src/archivewin.cpp" line="+13"/>
         <source>Reading the archive…</source>
         <translation>압축 파일 읽는 중…</translation>
@@ -6152,7 +6152,7 @@ Actual: %2</source>
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/pane.cpp" line="-473"/>
+        <location filename="../src/pane.cpp" line="-482"/>
         <source>Regular expression</source>
         <translation>정규 표현식</translation>
     </message>
@@ -6773,7 +6773,7 @@ This can&apos;t be undone.</source>
 %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/fileops.cpp" line="-3022"/>
+        <location filename="../src/fileops.cpp" line="-3044"/>
         <source>… %Ln line(s) not kept …</source>
         <translation>
             <numerusform>… %Ln줄 생략 …</numerusform>
@@ -6988,14 +6988,14 @@ This can&apos;t be undone.</source>
     </message>
     <message numerus="yes">
         <location line="+6"/>
-        <location line="+1229"/>
+        <location line="+1243"/>
         <source>Extended attributes left out on %Ln item(s), as the destination can&apos;t hold them: %1</source>
         <translation>
             <numerusform>대상이 보관할 수 없어 항목 %Ln개의 확장 속성을 제외함: %1</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location line="-1220"/>
+        <location line="-1234"/>
         <source>%Ln file(s) cloned (the copy shares the original&apos;s space until one of them changes)</source>
         <translation>
             <numerusform>파일 %Ln개를 복제함 (둘 중 하나가 바뀔 때까지 복사본은 원본과 공간을 공유)</numerusform>
@@ -7057,12 +7057,12 @@ This can&apos;t be undone.</source>
     </message>
     <message>
         <location line="+51"/>
-        <location line="+128"/>
+        <location line="+136"/>
         <source>%1 is a folder</source>
         <translation>%1은(는) 폴더입니다</translation>
     </message>
     <message numerus="yes">
-        <location line="-110"/>
+        <location line="-118"/>
         <source>%Ln copied file(s) don&apos;t match their originals (read back after copying), so nothing was deleted from where it came from: %1</source>
         <translation>
             <numerusform>복사한 파일 %Ln개가 원본과 일치하지 않아(복사 후 다시 읽음) 원래 위치에서 아무것도 삭제하지 않았습니다: %1</numerusform>
@@ -7075,19 +7075,24 @@ This can&apos;t be undone.</source>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+912"/>
+        <location line="+926"/>
         <source>  “%1” was already there with the same contents: put in the trash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-872"/>
+        <location line="-886"/>
         <source>%1 is on another drive (a mount point); not deleting it</source>
         <translation>%1은(는) 다른 드라이브(마운트 지점)에 있으므로 삭제하지 않습니다</translation>
     </message>
     <message>
-        <location line="+107"/>
+        <location line="+115"/>
         <source>%1 exists and isn&apos;t a folder</source>
         <translation>%1이(가) 있지만 폴더가 아닙니다</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Cannot merge “%1” into “%2”: that is the folder being copied or moved itself.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+53"/>
@@ -7343,7 +7348,12 @@ This can&apos;t be undone.</source>
         <translation>병합은 되돌릴 수 없습니다: 바뀐 것은 사라집니다.</translation>
     </message>
     <message>
-        <location line="+770"/>
+        <location line="+152"/>
+        <source>Cannot merge “%1” into “%2”, which contains it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+626"/>
         <source>Merge puts the contents into the existing folder. Nothing there is replaced: a file
 with the same name as one there is put beside it as “name-(1).ext”. A merge can&apos;t be undone.</source>
         <translation>병합하면 내용이 기존 폴더에 들어갑니다. 그곳의 아무것도 바뀌지 않습니다: 그곳의 파일과
@@ -7382,7 +7392,7 @@ with the same name as one there is put beside it as “name-(1).ext”. A merge 
         <translation>둘 다 유지</translation>
     </message>
     <message>
-        <location line="-799"/>
+        <location line="-807"/>
         <source>Replace can&apos;t be undone: what was replaced is gone.</source>
         <translation>바꾸기는 되돌릴 수 없습니다: 바뀐 것은 사라집니다.</translation>
     </message>
@@ -7429,11 +7439,12 @@ with the same name as one there is put beside it as “name-(1).ext”. A merge 
     </message>
     <message>
         <location line="+70"/>
+        <location line="+19"/>
         <source>Cannot transfer</source>
         <translation>전송할 수 없음</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-19"/>
         <source>Cannot move “%1” into itself.</source>
         <translation>“%1”을(를) 자기 자신 안으로 이동할 수 없습니다.</translation>
     </message>
@@ -7443,7 +7454,7 @@ with the same name as one there is put beside it as “name-(1).ext”. A merge 
         <translation>“%1”을(를) 자기 자신 안으로 복사할 수 없습니다.</translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="+66"/>
         <source>Counting files</source>
         <translation>파일 세는 중</translation>
     </message>
@@ -7623,7 +7634,7 @@ Copy them anyway?</source>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/pane.cpp" line="+467"/>
+        <location filename="../src/pane.cpp" line="+476"/>
         <source>Today</source>
         <translation>오늘</translation>
     </message>
@@ -8827,7 +8838,7 @@ sudo apt install udisks2</translation>
         <translation>차례를 기다리는 중 (드라이브 사용 중)…</translation>
     </message>
     <message>
-        <location filename="../src/fileops.cpp" line="-868"/>
+        <location filename="../src/fileops.cpp" line="-876"/>
         <source>Waiting</source>
         <translation>대기 중</translation>
     </message>
@@ -10702,7 +10713,7 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/pane.cpp" line="-277"/>
+        <location filename="../src/pane.cpp" line="-282"/>
         <location filename="../src/prefs.cpp" line="+44"/>
         <location line="+2"/>
         <location line="+3"/>
@@ -10980,7 +10991,7 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
         <translation>저장 위치에서 제거</translation>
     </message>
     <message>
-        <location filename="../src/pane.cpp" line="-222"/>
+        <location filename="../src/pane.cpp" line="-226"/>
         <source>Search… (supports * and ? wildcards)</source>
         <translation>검색… (와일드카드 *와 ? 지원)</translation>
     </message>
@@ -11042,12 +11053,12 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
     <message>
         <location line="+8"/>
         <location line="+4"/>
-        <location line="+558"/>
+        <location line="+567"/>
         <source>Filters</source>
         <translation>필터</translation>
     </message>
     <message>
-        <location line="-559"/>
+        <location line="-568"/>
         <source>Find by type, size and date too (also with an empty name)</source>
         <translation>종류, 크기, 날짜로도 찾기 (이름이 비어 있어도 됨)</translation>
     </message>
@@ -11058,7 +11069,7 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
     </message>
     <message>
         <location line="+40"/>
-        <location line="+1067"/>
+        <location line="+1103"/>
         <source>Folder is empty</source>
         <translation>폴더가 비어 있음</translation>
     </message>
@@ -11068,7 +11079,7 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
         <translation>열</translation>
     </message>
     <message>
-        <location filename="../src/pane.cpp" line="-680"/>
+        <location filename="../src/pane.cpp" line="-707"/>
         <source>Any type</source>
         <translation>모든 종류</translation>
     </message>
@@ -11208,7 +11219,7 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
         <translation>필터 •</translation>
     </message>
     <message>
-        <location line="-418"/>
+        <location line="-423"/>
         <source>Not found</source>
         <translation>찾을 수 없음</translation>
     </message>
@@ -11228,12 +11239,12 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
         <translation>“%1”을(를) 열 권한이 없습니다.</translation>
     </message>
     <message>
-        <location line="+604"/>
+        <location line="+612"/>
         <source>(unknown)</source>
         <translation>(알 수 없음)</translation>
     </message>
     <message>
-        <location line="+358"/>
+        <location line="+382"/>
         <source>Trash is empty</source>
         <translation>휴지통이 비어 있음</translation>
     </message>
@@ -11259,7 +11270,7 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
         <translation>테이프나 플로피 디스크에서는 파일 내용을 검색하지 않습니다: 모든 파일을 읽어야 하기 때문입니다</translation>
     </message>
     <message>
-        <location line="+365"/>
+        <location line="+355"/>
         <location filename="../src/widgets.cpp" line="-179"/>
         <location line="+190"/>
         <source>Trash</source>
@@ -11293,7 +11304,7 @@ For every Kestrel window (also Preferences → Images &amp; Videos).</source>
         <translation>격자</translation>
     </message>
     <message>
-        <location filename="../src/archivebrowser.cpp" line="-920"/>
+        <location filename="../src/archivebrowser.cpp" line="-921"/>
         <location filename="../src/prefs.cpp" line="+0"/>
         <source>List</source>
         <translation>목록</translation>

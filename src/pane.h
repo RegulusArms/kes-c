@@ -127,6 +127,7 @@ public:
 
     MainWindow *win;
     QString path;
+    QString mount;   // the mount point path is on (empty: not a folder), to tell when its drive is unmounted
     QList<HistoryEntry> back_stack, fwd_stack;
     bool in_search = false;
     QPointer<SearchThread> search_thread;
@@ -158,6 +159,7 @@ private:
                         const QStringList &sel);
     void trash_changed();
     void dir_loaded(const QString &p);
+    void mount_changed(bool gio);   // the drives changed: to the Overview if this folder's was unmounted
     QModelIndex index_for(const QString &p) const;
     HistoryEntry snapshot(const QString &dest = QString(), bool search = true) const;
     void restore(const HistoryEntry &entry);

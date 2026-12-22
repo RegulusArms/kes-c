@@ -48,7 +48,7 @@ is a check that times the machine.
 
 | Test | Checks | Covers |
 |---|---|---|
-| [`fileops`](#fileops) | 165 | File operations |
+| [`fileops`](#fileops) | 167 | File operations |
 | [`archives`](#archives) | 90 | Archives through the window, the archive browser and its RAM cache, remembered passwords |
 | [`prefs`](#prefs) | 37 | Preferences and the right-click menus' layouts |
 | [`atc_sync`](#atc_sync) | 23 | The tower |
@@ -63,13 +63,13 @@ is a check that times the machine.
 | [`jobs`](#jobs) | 59 | The job queue, the Jobs window and the Tower window |
 | [`theme`](#theme) | 84 | Following the desktop's theme and settings; folder previews and thumbnails |
 | [`chooser`](#chooser) | 44 | Kestrel as the system's file chooser |
-| [`admin_helper`](#admin_helper) | 50 | The admin helper, the part that runs as root |
-| [`ui`](#ui) | 34 | Menus, shortcuts, accessibility, drag and drop |
+| [`admin_helper`](#admin_helper) | 51 | The admin helper, the part that runs as root |
+| [`ui`](#ui) | 35 | Menus, shortcuts, accessibility, drag and drop |
 | [`parsing`](#parsing) | 5 | Parsing modelled on Python's |
 | [`search`](#search) | 33 | Searching: filters, and inside files |
 | [`viewer`](#viewer) | 89 | The image viewer and saving its changes |
 | [`tools`](#tools) | 76 | Find Duplicates, Disk Usage, Compare, Sync, Verify Signature, Encrypt / Decrypt, disk images |
-| [`overview`](#overview) | 49 | The Overview, Starred, Frequent Folders, drive health |
+| [`overview`](#overview) | 53 | The Overview, Starred, Frequent Folders, drive health |
 | [`media`](#media) | 59 | Rotating image files and converting media |
 | [`i18n`](#i18n) | 9 | Translations |
 | [`installer`](#installer) | 65 | `install.sh` and `kes-setup` |
@@ -81,6 +81,7 @@ is a check that times the machine.
 - **Copy:** contents, permissions, modification time, relative and broken links, empty folders, names with `%`, `%1` and non-ASCII letters.
 - **Move:** a rename on the same drive. Replace.
 - **Merge:** replaces nothing by default: a file whose name is taken is put beside it as `name-(1).ext` (`-(2)` when that's taken too, before `.tar.gz`, and after an earlier `-(n)` is taken off), folders of the same name are merged into, a file meeting a folder goes beside it; with "Replace files with the same names" ticked they're replaced. Resuming one (the admin session finishing a copy) leaves the copy made before and adds no second copy. A merge that fails part-way (a write error) keeps every file that was there and adds only whole files.
+- **Merge into a folder that contains the source** (`x/1/1` moved to `x`, merged into `x/1`) with the source holding a folder named like itself (`x/1/1/1`): the copy stops with an error when it reaches the source itself, nothing lost (the lost-file report); pasting such a folder is refused with a message, no conflict dialog.
 - **Delete:** read-only folders and links to folders.
 - **Cancel:** a copy cancelled part-way leaves no half-copied files.
 - **Without RENAME_NOREPLACE or hard links** (as on an LTFS tape; `KESTREL_TEST_NO_LINK`): a copy to a new name works, a file appearing under the name meanwhile is kept, and `put_new` refuses a taken name.
@@ -545,6 +546,7 @@ is a check that times the machine.
 - **Onto itself:**
   - moving or copying a file or folder onto itself (with or without merging) leaves it as it was, instead of deleting it as the destination it replaces;
   - moving or copying a folder into itself is refused;
+  - merging a folder into a folder that contains it is refused, nothing copied or moved;
   - moving a file onto a hard link to it keeps the file.
 - **A replacement keeps what it replaces until the new one is complete:**
   - a write that fails part-way (a helper whose writes fail past 1 MB, as on a full disk) keeps the old file or folder as it was and leaves no half-made copy;
@@ -587,6 +589,7 @@ is a check that times the machine.
 - **The tab menu** (right-click on a tab): Duplicate Tab puts a copy with the same folder and back history right after the tab, Open in New Window moves the tab to a new window, Close Tab closes that tab.
 - **The grid** is packed (each item in its cell, as many columns as fit) after zooming and at every window width. A right-click outside an item's icon and name gives the folder's menu.
 - **Band selection:** a band dragged from empty space selects the items it touches, whichever way it's dragged, in the grid and the list, plain and grouped.
+- **Ctrl+click after Select All:** three items deselected by Ctrl+click (press, then release) stay deselected while files change, the rows are re-sorted and a changed file moves to the top, and Cut takes only what's selected, in the grid and the list.
 - **Layout and text:** the Jobs window's buttons are under the list they're for; a folder named “Tom & Jerry” shows as that on its tab and in the window's title.
 - **Scans of `src/`:**
   - no `QStorageInfo` outside the Overview's background scan (it asks drives for their size, which waits on a busy tape or floppy);
@@ -723,6 +726,7 @@ is a check that times the machine.
   - a save that fails part-way (file-size limit) keeps the old file and leaves no part;
   - nothing counted with the desktop's File History off (skipped without GNOME's privacy settings).
 - **Preferences → Overview:** unticking a section hides it, Up moves one earlier.
+- **Unmounted under a pane:** a pane in a folder on a drive goes to the Overview when the drive leaves the mount table, and Back returns to the folder; a pane on another drive stays; a pane in a share under GVFS goes to the Overview when GIO says a mount went and its folder is gone, not while it's there; a pane in an ordinary deleted folder stays.
 
 ### media
 

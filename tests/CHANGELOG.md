@@ -6,6 +6,27 @@ What changed in the test suite (`tests/`) and in CI's test jobs (`.github/workfl
 newest first, and why. The versions and their grouping follow the main [CHANGELOG](../CHANGELOG.md): a test is listed
 under the version whose change it covers. What each test checks today is in [README.md](README.md).
 
+## 0.3.5-beta.3
+
+### Added
+
+- `overview`: a pane in a folder on a drive goes to the Overview when the drive leaves the mount table, and Back returns
+  to the folder; a pane on another drive stays when the table changes; a pane in a share under GVFS's FUSE mount goes
+  to the Overview when its folder is gone on GIO's mount-removed, and a pane in an ordinary folder stays. Covers the
+  new move to the Overview on unmount (`Pane::mount_changed`, `MountWatch::gio_mount_removed`).
+- `ui`: after Select All, three items deselected with Ctrl+click (the press and the release as the mouse sends them)
+  stay deselected through files changing, a re-sort by date and a changed file moving to the top, and Cut takes only
+  what's selected, in the grid and the list. Covers the fix for Cut after Ctrl+A and Ctrl+click taking the deselected
+  items too (the grid selected single cells: the fix makes it select whole rows, and reads the selection from the
+  name column); fails on the old grid.
+- `fileops`: a `merge_move` of `x/1/1` to `x/1` (a merge into a folder that contains the source) with the source
+  holding a folder named like itself, `x/1/1/1`, stops with an error when it reaches the source itself, with every
+  file still in place (it reproduced the "a merge into the parent folder lost a file" report before the fix: the
+  inner folder was merged into the source, which the move then deleted); and `plan_transfer` refuses to paste a
+  folder into a folder that contains it, where a folder of its name is, with a message and no conflict dialog.
+- `admin_helper`: a merge (move and copy) of `anc/1/1` into `anc/1`, a folder that contains it, is refused and
+  nothing is copied or moved. Covers the helper's side of the same fix.
+
 ## 0.3.5-beta.2
 
 ### Added
