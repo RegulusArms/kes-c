@@ -1343,6 +1343,41 @@ int main(int argc, char **argv)
               "...not cancelled, the member's copy is renamed into a folder of its own, under its own name");
         ab2->close();
 
+        // encrypted files under readable names: no thumbnails until the password is known, then those of the folder
+        // shown, whichever way it was given
+        QString enc7 = home_path("browse-encrypted.7z");
+        bool made_enc = make({z7, "a", "-t7z", "-mx1", "-pthumbs-secret", enc7, "pics"}, bsrc);
+        for (const QString &way : {"opening a file", "Extract"}) {
+            ArchiveBrowser *ab3 = ArchiveBrowser::open(w, enc7);
+            ab3->set_view_mode("grid");
+            wait_for([&]() { return ab3->loaded(); });   // (it has looked for thumbnails to make by then)
+            bool none = ab3->folder() == "pics/" && !ab3->thumbnails_busy() && ab3->thumbnail("pics/p0.png").isNull();
+            QString out = home_path("enc-out");
+            makedirs(out, true);
+            bool given = false;
+            ab3->select_members({"pics/notes.txt"});
+            if (way == "Extract")
+                ab3->extract_selected(out);
+            else
+                ab3->fetch({"pics/notes.txt"}, "Fetching for the test", [&](const QStringList &l) {
+                    given = true;
+                    cache->unpin(l.value(0), false);
+                });
+            Asked asked = drive({{"thumbs-secret"}}, [&]() {
+                return given || exists(join(out, "notes.txt")) ? QString("done") : QString();
+            });
+            bool all = wait_for([&]() {
+                return !ab3->thumbnail("pics/p0.png").isNull() && !ab3->thumbnail("pics/p1.png").isNull() &&
+                       !ab3->thumbnail("pics/p2.png").isNull();
+            });
+            check(made_enc && none && asked.prompts.size() == 1 && asked.told == "done" && all,
+                  "an archive with encrypted files and readable names: no thumbnails before its password is known, and "
+                  "the pictures' in the folder shown once it's given (" + way + ")");
+            wait_for([&]() { return !ab3->thumbnails_busy() && TaskBoard::instance()->all().isEmpty(); });
+            ab3->close();
+            util::rmtree(out);
+        }
+
         // start-up: a cache folder left by a Kestrel that's gone is deleted, a running one's kept
         QString stale = join(ArchiveCache::base(), "999999-0");
         makedirs(stale, true);

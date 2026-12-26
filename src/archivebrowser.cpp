@@ -1101,7 +1101,7 @@ void ArchiveBrowser::fetch(const QStringList &members, const QString &title, std
             return;
         }
         if (!pw->isEmpty())
-            self->password = *pw;   // not asked again while the window is open
+            self->password_found(*pw);   // not asked again while the window is open
         if (out.contains(QString())) {
             for (const QString &p : out)
                 if (!p.isEmpty())
@@ -1298,6 +1298,19 @@ void ArchiveBrowser::stop_thumbs()
         t->cancel();
 }
 
+void ArchiveBrowser::password_changed()
+{
+    // those tried with another password get another go
+    for (auto it = thumb_failed.begin(); it != thumb_failed.end();) {
+        const Node *n = tree ? tree->node(*it) : nullptr;
+        if (n && n->encrypted)
+            it = thumb_failed.erase(it);
+        else
+            ++it;
+    }
+    queue_thumbs();
+}
+
 void ArchiveBrowser::queue_thumbs()
 {
     if (closed || thumb_job || !is_loaded || !tree || !owner || (!is_grid() && list_size < 48))
@@ -1315,7 +1328,9 @@ void ArchiveBrowser::queue_thumbs()
         const Node *n = tree->node(m);
         if (!n || n->dir || thumbs.contains(m) || thumb_failed.contains(m) || !(is_image(m) || is_video(m)))
             continue;
-        if ((n->encrypted && password.isEmpty()) || n->size < 0 || n->size > max_bytes || n->size > room) {
+        if (n->encrypted && password.isEmpty())
+            continue;   // (made once the password is known: password_changed)
+        if (n->size < 0 || n->size > max_bytes || n->size > room) {
             thumb_failed << m;
             continue;
         }

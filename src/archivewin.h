@@ -47,9 +47,11 @@ public:
     static QList<QPointer<ArchiveView>> &open_views();   // every Open as Archive window of this Kestrel
     QLabel *status = nullptr;
     QString password;   // once found (kept while the window is open)
+    void password_found(const QString &pw);   // a job got it (from the user or the keyring), and it opened something
 
 protected:
     ArchiveView(MainWindow *owner, const QString &path);
+    virtual void password_changed() {}   // password_found() set another one than before
     // Reads the listing as a job (asking for the password of an archive with encrypted names). build(task, entries)
     // runs on the job's thread, to make what the window shows without holding it up; then shown() on the UI thread,
     // with entries and password set. What goes wrong is shown in status.

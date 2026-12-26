@@ -109,37 +109,6 @@ into.
 
 ### Archives
 
-- [ ] **Open as Archive, part 1: a mini Kestrel window, cached in RAM.** Open as Archive (src/archivewin.cpp) is
-  now a plain member list (a QTreeWidget); opening a member extracts it to a folder on disk
-  (`ArchiveWindow::temp_root()`, `APP_CACHE()/archive-files`, swept after a day). Make it a small Kestrel window
-  instead, and keep everything it extracts in RAM, never on disk:
-  - **Browsing like a pane:** the archive's folders browsed like real ones (icon and list views, zoom, sorting,
-    back/forward/up, a path bar inside the archive), reusing Pane's views where possible rather than a second copy of
-    them. Extract Here / To… / All and Test stay.
-  - **Thumbnails and previews:** members' thumbnails and the image viewer / Quick Look (Space), made from copies
-    extracted into the RAM cache. Their thumbnails stay in that cache too, never in `~/.cache/thumbnails` or the
-    folder-mosaic cache (the archive's names and pictures don't leak to disk).
-  - **The RAM cache:** a tmpfs Kestrel can use without root (a folder under `$XDG_RUNTIME_DIR` or `/dev/shm`, mode
-    0700; mounting a tmpfs of its own needs root), with a size limit (a setting in src/prefs.cpp, e.g. a share of RAM;
-    `$XDG_RUNTIME_DIR` is usually capped at 10% of RAM by logind). When it's full it works first in, first out: the
-    oldest extracted files are removed to make room for what's being browsed now. Never evict a file that's still in
-    use: one open in another app, being dragged, on the clipboard, or being copied out (pin those until they're done;
-    if everything is pinned, say the cache is full rather than evicting). A member bigger than the whole cache is
-    extracted on request for that one use (or refused with a message), not cached. The cache is removed when the
-    window closes and swept at start-up after a crash. Encrypted archives: the password from the keyring as now
-    (src/keyring.cpp); their extracted members also only in RAM.
-  - **Getting files out:** drag from the archive window into a Kestrel window, the desktop or another app, and Copy
-    (Ctrl+C) then Paste in a Kestrel window or the desktop; both extract into the RAM cache and hand over those paths,
-    and a paste/drop into Kestrel runs as a normal copy job (part names, renamed into place). Cut / Move / Delete
-    aren't offered (read-only until part 2). The extraction on demand for drags (`MembersMime`) moves to the cache.
-  - **The basic window stays as an option:** a setting in Preferences (src/prefs.cpp; e.g. "Open as Archive opens:
-    the archive browser / the simple list") makes Open as Archive open today's plain member list instead of the new
-    window. The new window is the default. The simple list keeps working as now, including its disk cache
-    (`archive-files`) for opening members, dragging out and Extract.
-  - The disk cache (`archive-files`) is then only for the simple list: keep it in kes-setup's BleachBit cleaner and
-    tests/test_installer.sh's expectations.
-  - docs/context-menus.md (the archive window's menu), the Open as Archive part of the docs, and tests (FIFO eviction,
-    pinned files kept, a cancelled extraction leaves no half file under a member's name).
 - [ ] **Open as Archive, part 2: changing an archive.** After part 1: for formats whose tools can add (and, for some,
   remove) members, e.g. zip, 7z, tar (uncompressed), let the archive window add files (drop or paste into it, Add
   Files…) and delete members, and make folders inside it. Read-only formats (rar without a rar licence, compressed
@@ -355,8 +324,7 @@ into.
   - Anything that does have to stay outside gets a comment saying why, and is listed in docs (with BleachBit's
     cleaner covering it if it can outlive Kestrel). A test (like test_prefs's checks on src/) that fails on a new
     temp/cache path in src/ outside `APP_CACHE()` and the allowed exceptions.
-  - The RAM cache planned for Open as Archive part 1 (New features → Archives) is RAM, not disk: it follows that
-    item's own rules.
+  - Open as Archive's RAM cache (src/archivecache.cpp) is RAM, not disk: it follows its own rules.
 
 - [ ] **Security review of the admin helper (kes-admin-helper).** It runs as root (through pkexec) and does what
   Kestrel's JSON requests on its stdin ask (src/admin_helper.cpp, its header comment lists the ops and the safety
@@ -384,6 +352,13 @@ into.
   - Note the findings, fix them, and add the checks to tests/CHANGELOG.md.
 
 ## Done
+
+- [x] **Open as Archive, part 1: a mini Kestrel window, cached in RAM** (0.3.4-alpha.4). The archive browser
+  (src/archivebrowser.cpp): the archive's folders in the panes' grid and list views, zoom, sorting, back / forward /
+  up, a path bar, thumbnails, the image viewer (Space), Copy and drag out. What it extracts goes only into a cache in
+  `/dev/shm` (src/archivecache.cpp; Preferences → Archives sets its share of RAM): first in, first out, copies in use
+  kept, deleted when the window closes and swept at start-up after a crash. The simple list stays as an option, with
+  its disk cache (`archive-files`). Checks in `archives` and `prefs`.
 
 - [x] **A merge into the parent folder lost a file** (0.3.5-beta.3). Seen once on ZFS (2026-11-12), reproduced
   2026-12-22 in a container (`fileops`): a folder `x/1/1` holding `img.jpg` and a folder `1` with `pic.jpg`, cut and

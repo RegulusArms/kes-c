@@ -4,7 +4,14 @@
 
 What changed in each version of Kestrel Explorer, newest first.
 
-## 0.3.5-beta.3
+## 0.3.5-beta.4
+
+- **Fixed: no thumbnails for the pictures and videos in an encrypted archive, even with its password.** In Open as
+  Archive, an archive whose files are encrypted but whose names can be read showed plain icons for good: its pictures
+  were given up on when the window opened, before the password was known. Now their thumbnails are made as soon as the
+  password has been given (or found in the keyring), by opening, viewing, copying or extracting anything in it.
+
+## 0.3.5-beta.3 (2026-12-22)
 
 - **Unmounting a drive you're browsing moves that tab to the Overview.** Before, a tab in a folder on a drive that was
   unmounted (from Kestrel's sidebar or Overview, or by anything else) kept showing the folder it could no longer

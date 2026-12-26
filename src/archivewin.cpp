@@ -535,6 +535,14 @@ bool ArchiveView::needs_password(const QStringList &members) const
     return false;
 }
 
+void ArchiveView::password_found(const QString &pw)
+{
+    if (pw.isEmpty() || pw == password)
+        return;
+    password = pw;
+    password_changed();
+}
+
 void ArchiveView::extract_selected(const QString &dest)
 {
     QStringList members = selected_members();
@@ -597,7 +605,7 @@ void ArchiveView::extract_job(MainWindow *owner, QPointer<ArchiveView> win, cons
             return;
         }
         if (win && !pw->isEmpty())
-            win->password = *pw;   // not asked again while this window is open
+            win->password_found(*pw);   // not asked again while this window is open
         QStringList made = m["made"].toStringList();
         w->statusBar()->showMessage(txn("Extracted %Ln item(s) from %1 to %2", made.size()).arg(name, dest), 6000);
         if (!m["dropped"].toList().isEmpty())

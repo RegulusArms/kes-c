@@ -48,31 +48,34 @@ is a check that times the machine.
 
 | Test | Checks | Covers |
 |---|---|---|
-| [`fileops`](#fileops) | 167 | File operations |
-| [`archives`](#archives) | 90 | Archives through the window, the archive browser and its RAM cache, remembered passwords |
+| [`fileops`](#fileops) | 200 | File operations |
+| [`archives`](#archives) | 88 | Archives through the window, the archive browser and its RAM cache, remembered passwords |
 | [`prefs`](#prefs) | 37 | Preferences and the right-click menus' layouts |
 | [`atc_sync`](#atc_sync) | 23 | The tower |
 | [`atc_tasks`](#atc_tasks) | 35 | The shared task list |
 | [`atc_undo`](#atc_undo) | 22 | Undo between Kestrels |
-| [`atc_tabs`](#atc_tabs) | 18 | Open folders as tabs |
+| [`atc_tabs`](#atc_tabs) | 20 | Open folders as tabs |
 | [`devices`](#devices) | 22 | Phones and cameras |
 | [`sidebar`](#sidebar) | 32 | Rearranging the sidebar, and its Mounts section |
 | [`pinned`](#pinned) | 31 | Pinned items and folder sorts |
 | [`groups`](#groups) | 50 | Grouping by date |
-| [`slow`](#slow) | 50 | Tapes and floppy disks (slow drives) |
-| [`jobs`](#jobs) | 59 | The job queue, the Jobs window and the Tower window |
-| [`theme`](#theme) | 84 | Following the desktop's theme and settings; folder previews and thumbnails |
-| [`chooser`](#chooser) | 44 | Kestrel as the system's file chooser |
-| [`admin_helper`](#admin_helper) | 51 | The admin helper, the part that runs as root |
-| [`ui`](#ui) | 35 | Menus, shortcuts, accessibility, drag and drop |
+| [`slow`](#slow) | 52 | Tapes and floppy disks (slow drives) |
+| [`jobs`](#jobs) | 66 | The job queue, the Jobs window and the Tower window |
+| [`theme`](#theme) | 86 | Following the desktop's theme and settings; folder previews and thumbnails |
+| [`chooser`](#chooser) | 49 | Kestrel as the system's file chooser |
+| [`admin_helper`](#admin_helper) | 62 | The admin helper, the part that runs as root |
+| [`ui`](#ui) | 42 | Menus, shortcuts, accessibility, drag and drop |
 | [`parsing`](#parsing) | 5 | Parsing modelled on Python's |
-| [`search`](#search) | 33 | Searching: filters, and inside files |
-| [`viewer`](#viewer) | 89 | The image viewer and saving its changes |
-| [`tools`](#tools) | 76 | Find Duplicates, Disk Usage, Compare, Sync, Verify Signature, Encrypt / Decrypt, disk images |
+| [`search`](#search) | 29 | Searching: filters, and inside files |
+| [`viewer`](#viewer) | 114 | The image viewer, its paint mode, and saving its changes |
+| [`tools`](#tools) | 102 | Find Duplicates, Disk Usage, Compare, Sync, Verify Signature, Encrypt / Decrypt, disk images, RAM disks and private mode |
 | [`overview`](#overview) | 53 | The Overview, Starred, Frequent Folders, drive health |
-| [`media`](#media) | 59 | Rotating image files and converting media |
-| [`i18n`](#i18n) | 9 | Translations |
-| [`installer`](#installer) | 65 | `install.sh` and `kes-setup` |
+| [`media`](#media) | 50 | Rotating image files and converting media |
+| [`i18n`](#i18n) | 8 | Translations |
+| [`installer`](#installer) | 73 | `install.sh` and `kes-setup` |
+
+The counts are those of CI's Ubuntu 24.04 job for 0.3.5-beta.4, skipped checks included. A machine with more tools
+(rar, zpaq, ripgrep…) runs a few more, where a single `SKIP` there stands for several checks.
 
 ### fileops
 
@@ -81,6 +84,8 @@ is a check that times the machine.
 - **Copy:** contents, permissions, modification time, relative and broken links, empty folders, names with `%`, `%1` and non-ASCII letters.
 - **Move:** a rename on the same drive. Replace.
 - **Merge:** replaces nothing by default: a file whose name is taken is put beside it as `name-(1).ext` (`-(2)` when that's taken too, before `.tar.gz`, and after an earlier `-(n)` is taken off), folders of the same name are merged into, a file meeting a folder goes beside it; with "Replace files with the same names" ticked they're replaced. Resuming one (the admin session finishing a copy) leaves the copy made before and adds no second copy. A merge that fails part-way (a write error) keeps every file that was there and adds only whole files.
+- **Merge by contents** (SHA-256): files and links identical to the ones there aren't copied (also in a folder merged into); a different one goes beside as `name-(hash).ext`, found identical when merged again, and as `-(1)` when other contents hold the hashed name; a move puts the identical originals in the trash and leaves no source folder; Keep Both by contents for a single identical file adds nothing. The conflict window's box for it starts as Preferences says and excludes the box to replace.
+- **Names that aren't valid UTF-8:** a folder with such a name opens and lists what's in it byte for byte.
 - **Merge into a folder that contains the source** (`x/1/1` moved to `x`, merged into `x/1`) with the source holding a folder named like itself (`x/1/1/1`): the copy stops with an error when it reaches the source itself, nothing lost (the lost-file report); pasting such a folder is refused with a message, no conflict dialog.
 - **Delete:** read-only folders and links to folders.
 - **Cancel:** a copy cancelled part-way leaves no half-copied files.
@@ -224,6 +229,7 @@ is a check that times the machine.
   - Copy puts the member's cached copy on the clipboard (pinned while it's there), and Paste in a Kestrel window copies it;
   - a drag hands over cached copies, copy-only and pinned until the drag ends; dropped on a Kestrel folder they're copied, the cached copy kept;
   - Space shows the picture in the image viewer from its cached copy, pinned while shown;
+  - encrypted files under readable names get no thumbnails until the password is given (opening a file, or Extract), then they do;
   - closing the window deletes its copies.
 - **The RAM cache** (`archivecache`):
   - full, it deletes its oldest copy first, passing over one that's pinned and one a program has open;
@@ -554,6 +560,9 @@ is a check that times the machine.
   - copying or moving a folder onto another replaces it whole.
 - **New names:** a copy or move to a new name keeps a file another program saves there meanwhile (or already had).
 - **Merges** replace nothing by default (a taken name gets the next free `name-(n).ext`, folders are merged into); `"clash": "resume"` leaves the copies made before; `"clash": "replace"` replaces files with the same names.
+- **Merges by contents** (`"clash": "hash"`) copy as Kestrel's do; a move leaves the identical originals in place and names them in `"identical"`, for Kestrel to put in the user's trash.
+- **RAM disks:** mounting on a folder that isn't empty or isn't the user's, a size outside 1 MB to the memory, unmounting what isn't a RAM disk, and a mount unit for a path with `%` in it are refused before anything is mounted or written.
+- **Names that aren't valid UTF-8** (a folder, a file, a symlink's target) reach the helper byte for byte.
 - **Symlinks** inside a copied or deleted tree are handled as links.
 - **Extended attributes:** a copy keeps a file's and a folder's when Kestrel asks (`"xattrs"`), and not otherwise.
 - **Ownership:** what it makes (copies, new folders and the parents made for them, files, links) gets the owner of the folder it's made in, and a copy given another group loses its set-group-ID bit (seen through one of the user's other groups; skipped if there's none).
@@ -640,12 +649,21 @@ is a check that times the machine.
 - **Straighten** turns a JPEG's pixels and sets the tag to 1 (skipped without jpegtran).
 - **Crop and resize:** a crop is saved beside the original as shown, keeping the camera details with the tag set to 1; the next one gets another name and never replaces a file; a resize over a PNG keeps its text.
 - **GPS positions** (south and west negative).
+- **Where a photo was taken:** the info panel shows the GPS position above the file's size, date and folder, once; the place is put together from its sub-location, city, state and country, with the altitude.
+- **Paint and Draw (E):**
+  - the image opens at full size with the viewer's own keys off; pencil, rectangle, fill (with and without a tolerance), colour picker, highlighter and a dragged selection change the pixels they should and no others;
+  - undo and redo one change at a time; Reset goes back to the image as opened;
+  - Ctrl+S saves a new file and painting goes on in it, or Replace Original writes over the file; see-through pixels are white in a JPEG;
+  - leaving paint mode or closing the viewer with changes asks first;
+  - a save that fails part-way (a file-size limit) keeps the original and leaves no part file.
+- **Following the folder:** an image that appears in it joins the list in its place without changing the one shown; hidden files (parts being written) don't.
 - **Viewing:**
   - the next image decoded ahead at screen size, full size when zoomed to 100%;
   - double-click fit ↔ 100% with the zoom on screen; a touchpad pinch; Keep Zoom;
   - the filmstrip (click a thumbnail, T hides it, remembered);
   - the info panel's details, map link and histogram;
   - compare side by side and A/B with linked zoom;
+  - compare over each other with a divider (from Compare in Viewer, or D): half of each, dragged either way, both zoomed together;
   - several selected images open in the folder's order;
   - the size, filmstrip and info panel remembered.
 - **Scrolling:** the wheel over the info panel stays there (also at its top, where it can't scroll); over the picture it goes to the next image.
@@ -677,6 +695,10 @@ is a check that times the machine.
 **The file tools.**
 
 - **Disk images:** Back Up Drive to Image's stream becomes the image byte for byte (for the user alone, no part left); no image when the drive wasn't read to its end, a write fails part-way or it's cancelled part-way; compressed and encrypted, it opens with its password. Which names are disk images, mounted from a copy, or mountable for writing; Mount Image in their menu only; never saved on the drive being read.
+- **RAM disks and private mode:**
+  - saving a persistent RAM disk makes its folder on disk match, and loading deletes nothing; a save that fails part-way or is cancelled leaves each saved file whole and no part file; one that came up without its files isn't saved over them;
+  - its systemd units quote the program and expand nothing in a name or path; New RAM Disk is a free window that refuses unsuitable folders; ones whose time is over are forgotten at start;
+  - private mode moves the caches, thumbnails and histories into memory, and leaving it deletes them.
 - **Find Duplicates:**
   - what's grouped: identical files through subfolders; not a later difference, symlinks, hidden files or hard links unless asked;
   - keeping the oldest, newest or those in a folder;

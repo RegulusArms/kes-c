@@ -6,6 +6,14 @@ What changed in the test suite (`tests/`) and in CI's test jobs (`.github/workfl
 newest first, and why. The versions and their grouping follow the main [CHANGELOG](../CHANGELOG.md): a test is listed
 under the version whose change it covers. What each test checks today is in [README.md](README.md).
 
+## 0.3.5-beta.4
+
+### Added
+
+- `archives`: the archive browser on a 7z with encrypted files and readable names makes no thumbnails before the
+  password is known, and those of the folder shown once it's given, by opening a file or by Extract. Covers the fix for
+  encrypted pictures that kept plain icons after the password was given.
+
 ## 0.3.5-beta.3
 
 ### Added

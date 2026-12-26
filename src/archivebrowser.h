@@ -94,6 +94,7 @@ private:
     void update_grid_size();
     void context_menu(QAbstractItemView *v, const QPoint &pos);
     void queue_thumbs();
+    void password_changed() override;   // the encrypted pictures' thumbnails can be made now
     void stop_thumbs();
     void let_go();
     void thumbs_made(const QString &folder, const QStringList &members, const QList<QImage> &images);
