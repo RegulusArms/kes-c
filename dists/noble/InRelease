@@ -1,0 +1,38 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: Kestrel Explorer
+Label: Kestrel Explorer
+Codename: noble
+Date: Wed, 02 Dec 2026 01:03:58 UTC
+Architectures: amd64
+Components: main
+Description: Kestrel Explorer releases for Ubuntu 24.04 (noble) and systems based on it, such as Linux Mint 22
+MD5Sum:
+ 1301849769ad151152ae3537f1472086 1347 main/binary-amd64/Packages
+ 30265b13039d804989fe9532b0fe2692 777 main/binary-amd64/Packages.gz
+ 6418a64b755c8ae032b2a4662aea3009 196 main/binary-amd64/Release
+SHA1:
+ d70d0acc62a1133f58e1b978472e10f62b4f5932 1347 main/binary-amd64/Packages
+ c21bcc08bc5af50f5544137f82893d8641efb366 777 main/binary-amd64/Packages.gz
+ 3ec69c2e37d4c18a2b5f8d434358187b7a926136 196 main/binary-amd64/Release
+SHA256:
+ 59f902e8ded85d947074ea7fbebbdab32a23eb92a591977d229d5455aa8d3e7a 1347 main/binary-amd64/Packages
+ deb087f3509ab44e4c59cdd0ee9b821295bd4d317028039bd3b9460a0a8a27bc 777 main/binary-amd64/Packages.gz
+ f9d930b8017653be78ced8187ad56498b45f1498f5488b2eb564115615214bc9 196 main/binary-amd64/Release
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEQPAla0OYKoWytqRpkl2syCFqQh8FAmsPbn4ACgkQkl2syCFq
+Qh+W/Q/8DPdRasjmHjgK+dKRGaCCCyaCR4hqtbJTqRLYkZaeo6gk/Y463Hg3VqLW
+ai4LDQzjdqBAw64IgHQ0ztAenP3pF1+vzbVUgN6nddVcgf0EQTvq1QKRmybZLR/Q
+DBvBmlmKAdjnt19eTlBrnELG4y+coTUov8hFZMGGBBCO1w7EjLtpZXCrE/d0qEld
+n7or2mrZbOUD+r0eAfeOk0AOoXIOAAW34J3Fi16NhmrHcT3I/CZT7nMimB4TM0RT
+oFGZCA7nCZIWUaW0gONK5n8SBy4w6kybIVyLyxnnsPF/VYfBKAdRRUsgJwDgtIPO
+E9a4N0fO5/z0gdO/T2jAMDqr8eZ9zjkksIhZqqckabF4yoNHLuPPfUmCumZfwQ30
+XPP3g6qY6nZ9t4tYuwsaISTdwwLuyuWZ8wumQ24bQjKjZYUTPfZWQB9wJV2pGTYn
+Dp5/m5HkrTkvkYccFEmve29Bl5ZMshoSThuGmMeWfIXIptOfPaR1x3uTsR56o0Al
+JwDWRQXPk4K2VNOEoHDenL6h5e4YoP+yLKlRR5Dxj1pUEgQbISEK+Shq+KgPgFX8
+mBYoc22RZDtiuciHtYU08XN8H90ucq8N4haLfZ0z0PHvNyPVV4zeRnksE9ADcevM
+BS7uAEtz99Fa+OVcPhjzIJsEQlqVXM6NaTfx8lcLJUsQ+2ag8W0=
+=DV2r
+-----END PGP SIGNATURE-----

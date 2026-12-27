@@ -1,0 +1,19 @@
+Origin: Kestrel Explorer
+Label: Kestrel Explorer
+Codename: resolute-dev
+Date: Sun, 27 Dec 2026 00:02:25 UTC
+Architectures: amd64
+Components: main
+Description: Kestrel Explorer development builds for Ubuntu 26.04 (resolute) and systems based on it
+MD5Sum:
+ 8197ff8d54bc460c49a305824b612602 1386 main/binary-amd64/Packages
+ f75329b28580364d2881750a5297bf26 791 main/binary-amd64/Packages.gz
+ dee6fdeb119ed61fd460ac18ca3e7b7c 186 main/binary-amd64/Release
+SHA1:
+ f18a74c6707d477b962717754b6740daaa9c4094 1386 main/binary-amd64/Packages
+ 8cf4c2da9f7ff3791ee527bd9b1a45f996596969 791 main/binary-amd64/Packages.gz
+ a0b433af5e5db54a8b399d05c0a01d4b52112909 186 main/binary-amd64/Release
+SHA256:
+ 115b515517116f3deeff505bae46e3a64dfb5717555cdd93ce5e9f8709e039b3 1386 main/binary-amd64/Packages
+ 93a5471065ee8b0d7966f7234b8edc2f8c2ea15f2a5edc9967a87c913137f3bd 791 main/binary-amd64/Packages.gz
+ 74ddfacb43c333592305f34de6801f19660e3b25f2ac1b64a1cf3a7be374753e 186 main/binary-amd64/Release

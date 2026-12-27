@@ -1,0 +1,19 @@
+Origin: Kestrel Explorer
+Label: Kestrel Explorer
+Codename: resolute
+Date: Wed, 02 Dec 2026 01:03:59 UTC
+Architectures: amd64
+Components: main
+Description: Kestrel Explorer releases for Ubuntu 26.04 (resolute) and systems based on it
+MD5Sum:
+ 24e8e439b425d0a66dae9046245e29fe 1354 main/binary-amd64/Packages
+ d38d8e38da38f381bfcae7502b0889f4 779 main/binary-amd64/Packages.gz
+ 70e889dd36404929b84cf6e8d5d38f44 176 main/binary-amd64/Release
+SHA1:
+ a29589c42757f98276acedae5e6cb4720c3091b4 1354 main/binary-amd64/Packages
+ 6390cb49646a9bbb484e42be664397c95e09762d 779 main/binary-amd64/Packages.gz
+ 391d89a61aac246a5d8a944594ac177e20c16c44 176 main/binary-amd64/Release
+SHA256:
+ d7e54196a19143cfc4ebb83a63014b9577063b97160694db169e5e49e3a09b52 1354 main/binary-amd64/Packages
+ 91e8975405f2824c1418b381100f5ff4b6954aec279996d457eb92f125241ddc 779 main/binary-amd64/Packages.gz
+ 2917b92cc3279a9a54b22c2a8dde20edd828b2c66a22f544a5478ba616f2e9a5 176 main/binary-amd64/Release

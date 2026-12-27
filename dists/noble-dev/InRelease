@@ -1,0 +1,38 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: Kestrel Explorer
+Label: Kestrel Explorer
+Codename: noble-dev
+Date: Sun, 27 Dec 2026 00:02:25 UTC
+Architectures: amd64
+Components: main
+Description: Kestrel Explorer development builds for Ubuntu 24.04 (noble) and systems based on it
+MD5Sum:
+ 0a2c268381e0c1cc208f8ad749c07e83 1379 main/binary-amd64/Packages
+ 8624abc88ee6848105b725a94bc4df56 788 main/binary-amd64/Packages.gz
+ 01e72d9b84498e3ca1fce35f2c059c0d 183 main/binary-amd64/Release
+SHA1:
+ 4c9f377ccfabc64f9bdbdae216eca3bd64c39dda 1379 main/binary-amd64/Packages
+ 4c066c8567a86ea6aa860a7f20d09ca27b9c4ba1 788 main/binary-amd64/Packages.gz
+ 64dcad888ae407b339d282e704a8e59928be117f 183 main/binary-amd64/Release
+SHA256:
+ cf7b67d0565e93aa014df0e0066125ee998d3904f79ca9945580c227fd69b1cd 1379 main/binary-amd64/Packages
+ 9fe22de6d108c596ed5ab1f864cdcb6e3a5bc14494eecf236e9f603e704f0b13 788 main/binary-amd64/Packages.gz
+ 1632088008400d095d38225a972bafeee067633e0fcb8574e557fa5bce747b89 183 main/binary-amd64/Release
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEQPAla0OYKoWytqRpkl2syCFqQh8FAmswVZEACgkQkl2syCFq
+Qh+tJhAAhM7eaWdwUCdft97kJqHMp/lnB604rjRgG5acEMOgdnw2M58Vu14Leajs
+2xZ2wFiWoHIdA2spRpTUugV+bK4MNNa/IN+R9SF8i8Q/sCvde+Lb97oV6V+k9LkC
+vHvoMKjc8DlrzejWB4ePMtB6EixifBZ2J4NQRg+TDtLUPcgqnkGD/ER1uCLkOisv
+ss5wndYGD8BrNZ9V9yuEe2yrXq+7+qdTdDHmHqOLf1sF3Shm/kDLQWw5bukPoZyK
+sDdud6eNdY3maElATjfLXAs4U+GzkPX75Yu/oo3dOXL4UYtt48DsnY0ac5QEmF3V
+bWhzrRJBAKW/hLqDQdHB8SSENc6pHd2ofmTTPhk49VIFwhE0XGpuSSxE5VBLJGFs
+NFrZkKqkRqXNbn31Y99uw0jkBV1EdS870ZKCGlxndCkPsR3pC/oJ878YJfc8z8L/
+AeeZx1F0nthCHLKjjb9HG1h8HZxWjvWZJIL1rZHS6e0qr952OjqUinrBYnGV5fr9
+xRib6zc/tpyxvwp65X7V4ALqh2MBciU9vCDiVxtPqBkjcWvgz7FfjHx7wAk8zetv
+7pYxAoO2j9fnSKrMvk6evOfCdP+kFpYNrAfTqd8IZmKco5OYX6hsm1Tk/MBb3OVu
+XL91hzqNQCiqE7WHeZDX6uN2y7vYuf9hL8axczjsxhTGUnEKvjA=
+=3Oyo
+-----END PGP SIGNATURE-----

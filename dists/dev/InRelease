@@ -1,0 +1,38 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: Kestrel Explorer
+Label: Kestrel Explorer
+Codename: dev
+Date: Sun, 27 Dec 2026 00:02:25 UTC
+Architectures: amd64
+Components: main
+Description: Kestrel Explorer development builds (the DEV branch)
+MD5Sum:
+ 0a2c268381e0c1cc208f8ad749c07e83 1379 main/binary-amd64/Packages
+ 8624abc88ee6848105b725a94bc4df56 788 main/binary-amd64/Packages.gz
+ da476341b9ecabc545244ab00b966731 151 main/binary-amd64/Release
+SHA1:
+ 4c9f377ccfabc64f9bdbdae216eca3bd64c39dda 1379 main/binary-amd64/Packages
+ 4c066c8567a86ea6aa860a7f20d09ca27b9c4ba1 788 main/binary-amd64/Packages.gz
+ 7b46a07416eb821f79a003d15fa665c53ed261dd 151 main/binary-amd64/Release
+SHA256:
+ cf7b67d0565e93aa014df0e0066125ee998d3904f79ca9945580c227fd69b1cd 1379 main/binary-amd64/Packages
+ 9fe22de6d108c596ed5ab1f864cdcb6e3a5bc14494eecf236e9f603e704f0b13 788 main/binary-amd64/Packages.gz
+ 5bf834a9daa365366c7b52dc9fb3f9f38e1e6d71437a40a91a192829a80f23ef 151 main/binary-amd64/Release
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEQPAla0OYKoWytqRpkl2syCFqQh8FAmswVZEACgkQkl2syCFq
+Qh/zHw//QY++SZoHJHVO5foOjMK8VfOb7y5NMKm+l2hmvx/4CeUJ+y6gF6FazYee
+j1sSRA/bbZaNIPTkh1z3c7fAmIi2BR0cNoqUqfHNLQpKqNffGIJHQ8XgWUN7jhd+
+nJ6uR43pQ1bdXNtfKGwvYY/H/SuM5eq/mtDyvDQhvaWEYsZHIarzeOPMGVZvR7Cx
+rxZNvDg9KZDNa/9gfVDHv9vOX/GL0Ccwf4Ugguj/ir6ymTPMH9tRnAayNFrHHdrR
+Bb7Gvl1ND8Q9Fi17BwYtbXE/VuV+qgvJf57DyzmjW7OK3yLWd4C54HOPe0+Gb3Mf
+1DvJWb+gO7TfSeMr1dp6m6c+vT61rPJ+sz564oYa8AaSGrlTcryjPiKnXXOAK5fH
+PMKcTgJ/n2GmvObs37AfFMXrFaQyAVy1qP7DaFISN+YkCLGuv8Hvqd6sS/r31cA/
+MJOYN7O5vnD0zwX4imHpjtIsaAkikM3nDZBXdt12K+gFVVQOk6cHAA61i2XNPKO0
+gIDHwjIp6FY/qkOr9fapNQypd+yuWJJewfm900n1gN0XOtPPWXaAzT3uofWZiY2I
+3RZvsKGiJZuKwQ4anZARl271e+fW6OVNr26wNIxRfTJHk68T0BzP9hXJJiRq9jzi
+hTGBfDtDUvE/6kuE1hbot7hOwUffVco+LthcFkmM0ueqjmgjmFc=
+=cYCt
+-----END PGP SIGNATURE-----
